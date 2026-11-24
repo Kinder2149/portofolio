@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-11-24 — Mise à plat (v7.7, lot 1) : statut unique En production
+
 ## 2026-11-16 — Mission « Capture de Vault Read » close par arrêt
 - Close par arrêt sur décision de Kinder le 2026-11-16 (mission de test de la méthode v2, arrêtée le 2026-11-06 ; site inchangé, rien à constater à l'écran). Étape 4 non menée. Branche `mission-capture-vault-read` fusionnée dans master, envoyée en ligne puis supprimée. Mission retirée du STATUT (R41).
 
