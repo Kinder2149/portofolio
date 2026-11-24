@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-11-24 — Pages Confidentialité et Conditions ajoutées (prérequis de la publication du projet Google Hermes Secretaire)
+
 ## 2026-11-24 — Mise à plat (v7.7, lot 1) : statut unique En production
 
 ## 2026-11-16 — Mission « Capture de Vault Read » close par arrêt
