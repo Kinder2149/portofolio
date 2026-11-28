@@ -30,6 +30,7 @@ IDÉES PARQUÉES :
 | Type | Site statique |
 | Objectif (1 phrase) | Portfolio personnel de Kinder présentant ses réalisations (architecture IA, applications & jeux, missions clientes). |
 | Statut | Actif — remis à jour le 2026-09-07 pour mise en production (ajout Vault Watch/Vault Read, retrait des projets non pertinents, confirmé après audit croisé des projets sources) |
+| Publié | en ligne (https://keamder.com), vérifié le 2026-11-28 |
 | Utilisateurs | Visiteurs du portfolio, recruteurs |
 | Dernière mise à jour | Session du 2026-09-07 : contenu revu après audit + graphify sur les projets sources (Vault Read, FlashCard_Memory, escape-room, tourbillon-de-la-vigne, Restaurant_Pointe_de_Rêve, TerraNova) |
 
