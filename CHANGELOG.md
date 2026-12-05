@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-05 — Pages publiques de TaskNow't (accueil et confidentialité) ajoutées sous /tasknowt/, textes et adresse validés par Kinder
+
 ## 2026-11-24 — Pages Confidentialité et Conditions ajoutées (prérequis de la publication du projet Google Hermes Secretaire)
 
 ## 2026-11-24 — Mise à plat (v7.7, lot 1) : statut unique En production
