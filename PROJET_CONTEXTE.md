@@ -13,9 +13,16 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Remise à jour pour la mise en production (2026-09-07) — Close
+MISSION : aucune
+REPRISE
+  Fait : remise à jour pour la mise en production le 2026-09-07 ; doublon de profil rangé dans _archives le 2026-11-06 ; site en ligne vérifié le 2026-11-28
+  Reste : rien d'ouvert (backlog en section 9)
+  Prochaine action : Aucune : pas de mission ouverte (décision de Kinder, 2026-12-12) ; question gardée pour la prochaine réflexion : mettre le portfolio à jour avec les projets passés en production (voir Vitrine, rattrapage), ou le laisser tel quel ?
+  Branche : à vérifier
+  Date : 2026-12-12
+SERVICES : section 2
 IDÉES PARQUÉES :
-  (aucune)
+  - aucune
 ```
 *(Bloc ajouté le 2026-10-30, validé par Kinder.)*
 
@@ -45,6 +52,14 @@ IDÉES PARQUÉES :
 **Base de données :** Aucune.
 
 **Services externes :** Aucun identifié à l'inspection rapide.
+
+**Services** (R84)
+
+| Service | À quoi il sert | Outil d'accès | État |
+|---|---|---|---|
+| Hébergement keamder.com | Mise en ligne du site statique | à vérifier | à vérifier (en ligne, vérifié le 2026-11-28) |
+
+
 
 ---
 
@@ -136,3 +151,15 @@ Critère de fin de mission : voir section 6, décision du 2026-11-06.
 
 4. **Étape 4 — Clôture** *(dernière étape du plan)*
    *Critère :* vérification finale par une autre IA, sur Sonnet, dans une conversation neuve : le critère de fin de mission est constaté à l'écran ; PROJET_CONTEXTE et CHANGELOG sont à jour ; la branche de travail est envoyée en ligne, sans fusion dans la branche principale.
+
+
+### Sorti du bloc STATUT le 2026-12-12
+
+Ancien bloc conservé mot pour mot (missions closes ou en attente, étapes, idées et notes qui ne tiennent pas dans le nouveau bloc) :
+
+```
+STATUT DU PROJET : En production
+MISSION : Remise à jour pour la mise en production (2026-09-07) — Close
+IDÉES PARQUÉES :
+  (aucune)
+```
