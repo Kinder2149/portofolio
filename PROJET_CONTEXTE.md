@@ -13,17 +13,19 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Charte de design du portfolio — Plan prêt
-ÉTAPE : 1/8 — Banc et état de départ — S — À faire
+MISSION : Charte de design du portfolio — En chantier
+ÉTAPE : 8/8 — Clôture — S — En cours
 REPRISE
-  Fait : charte acceptée par Kinder le 2026-12-13 (section 6) ; plan, critères et textes validés le 2026-12-13
-  Reste : étapes 1 à 8 du plan
-  Prochaine action : lancer le chantier (conversation neuve, Sonnet) avec le prompt de docs/MISSION_CHARTE_DESIGN.md
+  Fait : étapes 1 à 7 closes ; vérification finale réussie (C1 à C8) ; branche envoyée
+  Reste : fusion dans master (met le site en ligne), puis test et validation écrite de Kinder
+  Prochaine action : À trancher par Kinder : fusionner, avec ou sans la correction de « Poppins » sur la page Confidentialité ?
   Branche : mission-charte-design (dépôt portfolio)
   Date : 2026-12-13
 SERVICES : section 2
 IDÉES PARQUÉES :
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
+  - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
+  - clavier : faire entrer le focus dans la fenêtre ouverte et le rendre à la fermeture
 ```
 *(Bloc ajouté le 2026-10-30, validé par Kinder.)*
 
@@ -72,6 +74,9 @@ portofolio/
 ├── index.html
 ├── style.css
 ├── script.js
+├── confidentialite.html · conditions.html
+├── tasknowt/                            ← pages publiques de TaskNow't
+├── tests/banc.py                        ← banc d'essai (`python tests/banc.py`)
 ├── assets/
 └── _archives/
     └── PROFIL_DEVELOPPEUR_KEAMDER.md   ← archivé : profil généré automatiquement, pas un document de projet
@@ -138,8 +143,8 @@ portofolio/
 ## 8. SESSION EN COURS
 
 **Graphify :** ☐ Absent → dispensable vu la taille (3 fichiers de code)
-**Objectif de la session :** Audit de reprise (doc uniquement)
-**Résultat fin de session :** PROJET_CONTEXTE.md créé
+**Objectif de la session :** chantier « Charte de design du portfolio » (2026-12-13)
+**Résultat fin de session :** étapes 1 à 7 faites, vérification finale réussie, branche envoyée ; fusion et test de Kinder à venir
 
 ---
 

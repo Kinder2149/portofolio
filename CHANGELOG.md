@@ -1,5 +1,10 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Charte de design : vérification finale réussie
+
+- C1 à C8 réussis (vérificateur, session neuve ; C6 en émulation 390 px), banc complet vert (18 contrôles). Maquette de travail retirée. Branche `mission-charte-design` envoyée ; fusion (mise en ligne) en attente de l'accord écrit de Kinder.
+- Notés pour la suite, hors critères : la page Confidentialité cite encore la police « Poppins » ; le clavier ne passe pas dans les fenêtres ; Ultimate Frisbee Manager et OPPI sans statut « En ligne » ; image de la fenêtre de détail petite.
+
 ## 2026-12-13 — Charte de design, étape 7 : textes
 
 - Textes de la partie Textes mis en place : titres de section sans émojis (« Apps et jeux », « Missions clientes », « Méthode »), Méthode réécrite sans l'étiquette « Ce que ça démontre » ni « J'ai développé graphify », Mes débuts réécrit, titres « LibreChat Jarvis », « Escape room », « FlashCard Memory », « Ultimate Frisbee Manager », phrases de Ultimate Frisbee Manager et ClipFactory Empire ; contrôle C8 ajouté au banc.
