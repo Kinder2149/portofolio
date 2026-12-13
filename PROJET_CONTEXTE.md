@@ -135,6 +135,19 @@ Après mise en ligne, vérification C1 à C8 réussie : « c'est pas mal, mais c
 
 ---
 
+### Direction retenue en réflexion : « Le carnet de route » (acceptée par Kinder le 2026-12-13)
+
+Phase 2. Ni charte ni plan encore : ils se valideront sur maquettes de page entière (ordinateur et 390 px).
+
+- Idée : « Avant, j'organisais des jeux de piste pour des jeunes. Aujourd'hui, je mène une équipe d'IA. » Le site dit clairement que Kinder dirige des IA plutôt qu'il ne code.
+- Écran : carnet de terrain (papier, tracé qui descend la page, balises, annotations), personnage en tête, jaune du sac comme couleur de balisage. Parcours sans jeu : tout reste visible.
+- Projets rangés par destinataire : pour moi (Vault Read, Vault Watch, FlashCard Memory), pour un club (Ultimate Frisbee Manager), pour jouer (ClipFactory, Escape room), pour des clients (OPPI, Subteal, les restaurants), pour mon équipe d'IA (Jarvis, Big Bertha, Brain).
+- Chaque grand projet : pourquoi il existe et où il en est, avec les mots de Kinder. La méthode devient « les règles du jeu ».
+- Images : nouvelles captures propres, à inclure dans la mission.
+- Reste : phrases de Kinder sur ses projets, maquettes (après le 2026-12-15, forfait), charte, plan, critères ; clôture de la mission « Charte de design » à décider.
+
+---
+
 ## 7. FICHIERS DE DOCUMENTATION
 
 | Fichier | Statut | Note |

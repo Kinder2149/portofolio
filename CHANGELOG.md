@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Réflexion : direction « Le carnet de route » acceptée par Kinder
+
+- Détail dans PROJET_CONTEXTE, section 6. Maquettes, charte et plan à venir ; code du site inchangé.
+
 ## 2026-12-13 — Charte de design : retour de Kinder après mise en ligne
 
 - Mission non validée : « c'est pas mal, mais c'est moche, sans âme et personnalité ». Réflexion ouverte sur la direction artistique ; code du site inchangé.
