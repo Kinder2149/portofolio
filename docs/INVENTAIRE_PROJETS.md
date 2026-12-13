@@ -1,4 +1,4 @@
-# Point des projets (2026-12-13, lu dans les fiches) — propositions non validées
+# Point des projets (2026-12-13, lu dans les fiches) — sélection et structure validées par Kinder (« Oui, garde-la »)
 
 ## Erreurs sur le site en ligne
 | Projet | Affiché | Réalité |
