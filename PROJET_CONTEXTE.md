@@ -15,10 +15,10 @@
 STATUT DU PROJET : En production
 MISSION : aucune
 REPRISE
-  Fait : direction « carnet de route », textes et sélection des projets validés ; recherche d'Hermès appliquée ; maquette aimée (« J'aime beaucoup ») mais jugée « un peu triste » ; retouche couleur (un paysage par halte) lancée dans la session « Portfolio : maquette Le carnet de route »
-  Reste : montrer à Kinder la maquette couleur (branche claude/laughing-einstein-6ecf92, docs/maquette_carnet.html) ; charte, plan et critères ; captures (docs/INVENTAIRE_PROJETS.md) ; licence des polices ; « Repas en famille » est-il en ligne ; FlashCard Memory encore mal affiché sur le site
-  Prochaine action : Kinder aime la maquette en couleurs ; écrire la charte en six lignes à partir d'elle (branche claude/laughing-einstein-6ecf92), la lui faire valider, puis plan et critères
-  Branche : claude/reflexion-direction-artistique-bf737d (notes, envoyée, non fusionnée) et claude/laughing-einstein-6ecf92 (maquette), dépôt Kinder2149/portofolio
+  Fait : direction, textes, sélection et maquette en couleurs validés ; charte, plan et critères écrits (docs/PLAN_CARNET.md)
+  Reste : le « je valide » de Kinder sur docs/PLAN_CARNET.md ; puis étapes 1 à 6 du plan
+  Prochaine action : obtenir la validation ; ensuite statut « Plan prêt » et chantier. Aucun code du site avant
+  Branche : claude/infallible-yalow-f5a3c3 (notes, plan et maquette ; envoyée, non fusionnée), dépôt Kinder2149/portofolio
   Date : 2026-12-13
 SERVICES : section 2
 IDÉES PARQUÉES :
