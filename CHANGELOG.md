@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Charte de design, étape 5 : fenêtre, contact, Méthode, Débuts, pied de page
+
+- Technologies écrites en liste de texte, « Lien à venir » retiré, croix de 44 px qui ne chevauche plus rien, Méthode et Débuts alignés à gauche sous leur titre, pied de page aligné, liens et boutons d'au moins 44 px ; contrôles C5 et C6 ajoutés au banc.
+
 ## 2026-12-13 — Charte de design, étape 4 : sections de projets
 
 - Carrousels, flèches et apparitions au défilement retirés : les 13 projets sont visibles, un en grand par section et les autres en liste, vignettes au même format, point vert sur les projets en ligne, émojis retirés des titres ; contrôles C4 et C5 ajoutés au banc.

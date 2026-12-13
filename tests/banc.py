@@ -234,6 +234,73 @@ def fenetre_fermetures(page, largeur):
     return defauts
 
 
+CIBLES = """(racine) => [...document.querySelectorAll(racine)]
+    .filter(e => !e.matches('.projet-ouvrir') && e.getClientRects().length
+                 && getComputedStyle(e).visibility === 'visible')
+    .map(e => [e.innerText.trim() || e.id || e.className, e.getBoundingClientRect()])
+    .filter(([, r]) => r.height < 44 || r.width < 44)
+    .map(([nom, r]) => 'cible trop petite : ' + nom + ' ' + Math.round(r.width) + 'x' + Math.round(r.height))"""
+
+
+@controle("C6 : rien ne dépasse, cibles de 44 px", PAGES_SITE)
+def largeur_cibles(page, largeur):
+    depasse = page.evaluate("""largeur => [...document.querySelectorAll('body *')]
+        .filter(e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible'
+                     && (e.getBoundingClientRect().right > largeur + 1 || e.getBoundingClientRect().left < -1))
+        .map(e => 'dépasse : ' + e.tagName + ' .' + e.className)""", largeur)
+    return depasse + page.evaluate(CIBLES, "a, button")
+
+
+@controle("C5 : contenu des 13 fenêtres", ["accueil-entier"])
+def fenetres_contenu(page, largeur):
+    defauts = []
+    projets = page.locator(OUVRIR_PROJET)
+    for n in range(projets.count()):
+        projets.nth(n).locator(".vignette").click(force=True)
+        page.locator(FENETRE_PROJET).wait_for(state="visible")
+        page.wait_for_timeout(450)  # fin de la transition
+        nom = page.locator(".modal-title").inner_text()
+        defauts += [f"{nom} : {d}" for d in page.evaluate("""() => {
+            const d = [], m = document.getElementById('project-modal');
+            if (m.querySelector('.tag')) d.push('technologies en puces');
+            if (!m.querySelector('.modal-stack')) d.push('technologies absentes');
+            if (/lien à venir/i.test(m.innerText)) d.push('« Lien à venir »');
+            if (getComputedStyle(m).boxShadow === 'none') d.push('fenêtre sans ombre');
+            for (const e of [m, ...m.querySelectorAll('*')])
+                if (e.clientWidth && e.scrollWidth > e.clientWidth + 1) d.push('défilement horizontal : .' + e.className);
+            m.scrollTop = m.scrollHeight;
+            const c = document.getElementById('close-modal').getBoundingClientRect(), r = m.getBoundingClientRect();
+            if (c.top < r.top || c.bottom > r.bottom) d.push('croix hors de la fenêtre après défilement');
+            return d;
+        }""")]
+        defauts += [f"{nom} : {d}" for d in page.evaluate(CIBLES, "#project-modal a, #project-modal button")]
+        page.keyboard.press("Escape")
+        page.locator("#project-modal").wait_for(state="hidden")
+    page.evaluate("() => { document.activeElement.blur(); scrollTo({top: 0, behavior: 'instant'}); }")
+    return defauts
+
+
+@controle("C5 : fiche contact, Méthode et Débuts à la charte", ["fiche-contact"])
+def fiche_textes(page, largeur):
+    return page.evaluate("""() => {
+        const d = [], croix = document.getElementById('close-profile-card').getBoundingClientRect();
+        for (const e of document.querySelectorAll('.profile-card-content > *')) {
+            const zone = document.createRange();
+            zone.selectNodeContents(e);
+            for (const r of zone.getClientRects())
+                if (r.left < croix.right && r.right > croix.left && r.top < croix.bottom && r.bottom > croix.top)
+                    d.push('la croix chevauche : ' + e.innerText);
+        }
+        if (getComputedStyle(document.getElementById('profile-card')).boxShadow !== 'none') d.push('ombre sur la fiche');
+        for (const s of ['.method-text', '.debuts-text']) {
+            const e = document.querySelector(s), titre = e.closest('section').querySelector('h2');
+            if (Math.abs(e.getBoundingClientRect().left - titre.getBoundingClientRect().left) > 1
+                || !['left', 'start'].includes(getComputedStyle(e).textAlign)) d.push('non aligné sur son titre : ' + s);
+        }
+        return d;
+    }""")
+
+
 class Serveur(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass

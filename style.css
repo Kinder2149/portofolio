@@ -78,7 +78,7 @@ a {
 }
 
 .external-link {
-    padding: 6px 14px;
+    padding: 13px 14px;
     border-radius: var(--rayon);
     border: 1px solid var(--filet);
     text-decoration: none;
@@ -334,43 +334,19 @@ main {
     background: #2f7d4f;
 }
 
-/* --- Bloc Méthode --- */
-.method-block {
-    max-width: 850px;
-    margin: 0 auto;
-    padding: 30px;
-    border-radius: var(--rayon);
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-}
-
-.method-text {
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.7;
-    margin-bottom: 1.2rem;
+/* --- Méthode et Mes débuts : texte seul, aligné sur le titre --- */
+.method-text,
+.method-tag,
+.debuts-text {
+    max-width: 65ch;
+    font-size: 1.125rem;
+    line-height: 1.55;
 }
 
 .method-tag {
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: var(--rayon);
-    border: 1px solid var(--filet);
-    font-size: 0.85rem;
+    display: block;
+    margin-top: 24px;
     font-weight: 600;
-}
-
-/* --- Bloc Débuts --- */
-.debuts-block {
-    max-width: 700px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.debuts-text {
-    font-size: 0.95rem;
-    font-weight: 400;
-    line-height: 1.7;
 }
 
 /* --- Modal Projet --- */
@@ -419,70 +395,64 @@ main {
 }
 
 .modal-title {
-    font-size: 1.7rem;
+    font-size: 1.75rem;
     font-weight: 800;
-    margin-bottom: 0.8rem;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
 }
 
-.modal-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 1.2rem;
-}
-
-.modal-tags .tag {
-    padding: .25rem .7rem;
-    border-radius: var(--rayon);
-    font-size: .8rem;
-    background: var(--fond);
-    border: 1px solid var(--filet);
+.modal-stack {
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 16px;
 }
 
 .modal-description {
-    font-size: 0.95rem;
-    font-weight: 400;
-    line-height: 1.7;
-    margin-bottom: 1.3rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
 }
 
 .modal-meta {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.modal-meta:empty {
+    display: none;
 }
 
 .modal-meta-line {
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-
-.modal-meta-line strong {
-    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.55;
 }
 
 .modal-gallery {
     display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    margin-bottom: 1.3rem;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
 }
 
 .modal-gallery img {
     height: 160px;
+    max-width: 100%;
+    object-fit: contain;
     border-radius: var(--rayon);
-    flex-shrink: 0;
     border: 1px solid var(--filet);
 }
 
 .modal-link {
     display: inline-block;
+    line-height: 24px;
     text-decoration: none;
     color: var(--encre);
     background: var(--jaune);
     border: 1px solid var(--jaune);
-    padding: 10px 22px;
+    padding: 11px 24px;
     border-radius: var(--rayon);
     font-weight: 600;
     transition: border-color 0.2s ease;
@@ -490,15 +460,6 @@ main {
 
 .modal-link:hover {
     border-color: var(--encre);
-}
-
-.modal-link-disabled {
-    display: inline-block;
-    padding: 10px 22px;
-    border-radius: var(--rayon);
-    border: 1px solid var(--filet);
-    font-weight: 400;
-    font-size: 0.85rem;
 }
 
 /* --- Fiche de Profil --- */
@@ -526,7 +487,8 @@ main {
     background: var(--blanc);
     border: 1px solid var(--filet);
     border-radius: var(--rayon);
-    padding: 2rem;
+    width: min(90vw, 360px);
+    padding: 24px;
     opacity: 0;
     visibility: hidden;
     transform: scale(0.95);
@@ -544,14 +506,14 @@ main {
 
 .close-button {
     position: absolute;
-    top: 15px;
-    right: 15px;
+    top: 12px;
+    right: 12px;
     background: var(--blanc);
     border: 1px solid var(--filet);
     color: var(--encre);
     font-size: 1.5rem;
-    width: 35px;
-    height: 35px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--rayon);
     cursor: pointer;
     display: flex;
@@ -565,31 +527,33 @@ main {
     border-color: var(--ardoise);
 }
 
-.profile-card-content {
-    text-align: center;
+/* La croix reste à portée quand la fenêtre défile */
+.project-modal .close-button {
+    position: sticky;
+    top: 0;
+    float: right;
+    margin: -8px -8px 8px 12px;
 }
 
 .profile-card-title {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
     font-weight: 800;
-    margin-bottom: 0.5rem;
+    line-height: 1.15;
+    padding-right: 56px;
+    margin-bottom: 8px;
 }
 
 .profile-card-name {
-    font-size: 1.1rem;
-    font-weight: 400;
-    margin-bottom: 1.5rem;
+    font-size: 1.125rem;
+    margin-bottom: 16px;
 }
 
 .profile-card-contact a {
+    display: inline-block;
+    padding: 12px 0;
+    line-height: 20px;
     color: var(--text-color);
-    text-decoration: none;
-    border-bottom: 1px solid var(--filet);
-    transition: border-color 0.3s ease;
-}
-
-.profile-card-contact a:hover {
-    border-color: var(--encre);
+    text-underline-offset: 4px;
 }
 
 /* --- Pied de page --- */
@@ -600,7 +564,21 @@ main {
 }
 
 .legal-footer a {
+    display: inline-block;
+    padding: 12px 0;
+    line-height: 20px;
     margin: 0 8px;
+}
+
+body.portfolio .legal-footer {
+    max-width: 1040px;
+    margin: 0 auto 16px;
+    text-align: left;
+    font-size: 0.875rem;
+}
+
+body.portfolio .legal-footer a {
+    margin: 0 24px 0 0;
 }
 
 /* Pages Confidentialité et Conditions : leurs styles en tête de page datent du
@@ -617,6 +595,18 @@ body .legal-footer a {
 
 body .legal-date {
     opacity: 1;
+}
+
+/* Mouvement réduit : fondu seul */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .project-modal,
+    .profile-card {
+        transition-property: opacity, visibility;
+    }
 }
 
 /* --- Responsive --- */

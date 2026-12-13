@@ -177,7 +177,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeModalButton = document.getElementById('close-modal');
 
     function openModal(item) {
-        const stackTags = (item.stack || []).map(s => `<span class="tag">${s}</span>`).join('');
+        const stack = item.stack
+            ? `<p class="modal-stack"><strong>Technologies :</strong> ${item.stack.join(', ')}</p>`
+            : '';
 
         const metaLines = [];
         if (item.result) metaLines.push(`<p class="modal-meta-line"><strong>Résultat :</strong> ${item.result}</p>`);
@@ -190,11 +192,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const linkHtml = item.link
             ? `<a href="${item.link.url}" target="_blank" rel="noopener noreferrer" class="modal-link">${item.link.label}</a>`
-            : `<span class="modal-link-disabled">Lien à venir</span>`;
+            : '';
 
         modalContent.innerHTML = `
             <h2 class="modal-title">${item.title}</h2>
-            <div class="modal-tags">${stackTags}</div>
+            ${stack}
             <p class="modal-description">${item.pitch}</p>
             ${gallery}
             <div class="modal-meta">${metaLines.join('')}</div>
@@ -203,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         modalOverlay.classList.add('visible');
         modal.classList.add('show');
+        modal.scrollTop = 0;
     }
 
     function closeModal() {
