@@ -13,18 +13,19 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Charte de design du portfolio — En attente de ton test
+MISSION : aucune
 REPRISE
-  Fait : étapes 1 à 7 closes ; vérification finale réussie (C1 à C8) ; « Poppins » corrigé (accord de Kinder) ; fusion dans master le 2026-12-13
-  Reste : test et validation écrite de Kinder
-  Prochaine action : Kinder teste https://keamder.com sur ordinateur et téléphone
-  Branche : mission-charte-design fusionnée, puis supprimée
+  Fait : « Charte de design » close par arrêt ; réflexion (phase 2) : direction « Le carnet de route » acceptée
+  Reste : phrases de Kinder sur ses projets, maquettes de page entière, charte, plan et critères
+  Prochaine action : Kinder envoie une ou deux phrases par grand projet et un souvenir de jeu de piste ; maquettes après le 2026-12-15
+  Branche : claude/reflexion-direction-artistique-bf737d
   Date : 2026-12-13
 SERVICES : section 2
 IDÉES PARQUÉES :
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
   - clavier : faire entrer le focus dans la fenêtre ouverte et le rendre à la fermeture
+  - banc : le contrôle C7 de Confidentialité attend encore « Poppins » dans master, à corriger
 ```
 *(Bloc ajouté le 2026-10-30, validé par Kinder.)*
 
@@ -131,7 +132,7 @@ portofolio/
 
 ### Retour de Kinder sur la charte du 2026-12-13
 
-Après mise en ligne, vérification C1 à C8 réussie : « c'est pas mal, mais c'est moche, sans âme et personnalité ». La mission n'est pas validée. La direction artistique est à revoir en réflexion ; la charte ci-dessus reste celle du site en ligne tant qu'une nouvelle n'est pas acceptée.
+Après mise en ligne, vérification C1 à C8 réussie : « c'est pas mal, mais c'est moche, sans âme et personnalité ». La mission n'est pas validée, et a été close par arrêt le 2026-12-13. La direction artistique est à revoir en réflexion ; la charte ci-dessus reste celle du site en ligne tant qu'une nouvelle n'est pas acceptée.
 
 ---
 
@@ -144,7 +145,7 @@ Phase 2. Ni charte ni plan encore : ils se valideront sur maquettes de page enti
 - Projets rangés par destinataire : pour moi (Vault Read, Vault Watch, FlashCard Memory), pour un club (Ultimate Frisbee Manager), pour jouer (ClipFactory, Escape room), pour des clients (OPPI, Subteal, les restaurants), pour mon équipe d'IA (Jarvis, Big Bertha, Brain).
 - Chaque grand projet : pourquoi il existe et où il en est, avec les mots de Kinder. La méthode devient « les règles du jeu ».
 - Images : nouvelles captures propres, à inclure dans la mission.
-- Reste : phrases de Kinder sur ses projets, maquettes (après le 2026-12-15, forfait), charte, plan, critères ; clôture de la mission « Charte de design » à décider.
+- Reste : phrases de Kinder sur ses projets, maquettes (après le 2026-12-15, forfait), charte, plan, critères.
 
 ---
 
