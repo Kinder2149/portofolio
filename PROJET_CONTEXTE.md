@@ -15,9 +15,9 @@
 STATUT DU PROJET : En production
 MISSION : aucune
 REPRISE
-  Fait : direction « Le carnet de route » et textes confirmés ; première maquette pleine page (branche claude/laughing-einstein-6ecf92, docs/maquette_carnet.html)
-  Reste : retour de Kinder sur la maquette, charte, plan et critères
-  Prochaine action : Kinder dit ce qui lui plaît et ce qui sonne faux ; reprise après le 2026-12-15 (pause forfait à 90 %)
+  Fait : textes et sélection validés ; recherche d'Hermès appliquée ; maquette 2e passage (branche claude/laughing-einstein-6ecf92, docs/maquette_carnet.html)
+  Reste : retour de Kinder, captures (docs/INVENTAIRE_PROJETS.md), licence des polices, statut de Repas en famille, charte, plan et critères
+  Prochaine action : après le 2026-12-15, conversation neuve : lire ce bloc, docs/REFLEXION_CARNET.md et INVENTAIRE_PROJETS.md, recueillir le retour de Kinder
   Branche : claude/reflexion-direction-artistique-bf737d
   Date : 2026-12-13
 SERVICES : section 2
