@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Charte de design : retour de Kinder après mise en ligne
+
+- Mission non validée : « c'est pas mal, mais c'est moche, sans âme et personnalité ». Réflexion ouverte sur la direction artistique ; code du site inchangé.
+
 ## 2026-12-13 — Police de la page Confidentialité : nom corrigé (décision de Kinder)
 
 - Dans confidentialite.html, « Poppins » devient « Bricolage Grotesque » (seul mot changé, phrase devenue fausse) ; exception admise au contrôle C7 du banc, qui compare désormais au texte de master avec ce seul remplacement. Banc complet vert (18 contrôles).

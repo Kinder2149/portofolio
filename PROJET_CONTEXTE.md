@@ -129,6 +129,12 @@ portofolio/
 
 ---
 
+### Retour de Kinder sur la charte du 2026-12-13
+
+Après mise en ligne, vérification C1 à C8 réussie : « c'est pas mal, mais c'est moche, sans âme et personnalité ». La mission n'est pas validée. La direction artistique est à revoir en réflexion ; la charte ci-dessus reste celle du site en ligne tant qu'une nouvelle n'est pas acceptée.
+
+---
+
 ## 7. FICHIERS DE DOCUMENTATION
 
 | Fichier | Statut | Note |
