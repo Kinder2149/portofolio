@@ -1,10 +1,10 @@
 # CHANGELOG — Portfolio Keamder
 
-## 2026-12-13 — Mission « Le carnet de route » : chantier fait, pas encore en ligne
+## 2026-12-13 — Mission « Le carnet de route » : mis en ligne (accord de Kinder), en attente de son test
 
 - Nouvelle page en carnet de route (paysage par halte, sentier, photos, tampons), polices contenues dans le site, pages Confidentialité et Conditions au même habit (la mention Google Fonts, devenue fausse, est retirée).
 - Captures faites : Vie en jeu, Le Comptoir, Pilotage (démonstration), Pointe de Rêve. Non refaites : Ultimate Frisbee, FlashCard, Escape room. Repas en famille sans capture (connexion nécessaire).
-- Banc adapté à la nouvelle charte : vert. Fusion en attente de l'accord écrit de Kinder.
+- Banc adapté à la nouvelle charte : vert. Fusion dans master avec l’accord écrit de Kinder.
 
 ## 2026-12-13 — Retouche : Vault Watch publié, Hermès à la place de LibreChat Jarvis
 

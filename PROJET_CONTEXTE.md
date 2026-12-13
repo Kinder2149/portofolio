@@ -13,12 +13,12 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Le carnet de route — En attente de ton test (chantier fait, pas encore en ligne)
+MISSION : Le carnet de route — En attente de ton test (en ligne depuis le 2026-12-13)
 REPRISE
   Fait : étapes 1, 2, 3, 5 et vérification finale, banc vert ; étape 4 (captures) partielle
-  Reste : accord de fusion de Kinder, puis son test sur keamder.com ; captures Ultimate Frisbee, FlashCard, Escape room à refaire et Repas en famille à faire
-  Prochaine action : Kinder donne (ou refuse) l'accord de fusion dans master
-  Branche : claude/awesome-sutherland-e5bef7 (envoyée, non fusionnée), dépôt Kinder2149/portofolio
+  Reste : test de Kinder sur keamder.com ; captures Ultimate Frisbee, FlashCard, Escape room à refaire et Repas en famille à faire
+  Prochaine action : Kinder teste keamder.com et valide (ou signale ce qui ne va pas)
+  Branche : master (fusion avec l’accord écrit de Kinder le 2026-12-13), dépôt Kinder2149/portofolio
   Date : 2026-12-13
 SERVICES : section 2
 IDÉES PARQUÉES :
