@@ -1,0 +1,13 @@
+# Réflexion « Le carnet de route » : matière et textes proposés (non validés)
+
+Sources : fiches des projets, textes et images du site. À confirmer par Kinder.
+
+- Vault Watch : « Je voulais remplacer TVShowTime pour suivre mes films et séries. Elle est sur le Play Store depuis septembre 2026. »
+- Ultimate Frisbee Manager : « Un outil pour préparer les séances d'ultimate : exercices, entraînements, matchs. Une dizaine de personnes l'utilisent. »
+- ClipFactory Empire : « Un jeu : une machine, des trombones, un empire à bâtir. Sur le Play Store depuis avril 2025. »
+- OPPI : « La boutique en ligne d'une marque de jouets, réalisée en mission pour une agence. »
+- Hermès (à la place de LibreChat Jarvis, dossiers archivés) : « Mon équipe d'agents spécialistes, qui tourne sur mon propre serveur. »
+- Haut de page, souvenir (assets/la_legende_du_graoully.PNG) : « Avec les jeunes du centre socio-culturel Gilbert Jansem, à Marly, on a monté une chasse au trésor : des énigmes dans la ville, des QR codes, et la descendance d'un dragon à retrouver. »
+
+Matière pour les maquettes : anciens sites d'événements dans assets/ (Graoully, Enquête dans le Multivers, Mythologie Escape, jeux olympiques de Marly, CSC).
+À corriger dans la mission : Vault Watch est affiché « Publication sur le Play Store dans quelques jours » alors qu'il est publié depuis le 15/09/2026.
