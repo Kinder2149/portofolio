@@ -135,10 +135,27 @@ h1{font-size:36px}h1 .avant{font-size:24px}
 .assos article:nth-child(2){margin-top:48px}
 .assos .venir{margin-bottom:18px}
 @media(max-width:760px){.boussole{display:none}.petits{grid-template-columns:1fr}.petit:nth-child(2),.assos article:nth-child(2){margin-top:0}h1{font-size:34px}}
+
+/* --- un paysage par halte --- */
+.page{z-index:auto}
+#trace{z-index:-1}
+.fond{position:absolute;z-index:-2;pointer-events:none;line-height:0}
+.fond svg{display:block}
+.etape{padding-bottom:190px}
+.main{font-size:31px}.photo figcaption{font-size:28px}.clients p{font-size:19px}.pied{font-size:17px}.etat{font-size:18px}
+.photo,.fiche,.regles,.venir{--encre:#2b3546;--stylo:#2d4b73;color:var(--encre)}
+.etape h2{color:var(--titre)}
+.etape{color:var(--encre)}
+.balise{background:var(--titre);border:3px solid #fff6e8;box-shadow:0 0 0 2px #1f2638}
+.balise svg{width:88%;height:88%}
+.arrivee{background:none;color:#2a1710;z-index:auto;padding-top:120px}
+.arrivee .main,.arrivee a{color:#2a1710}
+.arrivee .bouton{background:var(--jaune)}
+@media(max-width:760px){.etape{padding-bottom:130px}.main{font-size:27px}.photo figcaption{font-size:25px}.clients p{font-size:18px}}
 </style>
 </head>
 <body>
-<svg id="trace" aria-hidden="true"><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path id="rev" fill="none" stroke="#fff" stroke-width="10"/></mask><path id="sentier" mask="url(#m)" fill="none" stroke="#2b3546" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/></svg>
+<svg id="trace" aria-hidden="true"><linearGradient id="teintes" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"></linearGradient><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path id="rev" fill="none" stroke="#fff" stroke-width="10"/></mask><path id="sentier" mask="url(#m)" fill="none" stroke="url(#teintes)" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/></svg>
 
 <div class="page">
 
@@ -305,8 +322,68 @@ h1{font-size:36px}h1 .avant{font-size:24px}
 </footer>
 
 <script>
+// Paysages : un par halte (couleur, relief dessiné à la jonction, couleur du sentier).
+const D='#1f2638', L='#fff6e8';
+const HALTES=[
+ //  fond      relief lointain  texte  titre     sentier
+ ['#f8d5ac','#f8d5ac',D,'#8a2a14','#8a2a14','plat'],     // petit matin
+ ['#a8321f','#e0714a',L,'#ffd978','#ffd978','crete'],    // braise du Graoully
+ ['#8fcde3','#c4e6ef',D,'#0b4560','#0b4560','eau'],      // lac
+ ['#b3d36b','#d6e8a4',D,'#24501a','#24501a','collines'], // prairie
+ ['#46286a','#ee8434',L,'#ffb35c','#ffb35c','camp'],     // veillée
+ ['#e2906a','#f0b794','#2a1208','#4f1705','#4f1705','mesa'], // terre cuite
+ ['#1b2440','#3d4d78',L,'#ffd978','#cfd9f5','sapins'],   // nuit
+ ['#33446b','#1b2440',L,'#ffd978','#cfd9f5','collines'], // fin de nuit
+ ['#f3d288','#f9e5b4',D,'#7a3a0c','#7a3a0c','collines'], // sable des débuts
+ ['#f69a4a','#ffc46b','#2a1710','#2a1710','#2a1710','soleil'] // lever de soleil
+];
+function relief(type,W,H,c,loin){
+  const n=Math.max(4,Math.round(W/170)), p=W/n;
+  const vague=(y,a,dec)=>{let d=`M0 ${H}V${y}`;for(let i=-1;i<=n;i++){const x=i*p+dec;d+=`Q${x+p/4} ${y-a} ${x+p/2} ${y}T${x+p} ${y}`}return d+`V${H}Z`};
+  const sapin=(x,h,col)=>`<path fill="${col}" d="M${x} ${H-h}l${h*.2} ${h*.34}h${-h*.08}l${h*.22} ${h*.34}h${-h*.1}l${h*.24} ${h*.32}h${-h*.96}l${h*.24} ${-h*.32}h${-h*.1}l${h*.22} ${-h*.34}h${-h*.08}z"/>`;
+  const path=(d,col)=>`<path fill="${col}" d="${d}"/>`;
+  let s='';
+  if(type==='crete'){ // échine de dragon
+    const dents=(y,h,dec,col)=>{let d=`M0 ${H}V${y}`;for(let i=-1;i<=n*2;i++){const x=i*p/2+dec;d+=`L${x+p*.1} ${y}Q${x+p*.35} ${y-h*.3} ${x+p*.45} ${y-h}Q${x+p*.42} ${y-h*.2} ${x+p*.5} ${y}`}return path(d+`L${W+p} ${y}V${H}Z`,col)};
+    s=dents(H*.66,H*.5,p/4,loin)+dents(H*.82,H*.34,0,c);
+  } else if(type==='eau'){ s=path(vague(H*.42,16,p/3),loin)+path(vague(H*.66,14,0),'#ffffff66')+path(vague(H*.78,12,p/2),c);
+  } else if(type==='collines'){ s=path(vague(H*.55,H*.5,p/2),loin)+path(vague(H*.8,H*.34,0),c);
+    for(let i=0;i<n;i+=2) s+=sapin(i*p+p*.3,H*.42,c);
+  } else if(type==='camp'){ s=path(vague(H*.66,H*.4,p/3),loin)+path(vague(H*.86,H*.18,0),c);
+    for(let i=0;i<n;i++){const x=i*p+p*.45;
+      s+= i%2? sapin(x,H*.62,c) : `<path fill="${c}" d="M${x-46} ${H*.9}L${x} ${H*.26}L${x+46} ${H*.9}Z"/><path fill="#ffd978" d="M${x-13} ${H*.9}L${x} ${H*.52}L${x+13} ${H*.9}Z"/>`}
+  } else if(type==='mesa'){ let d=`M0 ${H}V${H*.7}`;for(let i=0;i<n;i++){const x=i*p,y=H*(i%2?.2:.42);d+=`L${x+p*.15} ${H*.7}L${x+p*.3} ${y}H${x+p*.68}L${x+p*.85} ${H*.7}`}
+    s=path(d+`H${W}V${H}Z`,loin)+path(vague(H*.82,H*.22,0),c);
+  } else if(type==='sapins'){ for(let x=10,i=0;x<W;x+=44,i++) s+=sapin(x+12,H*(.5+.3*((i*7)%5)/5),loin);
+    for(let x=-10,i=0;x<W;x+=58,i++) s+=sapin(x,H*(.38+.34*((i*3)%4)/4),c);
+    s+=path(`M0 ${H}V${H*.86}H${W}V${H}Z`,c);
+  } else if(type==='soleil'){ const x=W*.72;
+    s=`<circle cx="${x}" cy="${H*.72}" r="${H*.62}" fill="#ffd45c"/>`+path(`M0 ${H}V${H*.8}L${W*.18} ${H*.3}L${W*.34} ${H*.72}L${W*.5} ${H*.45}L${W*.68} ${H*.82}L${W*.86} ${H*.5}L${W} ${H*.76}V${H}Z`,'#d9642f')+path(vague(H*.88,H*.16,0),c);
+  }
+  return s;
+}
+function etoiles(W,h,haut){let s='';for(let i=0;i<Math.round(W*h/14000);i++){const x=(i*397)%W,y=haut+(i*211)%h,r=1+(i%3)*.7;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff6e8" opacity="${.35+(i%4)*.15}"/>`}return s}
+function courbes(W,y0,h,col){let s='';for(let k=0,y=y0+170;y<y0+h-80;y+=330,k++){const x=k%2?W*.9:W*.08;for(let r=1;r<5;r++)s+=`<ellipse cx="${x}" cy="${y}" rx="${r*62}" ry="${r*38}" transform="rotate(${k%2?18:-22} ${x} ${y})" fill="none" stroke="${col}" stroke-opacity=".13" stroke-width="2"/>`}return s}
+let zones=[];
+function paysage(){
+  document.querySelectorAll('.fond').forEach(f=>f.remove());
+  const W=document.documentElement.clientWidth, H=W<=760?80:140;
+  zones=[...document.querySelectorAll('.couverture,.etape,.arrivee')].map((el,i)=>{
+    const [c,loin,txt,titre,sentier,type]=HALTES[i];
+    el.style.setProperty('--encre',txt); el.style.setProperty('--titre',titre);
+    el.style.setProperty('--stylo',titre); el.style.setProperty('--crayon',txt);
+    el.style.position='relative';
+    const r=el.getBoundingClientRect(), haut=i?H:0, h=Math.ceil(r.height)+haut+1;
+    const f=document.createElement('div'); f.className='fond';
+    f.style.cssText=`left:${-r.left}px;top:${-haut}px;width:${W}px;height:${h}px`;
+    f.innerHTML=`<svg width="${W}" height="${h}">${i?relief(type,W,H,c,loin):''}<rect y="${haut?H-1:0}" width="${W}" height="${h}" fill="${c}"/>${courbes(W,haut,h-haut,txt)}${type==='sapins'||i===7?etoiles(W,h-H-60,H+20):''}</svg>`;
+    el.prepend(f);
+    return {haut:r.top+scrollY-haut/2,col:sentier};
+  });
+}
 // Le tracé : descend dans la marge de chaque étape, puis traverse entre deux étapes.
 function tracer(){
+  paysage();
   const svg=document.getElementById('trace'), tel=innerWidth<=760;
   svg.setAttribute('width',document.documentElement.clientWidth);
   svg.setAttribute('height',0);
@@ -324,6 +401,9 @@ function tracer(){
   const bas=document.querySelector('.arrivee').offsetTop;
   svg.setAttribute('height',bas);
   svg.querySelector('#sentier').setAttribute('d',d);
+  const g=svg.querySelector('#teintes'); g.setAttribute('y2',bas);
+  g.innerHTML=zones.map((z,i)=>{const a=Math.max(0,z.haut)/bas,b=(zones[i+1]?zones[i+1].haut:bas)/bas;
+    return `<stop offset="${a}" stop-color="${z.col}"/><stop offset="${Math.min(1,b)}" stop-color="${z.col}"/>`}).join('');
   svg.querySelector('#rev').setAttribute('d',d);
   avancer();
 }
