@@ -176,7 +176,7 @@ def projets_visibles(page, largeur):
         if (projets.length !== 13) defauts.push(projets.length + ' projets');
         const grands = [...document.querySelectorAll('.category-section')]
             .flatMap(s => [...s.querySelectorAll('.projet.vedette h3')].map(h => h.innerText.trim())).join(' | ');
-        if (grands !== 'LibreChat Jarvis | Ultimate Frisbee Manager | OPPI') defauts.push('en grand : ' + grands);
+        if (grands !== 'Hermès | Ultimate Frisbee Manager | OPPI') defauts.push('en grand : ' + grands);
         if (document.querySelector('[class*="carousel"]')) defauts.push('carrousel présent');
         const code = await (await fetch('script.js')).text();
         if (code.includes('IntersectionObserver')) defauts.push('apparition au défilement');
@@ -369,12 +369,7 @@ def pages_juridiques(page, largeur):
                                capture_output=True, text=True, encoding="utf-8")
     if reference.returncode != 0:
         return defauts + [f"master:{fichier} introuvable"]
-    # Seule exception admise (décision de Kinder, 2026-12-13) : « Poppins » devient « Bricolage Grotesque ».
     attendu = texte_de(reference.stdout)
-    if fichier == "confidentialite.html":
-        if attendu.count("« Poppins »") != 1:
-            return defauts + ["master : « Poppins » absent ou présent plusieurs fois, exception non applicable"]
-        attendu = attendu.replace("« Poppins »", "« Bricolage Grotesque »")
     reel = texte_de(page.content())
     if reel != attendu:
         rang = next((k for k, (a, b) in enumerate(zip(reel, attendu)) if a != b), min(len(reel), len(attendu)))
@@ -383,7 +378,7 @@ def pages_juridiques(page, largeur):
 
 
 TITRES_SECTIONS = ["Architecture IA", "Apps et jeux", "Missions clientes", "Méthode", "Mes débuts"]
-TITRES_PROJETS = ["LibreChat Jarvis", "Escape room", "FlashCard Memory", "Ultimate Frisbee Manager", "ClipFactory Empire"]
+TITRES_PROJETS = ["Hermès", "Escape room", "FlashCard Memory", "Ultimate Frisbee Manager", "ClipFactory Empire"]
 PITCHS_PROJETS = {
     "Ultimate Frisbee Manager": "La gestion complète d'un club de sport : exercices, entraînements et matchs. Une dizaine de personnes l'utilisent.",
     "ClipFactory Empire": "Un jeu de gestion : on part d'une machine et on bâtit un empire du trombone.",
