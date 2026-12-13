@@ -1,6 +1,6 @@
-# Réflexion « Le carnet de route » : matière et textes proposés (non validés)
+# Réflexion « Le carnet de route » : matière et textes
 
-Sources : fiches des projets, textes et images du site. À confirmer par Kinder.
+Sources : fiches des projets, textes et images du site. **Confirmés par Kinder le 2026-12-13** (« Oui, c'est juste »), dont Hermès à la place de LibreChat Jarvis et la mention de Marly et du centre.
 
 - Vault Watch : « Je voulais remplacer TVShowTime pour suivre mes films et séries. Elle est sur le Play Store depuis septembre 2026. »
 - Ultimate Frisbee Manager : « Un outil pour préparer les séances d'ultimate : exercices, entraînements, matchs. Une dizaine de personnes l'utilisent. »

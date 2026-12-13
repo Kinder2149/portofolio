@@ -16,8 +16,8 @@ STATUT DU PROJET : En production
 MISSION : aucune
 REPRISE
   Fait : « Charte de design » close par arrêt ; réflexion (phase 2) : direction « Le carnet de route » acceptée
-  Reste : phrases de Kinder sur ses projets, maquettes de page entière, charte, plan et critères
-  Prochaine action : Kinder envoie une ou deux phrases par grand projet et un souvenir de jeu de piste ; maquettes après le 2026-12-15
+  Reste : maquettes de page entière, charte, plan et critères
+  Prochaine action : après le 2026-12-15, faire les maquettes (ordinateur et 390 px) avec docs/REFLEXION_CARNET.md
   Branche : claude/reflexion-direction-artistique-bf737d
   Date : 2026-12-13
 SERVICES : section 2
