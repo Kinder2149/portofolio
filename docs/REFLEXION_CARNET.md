@@ -25,3 +25,5 @@ Matière pour les maquettes : anciens sites d'événements dans assets/ (Graoull
 ## Retour de Kinder sur la maquette (2026-12-13)
 
 « J'aime beaucoup mais c'est un peu triste, ça manque de couleur et de nuance. » Retouche demandée : le paysage change à chaque halte du chemin (une couleur et un décor par halte).
+
+- Maquette en couleurs (un paysage par halte) : « j'aime beaucoup » (Kinder, 2026-12-13). Elle sert de base à la charte.
