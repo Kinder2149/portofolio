@@ -21,3 +21,7 @@ Matière pour les maquettes : anciens sites d'événements dans assets/ (Graoull
 - Photos tournées de 1 à 2 degrés, bords irréguliers, tampon tourné, légendes manuscrites.
 - Éviter : dégradés, cartes uniformes en grille, ombres identiques.
 - Sites à regarder : https://www.forgestudio.space/projects/slow-road-diaries/ · https://andy.moliski.net/work/atrailtale · https://www.awwwards.com/case-study-in-the-footsteps-of-battuta-by-makemepulse.html · https://sharphaw.com/cases/fernweh/details
+
+## Retour de Kinder sur la maquette (2026-12-13)
+
+« J'aime beaucoup mais c'est un peu triste, ça manque de couleur et de nuance. » Retouche demandée : le paysage change à chaque halte du chemin (une couleur et un décor par halte).
