@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Charte de design, étape 3 : premier écran
+
+- Bandeau bleu ardoise (nom, bande jaune, phrase, preuve, « Demander un devis », LinkedIn, grand personnage qui ouvre la fiche contact), menu en texte simple qui défile avec la page ; photo ronde fixe retirée ; contrôles C1 et C2 ajoutés au banc.
+
 ## 2026-12-13 — Charte de design, étape 2 : fondations
 
 - Fond clair, texte encre, Bricolage Grotesque à la place de Poppins (page principale), coins de 8 px, filet de 1 px ; dégradés, halos, fond animé, verre dépoli et ombres (hors fenêtre de détail) retirés, ainsi que le code devenu mort ; deux contrôles ajoutés au banc.

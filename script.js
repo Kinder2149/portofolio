@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modalOverlay.addEventListener('click', closeModal);
 
     // --- 5. Fiche de profil ---
-    const profilePic = document.querySelector('.profile-pic-static');
+    const profilePic = document.querySelector('.perso');
     const profileOverlay = document.getElementById('profile-overlay');
     const profileCard = document.getElementById('profile-card');
     const closeProfileButton = document.getElementById('close-profile-card');

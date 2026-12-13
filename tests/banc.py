@@ -33,7 +33,7 @@ LARGEURS = {1280: 800, 390: 844}  # largeur : hauteur
 # Sélecteurs des fenêtres : à ajuster ici si une étape les renomme.
 OUVRIR_PROJET = ".project-card"
 FENETRE_PROJET = "#project-modal.show"
-OUVRIR_CONTACT = ".profile-pic-static"
+OUVRIR_CONTACT = ".perso"
 FICHE_CONTACT = "#profile-card.show"
 
 # nom (= nom de la capture), page, (à toucher, à voir apparaître), capture de la page entière
@@ -104,6 +104,68 @@ def formes_effets(page, largeur):
         }
         return [...defauts];
     }""")
+
+
+@controle("C1 : premier écran", ["accueil"])
+def premier_ecran(page, largeur):
+    return page.evaluate("""largeur => {
+        const defauts = [], h = innerHeight;
+        const textes = {
+            '.hero-title': 'Valentin Coutry',
+            '.hero-quoi': 'Je conçois des applications et des agents IA, et je les livre.',
+            '.hero-preuve': "En ligne aujourd'hui : un outil de club utilisé, un jeu sur le Play Store, des boutiques clientes.",
+            '.bouton-devis': 'Demander un devis',
+            '.lien-linkedin': 'LinkedIn',
+        };
+        for (const [s, texte] of Object.entries(textes)) {
+            const e = document.querySelector(s);
+            if (!e) { defauts.push('absent ' + s); continue; }
+            if (e.innerText.trim() !== texte) defauts.push('texte de ' + s + ' : ' + e.innerText);
+            const r = e.getBoundingClientRect();
+            if (!r.height || r.top < 0 || r.bottom > h) defauts.push('hors écran : ' + s);
+        }
+        const devis = document.querySelector('.bouton-devis');
+        if (devis && !devis.href.includes('atelier-connecte.github.io/Atelier-Connect-')) defauts.push('devis mène à ' + devis.href);
+        const img = document.querySelector('.perso img');
+        if (!img) return [...defauts, 'personnage absent'];
+        if (img.alt !== 'Portrait illustré de Valentin, capuche et sac à dos') defauts.push('texte alternatif : ' + img.alt);
+        const r = img.getBoundingClientRect(), limite = largeur < 768 ? h + 80 : h - 100;
+        if (r.width < 200 || r.top > limite) defauts.push('personnage trop bas ou trop petit : ' + r.top + ' / ' + r.width);
+        return defauts;
+    }""", largeur)
+
+
+@controle("C2 : bandeau, bande jaune, menu", ["accueil"])
+def bandeau_menu(page, largeur):
+    return page.evaluate("""largeur => {
+        const defauts = [], style = e => getComputedStyle(e);
+        const tete = document.querySelector('.tete');
+        if (!tete) return ['bandeau absent'];
+        const t = tete.getBoundingClientRect();
+        if (style(tete).backgroundColor !== 'rgb(89, 114, 143)') defauts.push('bandeau ' + style(tete).backgroundColor);
+        if (t.left !== 0 || t.top !== 0 || t.width < document.documentElement.clientWidth) defauts.push('bandeau pas en pleine largeur');
+        if (style(tete).position !== 'static') defauts.push('menu qui ne défile pas avec la page');
+        const bande = document.querySelector('.bande'), nom = document.querySelector('.hero-title');
+        const ecart = bande.getBoundingClientRect().top - nom.getBoundingClientRect().bottom;
+        if (style(bande).backgroundColor !== 'rgb(221, 189, 62)' || ecart < 0 || ecart > 32) defauts.push('bande jaune absente sous le nom');
+        const liens = [...document.querySelectorAll('.category-nav a')];
+        const noms = liens.map(a => a.innerText.trim()).join(' | ');
+        if (noms !== 'Architecture IA | Apps et jeux | Missions clientes | Méthode | Mes débuts') defauts.push('menu : ' + noms);
+        for (const a of liens) {
+            const r = a.getBoundingClientRect(), s = style(a);
+            if (r.left < 0 || r.right > largeur) defauts.push('entrée coupée : ' + a.innerText);
+            if (r.height < 44) defauts.push('entrée de menu trop basse : ' + r.height);
+            if (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.borderTopStyle !== 'none') defauts.push('menu pas en texte simple');
+        }
+        const perso = document.querySelector('.perso');
+        for (const e of [perso, perso.querySelector('img')]) {
+            const s = style(e);
+            if (s.position === 'fixed' || s.borderTopStyle !== 'none' || s.borderTopLeftRadius !== '0px'
+                || s.boxShadow !== 'none' || s.backgroundColor !== 'rgba(0, 0, 0, 0)') defauts.push('cadre autour du personnage');
+        }
+        if (document.querySelector('.profile-pic-static')) defauts.push('ancienne photo ronde présente');
+        return [...new Set(defauts)];
+    }""", largeur)
 
 
 class Serveur(SimpleHTTPRequestHandler):

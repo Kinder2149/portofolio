@@ -54,25 +54,7 @@ a {
     color: inherit;
 }
 
-/* --- Photo de Profil Statique --- */
-.profile-pic-static {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    width: 60px;
-    height: 60px;
-    border-radius: var(--rayon);
-    border: 1px solid var(--filet);
-    z-index: 101;
-    transition: transform 0.3s ease;
-    cursor: pointer;
-}
-
-.profile-pic-static:hover {
-    transform: scale(1.1);
-}
-
-/* --- En-tête / Navigation --- */
+/* --- En-tête des pages Confidentialité et Conditions --- */
 .site-header {
     position: fixed;
     top: 0;
@@ -83,39 +65,9 @@ a {
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    padding: 15px 15px 15px 100px;
+    padding: 15px;
     background: var(--fond);
     border-bottom: 1px solid var(--filet);
-}
-
-.category-nav {
-    display: flex;
-    gap: 8px;
-    max-width: 100%;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-}
-
-.category-nav::-webkit-scrollbar {
-    display: none;
-}
-
-.nav-link {
-    flex-shrink: 0;
-    padding: 8px 14px;
-    border-radius: var(--rayon);
-    border: 1px solid var(--filet);
-    background-color: var(--blanc);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: border-color 0.2s ease;
-}
-
-.nav-link:hover {
-    border-color: var(--ardoise);
 }
 
 .external-links {
@@ -140,32 +92,136 @@ a {
     border-color: var(--ardoise);
 }
 
-.external-link-accent {
-    background-color: var(--jaune);
-    border-color: var(--jaune);
-    font-weight: 600;
+/* --- Premier écran (page principale) --- */
+body.portfolio {
+    padding: 0;
 }
 
-.external-link-accent:hover {
-    border-color: var(--encre);
+.portfolio main,
+.portfolio .legal-footer {
+    padding-left: 24px;
+    padding-right: 24px;
 }
 
-/* --- Hero --- */
+.tete {
+    background: var(--ardoise);
+    color: var(--blanc);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    margin-bottom: 80px;
+}
+
+.tete-contenu {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.tete :focus-visible {
+    outline-color: var(--blanc);
+}
+
+.category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    padding-top: 16px;
+}
+
+.nav-link {
+    padding: 12px 0;
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.nav-link:hover,
+.lien-linkedin:hover {
+    text-decoration: underline;
+}
+
 .hero {
-    max-width: 700px;
-    margin: 0 auto 3rem;
-    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 32px;
+    align-items: end;
+    padding-top: 48px;
+}
+
+.hero-texte {
+    padding-bottom: 48px;
 }
 
 .hero-title {
-    font-size: 2.4rem;
+    font-size: 4rem;
     font-weight: 800;
-    margin-bottom: 0.5rem;
+    line-height: 1.05;
+    margin-bottom: 16px;
 }
 
-.hero-subtitle {
-    font-size: 1.1rem;
-    font-weight: 400;
+/* Détail signature : la bande jaune du sac à dos */
+.bande {
+    display: block;
+    width: 96px;
+    height: 12px;
+    background: var(--jaune);
+    margin-bottom: 24px;
+}
+
+.hero-quoi {
+    font-size: 1.5rem;
+    line-height: 1.35;
+    max-width: 24ch;
+    margin-bottom: 12px;
+}
+
+.hero-preuve {
+    font-size: 1rem;
+    max-width: 52ch;
+    margin-bottom: 24px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+}
+
+.bouton-devis {
+    background: var(--jaune);
+    color: var(--encre);
+    border: 1px solid var(--jaune);
+    border-radius: var(--rayon);
+    padding: 11px 24px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bouton-devis:hover {
+    border-color: var(--encre);
+}
+
+.lien-linkedin {
+    padding: 12px 0;
+}
+
+/* Le disque de l'image a la couleur du bandeau : seul le personnage se voit */
+.perso {
+    display: block;
+    width: 340px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.perso img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Retire le lisere clair du disque, sans couper le sac ni le personnage */
+    clip-path: polygon(99.0% 50.4%, 99.0% 52.2%, 98.9% 53.9%, 98.7% 55.6%, 98.5% 57.3%, 98.3% 59.0%, 97.9% 60.7%, 97.6% 62.4%, 97.1% 64.1%, 96.6% 65.7%, 96.1% 67.3%, 95.5% 68.9%, 94.8% 70.5%, 94.1% 72.1%, 93.3% 73.6%, 92.5% 75.1%, 91.6% 76.6%, 90.7% 78.0%, 89.7% 79.5%, 88.6% 80.8%, 87.6% 82.2%, 86.5% 83.5%, 85.3% 84.7%, 84.1% 85.9%, 82.8% 87.1%, 81.5% 88.3%, 80.2% 89.3%, 78.9% 90.4%, 77.5% 91.4%, 76.0% 92.3%, 75.2% 94.3%, 73.8% 95.5%, 72.3% 96.3%, 70.7% 97.1%, 69.1% 97.8%, 67.4% 98.4%, 65.7% 98.7%, 64.1% 99.6%, 62.4% 100.0%, 60.6% 100.0%, 58.8% 100.0%, 57.0% 100.0%, 55.3% 100.0%, 53.6% 100.0%, 51.8% 100.0%, 50.1% 100.0%, 48.4% 100.0%, 46.6% 100.0%, 44.9% 100.0%, 43.1% 100.0%, 41.3% 100.0%, 39.5% 100.0%, 37.7% 100.0%, 35.9% 100.0%, 34.3% 99.4%, 32.7% 98.8%, 31.0% 98.2%, 29.3% 97.5%, 27.7% 96.7%, 26.2% 95.8%, 25.3% 93.8%, 24.2% 92.3%, 22.7% 91.4%, 18.9% 93.8%, 17.4% 92.7%, 15.9% 91.5%, 14.6% 90.2%, 14.2% 87.9%, 14.1% 85.5%, 13.7% 83.5%, 12.6% 82.2%, 11.5% 80.8%, 10.5% 79.5%, 9.5% 78.0%, 8.6% 76.6%, 7.7% 75.1%, 6.9% 73.6%, 6.1% 72.1%, 5.4% 70.5%, 4.7% 68.9%, 4.1% 67.3%, 3.6% 65.7%, 3.1% 64.1%, 2.6% 62.4%, 2.2% 60.7%, 1.9% 59.0%, 1.7% 57.3%, 1.4% 55.6%, 1.3% 53.9%, 1.2% 52.2%, 1.2% 50.4%, 1.2% 48.7%, 1.3% 47.0%, 1.4% 45.3%, 1.7% 43.6%, 1.9% 41.9%, 2.2% 40.2%, 2.6% 38.5%, 3.1% 36.8%, 3.6% 35.2%, 4.1% 33.6%, 4.7% 32.0%, 5.4% 30.4%, 6.1% 28.8%, 6.9% 27.3%, 7.7% 25.8%, 8.6% 24.3%, 9.5% 22.8%, 10.5% 21.4%, 11.5% 20.1%, 12.6% 18.7%, 13.7% 17.4%, 14.9% 16.2%, 16.1% 14.9%, 17.4% 13.8%, 18.7% 12.6%, 20.0% 11.6%, 21.3% 10.5%, 22.7% 9.5%, 24.2% 8.6%, 25.6% 7.7%, 27.1% 6.9%, 28.7% 6.1%, 30.2% 5.4%, 31.8% 4.7%, 33.4% 4.1%, 35.0% 3.5%, 36.6% 3.0%, 38.3% 2.6%, 39.9% 2.2%, 41.6% 1.8%, 43.3% 1.6%, 45.0% 1.4%, 46.7% 1.2%, 48.4% 1.1%, 50.1% 1.1%, 51.8% 1.1%, 53.5% 1.2%, 55.2% 1.4%, 56.9% 1.6%, 58.6% 1.8%, 60.3% 2.2%, 61.9% 2.6%, 63.6% 3.0%, 65.2% 3.5%, 66.8% 4.1%, 68.4% 4.7%, 70.0% 5.4%, 71.5% 6.1%, 73.1% 6.9%, 74.6% 7.7%, 76.0% 8.6%, 77.5% 9.5%, 78.9% 10.5%, 80.2% 11.6%, 81.5% 12.6%, 82.8% 13.8%, 84.1% 14.9%, 85.3% 16.2%, 86.5% 17.4%, 87.6% 18.7%, 88.6% 20.1%, 89.7% 21.4%, 90.7% 22.8%, 91.6% 24.3%, 92.5% 25.8%, 93.3% 27.3%, 94.1% 28.8%, 94.8% 30.4%, 95.5% 32.0%, 96.1% 33.6%, 96.6% 35.2%, 97.1% 36.8%, 97.6% 38.5%, 97.9% 40.2%, 98.3% 41.9%, 98.5% 43.6%, 98.7% 45.3%, 98.9% 47.0%, 99.0% 48.7%);
 }
 
 /* --- Sections de catégorie --- */
@@ -176,7 +232,7 @@ main {
 
 .category-section {
     margin-bottom: 4rem;
-    scroll-margin-top: 140px;
+    scroll-margin-top: 16px;
 }
 
 .category-title {
@@ -633,23 +689,38 @@ body .legal-date {
         padding-top: 130px;
     }
 
-    .profile-pic-static {
-        top: 12px;
-        left: 12px;
-        width: 44px;
-        height: 44px;
+    .portfolio main,
+    .portfolio .legal-footer,
+    .tete-contenu {
+        padding-left: 16px;
+        padding-right: 16px;
     }
 
-    .site-header {
-        padding-left: 70px;
+    .tete {
+        margin-bottom: 48px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-top: 24px;
+    }
+
+    .hero-texte {
+        padding-bottom: 16px;
     }
 
     .hero-title {
-        font-size: 1.8rem;
+        font-size: 2.25rem;
     }
 
-    .hero-subtitle {
-        font-size: 0.95rem;
+    .hero-quoi {
+        font-size: 1.25rem;
+    }
+
+    .perso {
+        width: 220px;
+        margin-left: auto;
     }
 
     .category-title {
