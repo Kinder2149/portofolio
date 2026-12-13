@@ -13,13 +13,12 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Charte de design du portfolio — En chantier
-ÉTAPE : 8/8 — Clôture — S — En cours
+MISSION : Charte de design du portfolio — En attente de ton test
 REPRISE
-  Fait : étapes 1 à 7 closes ; vérification finale réussie (C1 à C8) ; branche envoyée
-  Reste : fusion dans master (met le site en ligne), puis test et validation écrite de Kinder
-  Prochaine action : À trancher par Kinder : fusionner, avec ou sans la correction de « Poppins » sur la page Confidentialité ?
-  Branche : mission-charte-design (dépôt portfolio)
+  Fait : étapes 1 à 7 closes ; vérification finale réussie (C1 à C8) ; « Poppins » corrigé (accord de Kinder) ; fusion dans master le 2026-12-13
+  Reste : test et validation écrite de Kinder
+  Prochaine action : Kinder teste https://keamder.com sur ordinateur et téléphone
+  Branche : mission-charte-design fusionnée, puis supprimée
   Date : 2026-12-13
 SERVICES : section 2
 IDÉES PARQUÉES :
