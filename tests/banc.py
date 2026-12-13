@@ -61,6 +61,50 @@ def controle(nom, ecrans):
 
 # --- Contrôles de mission (C1 à C8) : à inscrire ici par les étapes suivantes ---
 
+PAGES_SITE = ["accueil", "accueil-entier", "fenetre-projet", "fiche-contact"]
+
+
+@controle("fondations : couleurs et police", PAGES_SITE)
+def fond_encre_police(page, largeur):
+    return page.evaluate("""() => {
+        const s = getComputedStyle(document.body), defauts = [];
+        if (s.backgroundColor !== 'rgb(238, 241, 245)') defauts.push('fond ' + s.backgroundColor);
+        if (s.color !== 'rgb(34, 36, 40)') defauts.push('texte ' + s.color);
+        const liens = [...document.querySelectorAll('link[href*="fonts.googleapis.com/css"]')].map(l => l.href);
+        if (liens.length !== 1 || !liens[0].includes('Bricolage+Grotesque') || liens[0].includes('Poppins'))
+            defauts.push('police chargée : ' + liens.join(' '));
+        if (![...document.fonts].some(f => f.family.includes('Bricolage') && f.status === 'loaded'))
+            defauts.push('Bricolage Grotesque non chargée');
+        for (const e of document.querySelectorAll('body, body *')) {
+            const c = getComputedStyle(e);
+            if (!c.fontFamily.includes('Bricolage')) defauts.push('autre police sur ' + e.tagName + ' ' + e.className);
+            if (!['400', '600', '800'].includes(c.fontWeight)) defauts.push('graisse ' + c.fontWeight + ' sur ' + e.className);
+        }
+        return defauts;
+    }""")
+
+
+@controle("fondations : formes et effets", PAGES_SITE)
+def formes_effets(page, largeur):
+    return page.evaluate("""() => {
+        const defauts = new Set();
+        for (const e of document.querySelectorAll('body, body *')) {
+            for (const pseudo of [null, '::before', '::after']) {
+                const c = getComputedStyle(e, pseudo), qui = e.tagName + ' .' + e.className + (pseudo || '');
+                if (pseudo && c.content === 'none') continue;
+                if (c.backgroundImage.includes('gradient') || (c.maskImage || '').includes('gradient'))
+                    defauts.add('dégradé sur ' + qui);
+                if (c.backdropFilter !== 'none' || c.filter.includes('blur')) defauts.add('flou sur ' + qui);
+                if (c.animationName !== 'none') defauts.add('animation sur ' + qui);
+                if (c.boxShadow !== 'none' && e.id !== 'project-modal') defauts.add('ombre sur ' + qui);
+                if (!['0px', '8px'].includes(c.borderTopLeftRadius)) defauts.add('coin ' + c.borderTopLeftRadius + ' sur ' + qui);
+                if (c.borderTopStyle !== 'none' && !['0px', '1px'].includes(c.borderTopWidth))
+                    defauts.add('filet ' + c.borderTopWidth + ' sur ' + qui);
+            }
+        }
+        return [...defauts];
+    }""")
+
 
 class Serveur(SimpleHTTPRequestHandler):
     def log_message(self, *args):

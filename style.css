@@ -1,22 +1,20 @@
 /* --- Variables et Styles Globaux --- */
 :root {
-    --font-family: 'Poppins', sans-serif;
-    --text-color: #ffffff;
-    --arrow-bg: rgba(0, 0, 0, 0.3);
-    --arrow-hover-bg: rgba(0, 0, 0, 0.6);
-    --indicator-color: rgba(255, 255, 255, 0.5);
-    --indicator-active-color: #ffffff;
+    --font-family: 'Bricolage Grotesque', system-ui, sans-serif;
 
-    --accent-ia: #764ba2;
-    --accent-ia-2: #667eea;
-    --accent-apps: #00c9a7;
-    --accent-apps-2: #0f9d58;
-    --accent-missions: #ff9a5a;
-    --accent-missions-2: #ff5e7e;
+    /* Charte de design (PROJET_CONTEXTE, section 6) */
+    --ardoise: #59728f;
+    --fond: #eef1f5;
+    --blanc: #ffffff;
+    --filet: #cdd5df;
+    --encre: #222428;
+    --jaune: #ddbd3e;
+    --rayon: 8px;
 
-    --card-bg: rgba(255, 255, 255, 0.12);
-    --card-border: rgba(255, 255, 255, 0.22);
-    --card-bg-hover: rgba(255, 255, 255, 0.18);
+    --text-color: var(--encre);
+    /* Utilisées aussi par les pages Confidentialité et Conditions */
+    --card-bg: var(--blanc);
+    --card-border: var(--filet);
 }
 
 * {
@@ -29,89 +27,27 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Fond vivant : un grand dégradé multicolore qui dérive lentement,
-   dans l'esprit des dégradés uniques par projet de l'original,
-   mais continu puisqu'il n'y a plus un seul slide "actif". */
 body {
     font-family: var(--font-family);
     color: var(--text-color);
+    background: var(--fond);
     min-height: 100vh;
-    background: linear-gradient(120deg,
-        #0f2027 0%,
-        #302b63 20%,
-        #764ba2 40%,
-        #232526 60%,
-        #0f9d58 80%,
-        #0f2027 100%);
-    background-size: 400% 400%;
-    animation: driftBackground 40s ease-in-out infinite;
     padding: 20px;
     padding-top: 150px;
-    position: relative;
     overflow-x: hidden;
 }
 
-@keyframes driftBackground {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+button {
+    font-family: inherit;
 }
 
-/* Halos flous qui dérivent en arrière-plan, pour donner de la profondeur
-   derrière le verre dépoli des cartes (comme le fond derrière le carrousel). */
-body::before,
-body::after {
-    content: '';
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(90px);
-    z-index: -1;
-    opacity: 0.35;
-    pointer-events: none;
+strong {
+    font-weight: 600;
 }
 
-body::before {
-    width: 45vw;
-    height: 45vw;
-    background: radial-gradient(circle, #667eea, transparent 70%);
-    top: -10%;
-    left: -10%;
-    animation: floatBlob1 26s ease-in-out infinite;
-}
-
-body::after {
-    width: 40vw;
-    height: 40vw;
-    background: radial-gradient(circle, #ff5e7e, transparent 70%);
-    bottom: -10%;
-    right: -10%;
-    animation: floatBlob2 32s ease-in-out infinite;
-}
-
-@keyframes floatBlob1 {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(8vw, 10vh) scale(1.15); }
-}
-
-@keyframes floatBlob2 {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(-6vw, -8vh) scale(1.1); }
-}
-
-/* Halo réactif : deux calques qui se relaient en crossfade (comme le fond
-   d'origine qui changeait à chaque slide) pour suivre la carte active
-   du carrousel actuellement manipulé. */
-.bg-spotlight {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
-    pointer-events: none;
-}
-
-.bg-spotlight.active {
-    opacity: 0.5;
+:focus-visible {
+    outline: 2px solid var(--ardoise);
+    outline-offset: 2px;
 }
 
 a {
@@ -125,9 +61,8 @@ a {
     left: 20px;
     width: 60px;
     height: 60px;
-    border-radius: 50%;
-    border: 3px solid #fff;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: var(--rayon);
+    border: 1px solid var(--filet);
     z-index: 101;
     transition: transform 0.3s ease;
     cursor: pointer;
@@ -149,10 +84,8 @@ a {
     align-items: center;
     gap: 10px;
     padding: 15px 15px 15px 100px;
-    background: rgba(15, 12, 41, 0.55);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--fond);
+    border-bottom: 1px solid var(--filet);
 }
 
 .category-nav {
@@ -171,19 +104,18 @@ a {
 .nav-link {
     flex-shrink: 0;
     padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: var(--rayon);
+    border: 1px solid var(--filet);
+    background-color: var(--blanc);
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 600;
     white-space: nowrap;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+    transition: border-color 0.2s ease;
 }
 
 .nav-link:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-1px);
+    border-color: var(--ardoise);
 }
 
 .external-links {
@@ -195,28 +127,27 @@ a {
 
 .external-link {
     padding: 6px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--rayon);
+    border: 1px solid var(--filet);
     text-decoration: none;
     font-size: 0.8rem;
     font-weight: 400;
-    opacity: 0.85;
-    transition: opacity 0.3s ease, background-color 0.3s ease;
+    transition: border-color 0.2s ease;
+    background-color: var(--blanc);
 }
 
 .external-link:hover {
-    opacity: 1;
-    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--ardoise);
 }
 
 .external-link-accent {
-    background: linear-gradient(135deg, var(--accent-ia-2), var(--accent-ia));
-    opacity: 1;
+    background-color: var(--jaune);
+    border-color: var(--jaune);
     font-weight: 600;
 }
 
 .external-link-accent:hover {
-    filter: brightness(1.15);
+    border-color: var(--encre);
 }
 
 /* --- Hero --- */
@@ -228,14 +159,13 @@ a {
 
 .hero-title {
     font-size: 2.4rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 0.5rem;
 }
 
 .hero-subtitle {
     font-size: 1.1rem;
-    font-weight: 300;
-    opacity: 0.85;
+    font-weight: 400;
 }
 
 /* --- Sections de catégorie --- */
@@ -274,11 +204,6 @@ main {
 .carousel-viewport {
     flex: 1;
     overflow: hidden;
-    /* Fondu sur les bords : les cartes qui entrent/sortent s'estompent,
-       pour retrouver la sensation de crossfade du carrousel d'origine
-       même si le mouvement lui-même est un glissement. */
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%);
 }
 
 .carousel-track {
@@ -290,24 +215,23 @@ main {
 
 .carousel-arrow {
     flex-shrink: 0;
-    background-color: var(--arrow-bg);
+    background-color: var(--blanc);
     color: var(--text-color);
-    border: none;
+    border: 1px solid var(--filet);
     cursor: pointer;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
+    border-radius: var(--rayon);
     font-size: 1.1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+    transition: border-color 0.2s ease;
     z-index: 2;
 }
 
 .carousel-arrow:hover {
-    background-color: var(--arrow-hover-bg);
-    transform: scale(1.08);
+    border-color: var(--ardoise);
 }
 
 /* Bloc Architecture IA : pas de carrousel à faire défiler (peu de cartes), on retire les flèches */
@@ -325,14 +249,14 @@ main {
 .carousel-indicators .indicator {
     width: 9px;
     height: 9px;
-    border-radius: 50%;
-    background-color: var(--indicator-color);
+    border-radius: var(--rayon);
+    background-color: var(--filet);
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .carousel-indicators .indicator.active {
-    background-color: var(--indicator-active-color);
+    background-color: var(--encre);
     transform: scale(1.25);
 }
 
@@ -345,49 +269,27 @@ main {
     /* 3 cartes visibles sur desktop, ajustées par media query plus bas */
     flex: 0 0 calc((100% - 2 * 20px) / 3);
     min-width: 0;
-    border-radius: 20px;
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    border-radius: var(--rayon);
+    border: 1px solid var(--filet);
+    background: var(--blanc);
     cursor: pointer;
-    overflow: hidden;
-    transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    transition: border-color 0.2s ease;
 }
 
-.project-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 20px;
-    padding: 1px;
-    background: var(--card-accent, linear-gradient(90deg, #667eea, #764ba2));
-    opacity: 0.5;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-}
 
 .project-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    background: var(--card-bg-hover);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35), 0 0 30px var(--card-glow, rgba(118, 75, 162, 0.35));
+    border-color: var(--ardoise);
 }
 
-.project-card:hover::before {
-    opacity: 1;
-}
 
 /* Vraie capture d'écran en tête de carte, comme le faisait l'original */
 .project-card-media {
     width: 100%;
     aspect-ratio: 16 / 9;
-    border-radius: 14px;
+    border-radius: var(--rayon);
     overflow: hidden;
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--fond);
+    border: 1px solid var(--filet);
 }
 
 /* Capture d'écran mobile (portrait) : la case 16:9 écraserait l'image à une
@@ -403,18 +305,13 @@ main {
     object-fit: cover;
     object-position: top center;
     display: block;
-    transition: transform 0.5s ease;
 }
 
-.project-card:hover .project-card-media img {
-    transform: scale(1.06);
-}
 
 .project-card-media-placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px dashed rgba(255, 255, 255, 0.25);
 }
 
 .project-card-icon {
@@ -423,14 +320,13 @@ main {
 
 .project-card-title {
     font-size: 1.2rem;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .project-card-pitch {
     font-size: 0.9rem;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.5;
-    opacity: 0.85;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -441,7 +337,6 @@ main {
     margin-top: auto;
     font-size: 0.75rem;
     font-weight: 600;
-    opacity: 0.7;
     text-transform: uppercase;
     letter-spacing: 0.03em;
 }
@@ -451,16 +346,14 @@ main {
     max-width: 850px;
     margin: 0 auto;
     padding: 30px;
-    border-radius: 18px;
+    border-radius: var(--rayon);
     border: 1px solid var(--card-border);
     background: var(--card-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
 }
 
 .method-text {
     font-size: 1rem;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.7;
     margin-bottom: 1.2rem;
 }
@@ -468,8 +361,8 @@ main {
 .method-tag {
     display: inline-block;
     padding: 8px 16px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--accent-ia-2), var(--accent-ia));
+    border-radius: var(--rayon);
+    border: 1px solid var(--filet);
     font-size: 0.85rem;
     font-weight: 600;
 }
@@ -483,10 +376,8 @@ main {
 
 .debuts-text {
     font-size: 0.95rem;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.7;
-    opacity: 0.8;
-    font-style: italic;
 }
 
 /* --- Modal Projet --- */
@@ -496,9 +387,7 @@ main {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(34, 36, 40, 0.6);
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
@@ -520,13 +409,10 @@ main {
     max-width: 700px;
     max-height: 85vh;
     overflow-y: auto;
-    /* Même verre dépoli clair que la fiche profil d'origine, pas un fond sombre opaque */
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-    border-radius: 20px;
+    background: var(--blanc);
+    border: 1px solid var(--filet);
+    box-shadow: 0 20px 50px rgba(34, 36, 40, 0.3);
+    border-radius: var(--rayon);
     padding: 2.2rem;
     opacity: 0;
     visibility: hidden;
@@ -541,7 +427,7 @@ main {
 
 .modal-title {
     font-size: 1.7rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 0.8rem;
 }
 
@@ -554,20 +440,17 @@ main {
 
 .modal-tags .tag {
     padding: .25rem .7rem;
-    border-radius: 999px;
+    border-radius: var(--rayon);
     font-size: .8rem;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: var(--fond);
+    border: 1px solid var(--filet);
 }
 
 .modal-description {
     font-size: 0.95rem;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.7;
     margin-bottom: 1.3rem;
-    opacity: 0.95;
 }
 
 .modal-meta {
@@ -584,7 +467,6 @@ main {
 
 .modal-meta-line strong {
     font-weight: 600;
-    opacity: 0.9;
 }
 
 .modal-gallery {
@@ -596,33 +478,34 @@ main {
 
 .modal-gallery img {
     height: 160px;
-    border-radius: 12px;
+    border-radius: var(--rayon);
     flex-shrink: 0;
+    border: 1px solid var(--filet);
 }
 
 .modal-link {
     display: inline-block;
     text-decoration: none;
-    color: var(--text-color);
-    background: linear-gradient(135deg, var(--accent-ia-2), var(--accent-ia));
+    color: var(--encre);
+    background: var(--jaune);
+    border: 1px solid var(--jaune);
     padding: 10px 22px;
-    border-radius: 50px;
+    border-radius: var(--rayon);
     font-weight: 600;
-    transition: filter 0.3s ease;
+    transition: border-color 0.2s ease;
 }
 
 .modal-link:hover {
-    filter: brightness(1.15);
+    border-color: var(--encre);
 }
 
 .modal-link-disabled {
     display: inline-block;
     padding: 10px 22px;
-    border-radius: 50px;
+    border-radius: var(--rayon);
+    border: 1px solid var(--filet);
     font-weight: 400;
     font-size: 0.85rem;
-    background: rgba(255, 255, 255, 0.08);
-    opacity: 0.6;
 }
 
 /* --- Fiche de Profil --- */
@@ -632,9 +515,7 @@ main {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(34, 36, 40, 0.6);
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
@@ -649,10 +530,9 @@ main {
 .profile-card {
     position: fixed;
     z-index: 1001;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    border-radius: 20px;
+    background: var(--blanc);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
     padding: 2rem;
     opacity: 0;
     visibility: hidden;
@@ -673,23 +553,23 @@ main {
     position: absolute;
     top: 15px;
     right: 15px;
-    background: rgba(255, 255, 255, 0.2);
-    border: none;
-    color: #fff;
+    background: var(--blanc);
+    border: 1px solid var(--filet);
+    color: var(--encre);
     font-size: 1.5rem;
     width: 35px;
     height: 35px;
-    border-radius: 50%;
+    border-radius: var(--rayon);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     line-height: 1;
-    transition: background-color 0.3s ease;
+    transition: border-color 0.2s ease;
 }
 
 .close-button:hover {
-    background: rgba(255, 255, 255, 0.4);
+    border-color: var(--ardoise);
 }
 
 .profile-card-content {
@@ -698,7 +578,7 @@ main {
 
 .profile-card-title {
     font-size: 1.8rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 0.5rem;
 }
 
@@ -706,18 +586,44 @@ main {
     font-size: 1.1rem;
     font-weight: 400;
     margin-bottom: 1.5rem;
-    opacity: 0.9;
 }
 
 .profile-card-contact a {
     color: var(--text-color);
     text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    border-bottom: 1px solid var(--filet);
     transition: border-color 0.3s ease;
 }
 
 .profile-card-contact a:hover {
-    border-color: #fff;
+    border-color: var(--encre);
+}
+
+/* --- Pied de page --- */
+.legal-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    margin: 32px 0 16px;
+}
+
+.legal-footer a {
+    margin: 0 8px;
+}
+
+/* Pages Confidentialité et Conditions : leurs styles en tête de page datent du
+   fond sombre ; on les rend lisibles ici (identité complète à leur étape). */
+body .legal-page {
+    border-radius: var(--rayon);
+}
+
+body .legal-page a,
+body .legal-footer a {
+    color: var(--encre);
+    opacity: 1;
+}
+
+body .legal-date {
+    opacity: 1;
 }
 
 /* --- Responsive --- */

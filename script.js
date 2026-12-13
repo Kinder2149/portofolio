@@ -4,8 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Pour ajouter un projet : copier un bloc { ... } et le coller dans le bon tableau `items`.
     const categories = {
         ia: {
-            accent: 'linear-gradient(90deg, #667eea, #764ba2)',
-            glow: 'rgba(118, 75, 162, 0.4)',
             items: [
                 {
                     icon: '🧠',
@@ -40,8 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ]
         },
         apps: {
-            accent: 'linear-gradient(90deg, #0f9d58, #00c9a7)',
-            glow: 'rgba(15, 157, 88, 0.4)',
             items: [
                 {
                     icon: '🥏',
@@ -116,8 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ]
         },
         missions: {
-            accent: 'linear-gradient(90deg, #ff5e7e, #ff9a5a)',
-            glow: 'rgba(255, 94, 126, 0.4)',
             items: [
                 {
                     icon: '🍷',
@@ -163,26 +157,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // --- 2. Halo de fond réactif (crossfade entre deux calques) ---
-    const spotlightA = document.querySelector('.spotlight-a');
-    const spotlightB = document.querySelector('.spotlight-b');
-    let spotlightToggle = false;
-
-    function setActiveGlow(colorA, colorB) {
-        const showEl = spotlightToggle ? spotlightB : spotlightA;
-        const hideEl = spotlightToggle ? spotlightA : spotlightB;
-        showEl.style.background = `radial-gradient(circle at 30% 35%, ${colorA}, transparent 55%), radial-gradient(circle at 70% 65%, ${colorB}, transparent 55%)`;
-        showEl.classList.add('active');
-        hideEl.classList.remove('active');
-        spotlightToggle = !spotlightToggle;
-    }
-
     // --- 3. Génération d'une carte ---
-    function createCard(item, accent, glow) {
+    function createCard(item) {
         const card = document.createElement('div');
         card.className = 'project-card';
-        card.style.setProperty('--card-accent', accent);
-        card.style.setProperty('--card-glow', glow);
 
         // Vraie capture d'écran si disponible, sinon icône emoji en fallback (comme demandé)
         const mediaClass = 'project-card-media' + (item.portrait ? ' is-portrait' : '');
@@ -197,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${item.status ? `<span class="project-card-status">${item.status}</span>` : ''}
         `;
 
-        card.addEventListener('click', () => openModal(item, accent));
+        card.addEventListener('click', () => openModal(item));
         return card;
     }
 
@@ -221,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const items = category.items;
         let currentIndex = 0;
 
-        items.forEach(item => track.appendChild(createCard(item, category.accent, category.glow)));
+        items.forEach(item => track.appendChild(createCard(item)));
 
         const cardEls = Array.from(track.children);
 
@@ -244,11 +222,6 @@ document.addEventListener('DOMContentLoaded', () => {
             track.style.transform = `translateX(-${offset}px)`;
 
             dotEls.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
-
-            // Le fond réagit à la carte de tête actuellement visible dans ce carrousel
-            const activeItem = items[currentIndex];
-            const [colorA, colorB] = category.accent.match(/#[0-9a-fA-F]{3,6}/g) || ['#667eea', '#764ba2'];
-            setActiveGlow(colorA, colorB);
         }
 
         function goToSlide(index) {
@@ -313,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalContent = document.getElementById('modal-content');
     const closeModalButton = document.getElementById('close-modal');
 
-    function openModal(item, accent) {
+    function openModal(item) {
         const stackTags = (item.stack || []).map(s => `<span class="tag">${s}</span>`).join('');
 
         const metaLines = [];
@@ -330,7 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : `<span class="modal-link-disabled">Lien à venir</span>`;
 
         modalContent.innerHTML = `
-            <h2 class="modal-title" style="border-image: none;">${item.icon} ${item.title}</h2>
+            <h2 class="modal-title">${item.icon} ${item.title}</h2>
             <div class="modal-tags">${stackTags}</div>
             <p class="modal-description">${item.pitch}</p>
             ${gallery}
@@ -338,7 +311,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ${linkHtml}
         `;
 
-        modal.style.setProperty('--card-accent', accent);
         modalOverlay.classList.add('visible');
         modal.classList.add('show');
     }

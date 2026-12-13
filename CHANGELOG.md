@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Charte de design, étape 2 : fondations
+
+- Fond clair, texte encre, Bricolage Grotesque à la place de Poppins (page principale), coins de 8 px, filet de 1 px ; dégradés, halos, fond animé, verre dépoli et ombres (hors fenêtre de détail) retirés, ainsi que le code devenu mort ; deux contrôles ajoutés au banc.
+
 ## 2026-12-13 — Charte de design, étape 1 : banc et état de départ
 
 - Banc d'essai `python tests/banc.py` (1280 et 390 px, captures et résumé dans `tests/resultats/`, ignorés par git). État de départ du site : vert, aucun rouge connu. Code du site inchangé.
