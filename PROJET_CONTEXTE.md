@@ -15,10 +15,10 @@
 STATUT DU PROJET : En production
 MISSION : aucune
 REPRISE
-  Fait : textes et sélection validés ; recherche d'Hermès appliquée ; maquette 2e passage (branche claude/laughing-einstein-6ecf92, docs/maquette_carnet.html)
-  Reste : retour de Kinder, captures (docs/INVENTAIRE_PROJETS.md), licence des polices, statut de Repas en famille, charte, plan et critères
-  Prochaine action : après le 2026-12-15, conversation neuve : lire ce bloc, docs/REFLEXION_CARNET.md et INVENTAIRE_PROJETS.md, recueillir le retour de Kinder
-  Branche : claude/reflexion-direction-artistique-bf737d
+  Fait : direction « carnet de route », textes et sélection des projets validés ; recherche d'Hermès appliquée ; maquette aimée (« J'aime beaucoup ») mais jugée « un peu triste » ; retouche couleur (un paysage par halte) lancée dans la session « Portfolio : maquette Le carnet de route »
+  Reste : montrer à Kinder la maquette couleur (branche claude/laughing-einstein-6ecf92, docs/maquette_carnet.html) ; charte, plan et critères ; captures (docs/INVENTAIRE_PROJETS.md) ; licence des polices ; « Repas en famille » est-il en ligne ; FlashCard Memory encore mal affiché sur le site
+  Prochaine action : lire docs/REFLEXION_CARNET.md, capturer la maquette de la branche claude/laughing-einstein-6ecf92 (1280 et 390 px), la montrer à Kinder et recueillir son retour (forfait : pause à 90 % dépassée, à dire)
+  Branche : claude/reflexion-direction-artistique-bf737d (notes, envoyée, non fusionnée) et claude/laughing-einstein-6ecf92 (maquette), dépôt Kinder2149/portofolio
   Date : 2026-12-13
 SERVICES : section 2
 IDÉES PARQUÉES :

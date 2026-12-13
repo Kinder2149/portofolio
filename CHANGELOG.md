@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Réflexion « carnet de route » : maquette en retouche couleur, relais vers une conversation neuve
+
 ## 2026-12-13 — Mission « Charte de design » close par arrêt (décision de Kinder)
 
 - Technique vérifiée (C1 à C8), direction artistique refusée. Le site reste en ligne tel quel. Détail : `_archives/MISSION_CHARTE_DESIGN.md`.
