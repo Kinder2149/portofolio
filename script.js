@@ -113,11 +113,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     title: 'Vie en jeu',
+                    image: 'projects/vie-en-jeu.png',
                     pitch: 'La vie réelle transformée en jeu, avec de l’XP.',
                     status: 'En ligne'
                 },
                 {
                     title: 'Le Comptoir',
+                    image: 'projects/le-comptoir.png',
                     pitch: 'Une caisse pour les buvettes d’association.',
                     status: 'En test fermé'
                 },
@@ -128,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     title: 'Pilotage',
+                    image: 'projects/pilotage.png',
                     pitch: 'Un de mes outils de travail.'
                 }
     ];

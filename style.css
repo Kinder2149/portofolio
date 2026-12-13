@@ -148,6 +148,9 @@ h1{font-size:36px}h1 .avant{font-size:24px}
 .arrivee .bouton{background:var(--jaune)}
 @media(max-width:760px){.etape{padding-bottom:130px}.main{font-size:27px}.photo figcaption{font-size:25px}.clients p{font-size:18px}}
 
+.assos .tel{width:200px;margin:0 auto 20px}
+.assos .fiche{align-self:center}
+
 /* --- projets cliquables --- */
 [data-projet]{cursor:pointer}
 .projet-ouvrir{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer}
