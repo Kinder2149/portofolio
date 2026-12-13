@@ -14,12 +14,12 @@ qui reçoit (page, largeur) et rend la liste des défauts (vide = vert).
 """
 import argparse
 import functools
+import re
 import subprocess
 import sys
 import threading
 import time
 from datetime import datetime
-from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -32,7 +32,7 @@ CAPTURES = SORTIE / "captures"
 LARGEURS = {1280: 800, 390: 844}  # largeur : hauteur
 
 # Sélecteurs des fenêtres : à ajuster ici si une étape les renomme.
-OUVRIR_PROJET = ".projet"
+OUVRIR_PROJET = "[data-projet]"
 FENETRE_PROJET = "#project-modal.show"
 OUVRIR_CONTACT = ".perso"
 FICHE_CONTACT = "#profile-card.show"
@@ -60,377 +60,123 @@ def controle(nom, ecrans):
     return inscrire
 
 
-# --- Contrôles de mission (C1 à C8) : à inscrire ici par les étapes suivantes ---
+# --- Contrôles de mission : carnet de route (docs/PLAN_CARNET.md) ---
 
 PAGES_SITE = ["accueil", "accueil-entier", "fenetre-projet", "fiche-contact"]
-
-
-@controle("fondations : couleurs et police", PAGES_SITE)
-def fond_encre_police(page, largeur):
-    return page.evaluate("""() => {
-        const s = getComputedStyle(document.body), defauts = [];
-        if (s.backgroundColor !== 'rgb(238, 241, 245)') defauts.push('fond ' + s.backgroundColor);
-        if (s.color !== 'rgb(34, 36, 40)') defauts.push('texte ' + s.color);
-        const liens = [...document.querySelectorAll('link[href*="fonts.googleapis.com/css"]')].map(l => l.href);
-        if (liens.length !== 1 || !liens[0].includes('Bricolage+Grotesque') || liens[0].includes('Poppins'))
-            defauts.push('police chargée : ' + liens.join(' '));
-        if (![...document.fonts].some(f => f.family.includes('Bricolage') && f.status === 'loaded'))
-            defauts.push('Bricolage Grotesque non chargée');
-        for (const e of document.querySelectorAll('body, body *')) {
-            const c = getComputedStyle(e);
-            if (!c.fontFamily.includes('Bricolage')) defauts.push('autre police sur ' + e.tagName + ' ' + e.className);
-            if (!['400', '600', '800'].includes(c.fontWeight)) defauts.push('graisse ' + c.fontWeight + ' sur ' + e.className);
-        }
-        return defauts;
-    }""")
-
-
-@controle("fondations : formes et effets", PAGES_SITE)
-def formes_effets(page, largeur):
-    return page.evaluate("""() => {
-        const defauts = new Set();
-        for (const e of document.querySelectorAll('body, body *')) {
-            for (const pseudo of [null, '::before', '::after']) {
-                const c = getComputedStyle(e, pseudo), qui = e.tagName + ' .' + e.className + (pseudo || '');
-                if (pseudo && c.content === 'none') continue;
-                if (c.backgroundImage.includes('gradient') || (c.maskImage || '').includes('gradient'))
-                    defauts.add('dégradé sur ' + qui);
-                if (c.backdropFilter !== 'none' || c.filter.includes('blur')) defauts.add('flou sur ' + qui);
-                if (c.animationName !== 'none') defauts.add('animation sur ' + qui);
-                if (c.boxShadow !== 'none' && e.id !== 'project-modal') defauts.add('ombre sur ' + qui);
-                if (!['0px', '8px'].includes(c.borderTopLeftRadius)) defauts.add('coin ' + c.borderTopLeftRadius + ' sur ' + qui);
-                if (c.borderTopStyle !== 'none' && !['0px', '1px'].includes(c.borderTopWidth))
-                    defauts.add('filet ' + c.borderTopWidth + ' sur ' + qui);
-            }
-        }
-        return [...defauts];
-    }""")
-
-
-@controle("C1 : premier écran", ["accueil"])
-def premier_ecran(page, largeur):
-    return page.evaluate("""largeur => {
-        const defauts = [], h = innerHeight;
-        const textes = {
-            '.hero-title': 'Valentin Coutry',
-            '.hero-quoi': 'Je conçois des applications et des agents IA, et je les livre.',
-            '.hero-preuve': "En ligne aujourd'hui : un outil de club utilisé, un jeu sur le Play Store, des boutiques clientes.",
-            '.bouton-devis': 'Demander un devis',
-            '.lien-linkedin': 'LinkedIn',
-        };
-        for (const [s, texte] of Object.entries(textes)) {
-            const e = document.querySelector(s);
-            if (!e) { defauts.push('absent ' + s); continue; }
-            if (e.innerText.trim() !== texte) defauts.push('texte de ' + s + ' : ' + e.innerText);
-            const r = e.getBoundingClientRect();
-            if (!r.height || r.top < 0 || r.bottom > h) defauts.push('hors écran : ' + s);
-        }
-        const devis = document.querySelector('.bouton-devis');
-        if (devis && !devis.href.includes('atelier-connecte.github.io/Atelier-Connect-')) defauts.push('devis mène à ' + devis.href);
-        const img = document.querySelector('.perso img');
-        if (!img) return [...defauts, 'personnage absent'];
-        if (img.alt !== 'Portrait illustré de Valentin, capuche et sac à dos') defauts.push('texte alternatif : ' + img.alt);
-        const r = img.getBoundingClientRect(), limite = largeur < 768 ? h + 80 : h - 100;
-        if (r.width < 200 || r.top > limite) defauts.push('personnage trop bas ou trop petit : ' + r.top + ' / ' + r.width);
-        return defauts;
-    }""", largeur)
-
-
-@controle("C2 : bandeau, bande jaune, menu", ["accueil"])
-def bandeau_menu(page, largeur):
-    return page.evaluate("""largeur => {
-        const defauts = [], style = e => getComputedStyle(e);
-        const tete = document.querySelector('.tete');
-        if (!tete) return ['bandeau absent'];
-        const t = tete.getBoundingClientRect();
-        if (style(tete).backgroundColor !== 'rgb(89, 114, 143)') defauts.push('bandeau ' + style(tete).backgroundColor);
-        if (t.left !== 0 || t.top !== 0 || t.width < document.documentElement.clientWidth) defauts.push('bandeau pas en pleine largeur');
-        if (style(tete).position !== 'static') defauts.push('menu qui ne défile pas avec la page');
-        const bande = document.querySelector('.bande'), nom = document.querySelector('.hero-title');
-        const ecart = bande.getBoundingClientRect().top - nom.getBoundingClientRect().bottom;
-        if (style(bande).backgroundColor !== 'rgb(221, 189, 62)' || ecart < 0 || ecart > 32) defauts.push('bande jaune absente sous le nom');
-        const liens = [...document.querySelectorAll('.category-nav a')];
-        const noms = liens.map(a => a.innerText.trim()).join(' | ');
-        if (noms !== 'Architecture IA | Apps et jeux | Missions clientes | Méthode | Mes débuts') defauts.push('menu : ' + noms);
-        for (const a of liens) {
-            const r = a.getBoundingClientRect(), s = style(a);
-            if (r.left < 0 || r.right > largeur) defauts.push('entrée coupée : ' + a.innerText);
-            if (r.height < 44) defauts.push('entrée de menu trop basse : ' + r.height);
-            if (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.borderTopStyle !== 'none') defauts.push('menu pas en texte simple');
-        }
-        const perso = document.querySelector('.perso');
-        for (const e of [perso, perso.querySelector('img')]) {
-            const s = style(e);
-            if (s.position === 'fixed' || s.borderTopStyle !== 'none' || s.borderTopLeftRadius !== '0px'
-                || s.boxShadow !== 'none' || s.backgroundColor !== 'rgba(0, 0, 0, 0)') defauts.push('cadre autour du personnage');
-        }
-        if (document.querySelector('.profile-pic-static')) defauts.push('ancienne photo ronde présente');
-        return [...new Set(defauts)];
-    }""", largeur)
-
-
-@controle("C4 : 13 projets visibles, un en grand par section", ["accueil-entier"])
-def projets_visibles(page, largeur):
-    return page.evaluate("""async largeur => {
-        const defauts = [], projets = [...document.querySelectorAll('.projet')];
-        if (projets.length !== 13) defauts.push(projets.length + ' projets');
-        const grands = [...document.querySelectorAll('.category-section')]
-            .flatMap(s => [...s.querySelectorAll('.projet.vedette h3')].map(h => h.innerText.trim())).join(' | ');
-        if (grands !== 'Hermès | Ultimate Frisbee Manager | OPPI') defauts.push('en grand : ' + grands);
-        if (document.querySelector('[class*="carousel"]')) defauts.push('carrousel présent');
-        const code = await (await fetch('script.js')).text();
-        if (code.includes('IntersectionObserver')) defauts.push('apparition au défilement');
-        const formats = new Set(), enLigne = ['Publié sur le Play Store', 'En ligne'];
-        for (const p of projets) {
-            const nom = p.querySelector('h3').innerText, r = p.getBoundingClientRect();
-            if (!r.height || r.left < 0 || r.right > largeur) defauts.push('pas visible : ' + nom);
-            for (let e = p; e; e = e.parentElement) {
-                const s = getComputedStyle(e);
-                if (s.opacity !== '1' || s.visibility !== 'visible' || s.transform !== 'none') defauts.push('masqué ou animé : ' + nom);
-            }
-            const v = p.querySelector('.vignette').getBoundingClientRect(), img = p.querySelector('img');
-            formats.add((v.width / v.height).toFixed(1));
-            const i = img.getBoundingClientRect();
-            if (getComputedStyle(img).objectFit !== 'contain' || i.height > v.height || i.width > v.width)
-                defauts.push('capture rognée : ' + nom);
-            const etat = p.querySelector('.etat');
-            if (etat) {
-                if (getComputedStyle(etat).textTransform !== 'none') defauts.push('statut en majuscules : ' + nom);
-                const point = etat.querySelector('.point');
-                if (!!point !== enLigne.includes(etat.innerText.trim())) defauts.push('point vert à tort ou absent : ' + nom);
-                if (point && getComputedStyle(point).backgroundColor !== 'rgb(47, 125, 79)') defauts.push('point pas vert : ' + nom);
-            }
-        }
-        if (formats.size !== 1) defauts.push('formats de vignettes : ' + [...formats].join(' '));
-        for (const t of document.querySelectorAll('h2, h3'))
-            if (/\\p{Extended_Pictographic}/u.test(t.innerText)) defauts.push('émoji dans un titre : ' + t.innerText);
-        return [...new Set(defauts)];
-    }""", largeur)
-
-
-@controle("C5 : fenêtre de détail, trois fermetures", ["accueil-entier"])
-def fenetre_fermetures(page, largeur):
-    defauts = []
-    projets = page.locator(OUVRIR_PROJET)
-    fermetures = {
-        "croix": lambda: page.locator("#close-modal").click(),
-        "clic à côté": lambda: page.mouse.click(5, 5),
-        "Échap": lambda: page.keyboard.press("Escape"),
-    }
-    for n in range(projets.count()):
-        nom = projets.nth(n).locator("h3").inner_text()
-        for mode, fermer in fermetures.items():
-            # clic sur la vignette : toute la surface du projet doit ouvrir sa fenêtre
-            projets.nth(n).locator(".vignette").click(force=True)
-            page.locator(FENETRE_PROJET).wait_for(state="visible")
-            titre = page.locator(".modal-title").inner_text()
-            if titre != nom:
-                defauts.append(f"fenêtre de {nom} : titre {titre}")
-            fermer()
-            try:
-                page.locator("#project-modal").wait_for(state="hidden", timeout=3000)
-            except Exception:
-                return defauts + [f"ne se ferme pas ({mode}) : {nom}"]
-    page.evaluate("() => { document.activeElement.blur(); scrollTo({top: 0, behavior: 'instant'}); }")
-    return defauts
-
-
-CIBLES = """(racine) => [...document.querySelectorAll(racine)]
-    .filter(e => !e.matches('.projet-ouvrir') && e.getClientRects().length
-                 && getComputedStyle(e).visibility === 'visible')
-    .map(e => [e.innerText.trim() || e.id || e.className, e.getBoundingClientRect()])
-    .filter(([, r]) => r.height < 44 || r.width < 44)
-    .map(([nom, r]) => 'cible trop petite : ' + nom + ' ' + Math.round(r.width) + 'x' + Math.round(r.height))"""
-
-
-@controle("C6 : rien ne dépasse, cibles de 44 px", PAGES_SITE)
-def largeur_cibles(page, largeur):
-    depasse = page.evaluate("""largeur => [...document.querySelectorAll('body *')]
-        .filter(e => e.getClientRects().length && getComputedStyle(e).visibility === 'visible'
-                     && (e.getBoundingClientRect().right > largeur + 1 || e.getBoundingClientRect().left < -1))
-        .map(e => 'dépasse : ' + e.tagName + ' .' + e.className)""", largeur)
-    return depasse + page.evaluate(CIBLES, "a, button")
-
-
-@controle("C5 : contenu des 13 fenêtres", ["accueil-entier"])
-def fenetres_contenu(page, largeur):
-    defauts = []
-    projets = page.locator(OUVRIR_PROJET)
-    for n in range(projets.count()):
-        projets.nth(n).locator(".vignette").click(force=True)
-        page.locator(FENETRE_PROJET).wait_for(state="visible")
-        page.wait_for_timeout(450)  # fin de la transition
-        nom = page.locator(".modal-title").inner_text()
-        defauts += [f"{nom} : {d}" for d in page.evaluate("""() => {
-            const d = [], m = document.getElementById('project-modal');
-            if (m.querySelector('.tag')) d.push('technologies en puces');
-            if (!m.querySelector('.modal-stack')) d.push('technologies absentes');
-            if (/lien à venir/i.test(m.innerText)) d.push('« Lien à venir »');
-            if (getComputedStyle(m).boxShadow === 'none') d.push('fenêtre sans ombre');
-            for (const e of [m, ...m.querySelectorAll('*')])
-                if (e.clientWidth && e.scrollWidth > e.clientWidth + 1) d.push('défilement horizontal : .' + e.className);
-            m.scrollTop = m.scrollHeight;
-            const c = document.getElementById('close-modal').getBoundingClientRect(), r = m.getBoundingClientRect();
-            if (c.top < r.top || c.bottom > r.bottom) d.push('croix hors de la fenêtre après défilement');
-            return d;
-        }""")]
-        defauts += [f"{nom} : {d}" for d in page.evaluate(CIBLES, "#project-modal a, #project-modal button")]
-        page.keyboard.press("Escape")
-        page.locator("#project-modal").wait_for(state="hidden")
-    page.evaluate("() => { document.activeElement.blur(); scrollTo({top: 0, behavior: 'instant'}); }")
-    return defauts
-
-
-@controle("C5 : fiche contact, Méthode et Débuts à la charte", ["fiche-contact"])
-def fiche_textes(page, largeur):
-    return page.evaluate("""() => {
-        const d = [], croix = document.getElementById('close-profile-card').getBoundingClientRect();
-        for (const e of document.querySelectorAll('.profile-card-content > *')) {
-            const zone = document.createRange();
-            zone.selectNodeContents(e);
-            for (const r of zone.getClientRects())
-                if (r.left < croix.right && r.right > croix.left && r.top < croix.bottom && r.bottom > croix.top)
-                    d.push('la croix chevauche : ' + e.innerText);
-        }
-        if (getComputedStyle(document.getElementById('profile-card')).boxShadow !== 'none') d.push('ombre sur la fiche');
-        for (const s of ['.method-text', '.debuts-text']) {
-            const e = document.querySelector(s), titre = e.closest('section').querySelector('h2');
-            if (Math.abs(e.getBoundingClientRect().left - titre.getBoundingClientRect().left) > 1
-                || !['left', 'start'].includes(getComputedStyle(e).textAlign)) d.push('non aligné sur son titre : ' + s);
-        }
-        return d;
-    }""")
-
-
-class TexteAffiche(HTMLParser):
-    """Texte affiché d'une page : titre et corps, sans scripts ni styles."""
-
-    def __init__(self):
-        super().__init__()
-        self.morceaux, self._pile = [], []
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style"):
-            self._pile.append(tag)
-
-    def handle_endtag(self, tag):
-        if self._pile and self._pile[-1] == tag:
-            self._pile.pop()
-
-    def handle_data(self, data):
-        if not self._pile:
-            self.morceaux.append(data)
-
-
-def texte_de(html):
-    analyseur = TexteAffiche()
-    analyseur.feed(html)
-    return " ".join(" ".join(analyseur.morceaux).split())
-
-
-@controle("C7 : pages Confidentialité et Conditions à la charte, texte inchangé", ["confidentialite", "conditions"])
-def pages_juridiques(page, largeur):
-    defauts = page.evaluate("""() => {
-        const d = [], s = getComputedStyle(document.body);
-        if (s.backgroundColor !== 'rgb(238, 241, 245)') d.push('fond ' + s.backgroundColor);
-        const liens = [...document.querySelectorAll('link[href*="fonts.googleapis.com/css"]')].map(l => l.href);
-        if (liens.length !== 1 || !liens[0].includes('Bricolage+Grotesque') || liens[0].includes('Poppins'))
-            d.push('police chargée : ' + liens.join(' '));
-        if (![...document.fonts].some(f => f.family.includes('Bricolage') && f.status === 'loaded'))
-            d.push('Bricolage Grotesque non chargée');
-        for (const e of document.querySelectorAll('body, body *')) {
-            const c = getComputedStyle(e);
-            if (!c.fontFamily.includes('Bricolage')) d.push('autre police sur ' + e.tagName + ' ' + e.className);
-            if (!['400', '600', '800'].includes(c.fontWeight)) d.push('graisse ' + c.fontWeight + ' sur ' + e.tagName + ' ' + e.className);
-        }
-        const luminance = c => {
-            const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
-            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        };
-        const contraste = (a, b) => {
-            const x = luminance(a), y = luminance(b);
-            return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-        };
-        const rgb = t => t.match(/\\d+(\\.\\d+)?/g).slice(0, 3).map(Number);
-        const fonds = [[238, 241, 245], [255, 255, 255]];
-        for (const a of document.querySelectorAll('body a')) {
-            if (!a.getClientRects().length) continue;
-            let opacite = 1;
-            for (let e = a; e; e = e.parentElement) opacite *= parseFloat(getComputedStyle(e).opacity);
-            const couleur = rgb(getComputedStyle(a).color);
-            if (opacite < 1 || Math.min(...fonds.map(f => contraste(couleur, f))) < 4.5)
-                d.push('lien illisible : ' + a.innerText.trim() + ' ' + getComputedStyle(a).color + ' opacité ' + opacite.toFixed(2));
-        }
-        return d;
-    }""")
-    # Texte : identique à la branche master (titre et corps, mot pour mot).
-    fichier = page.url.rsplit("/", 1)[-1]
-    reference = subprocess.run(["git", "-C", str(RACINE), "show", f"master:{fichier}"],
-                               capture_output=True, text=True, encoding="utf-8")
-    if reference.returncode != 0:
-        return defauts + [f"master:{fichier} introuvable"]
-    attendu = texte_de(reference.stdout)
-    reel = texte_de(page.content())
-    if reel != attendu:
-        rang = next((k for k, (a, b) in enumerate(zip(reel, attendu)) if a != b), min(len(reel), len(attendu)))
-        defauts.append(f"texte différent de master vers le caractère {rang} : « {reel[rang:rang + 40]} »")
-    return defauts
-
-
-TITRES_SECTIONS = ["Architecture IA", "Apps et jeux", "Missions clientes", "Méthode", "Mes débuts"]
-TITRES_PROJETS = ["Hermès", "Escape room", "FlashCard Memory", "Ultimate Frisbee Manager", "ClipFactory Empire"]
-PITCHS_PROJETS = {
-    "Ultimate Frisbee Manager": "La gestion complète d'un club de sport : exercices, entraînements et matchs. Une dizaine de personnes l'utilisent.",
-    "ClipFactory Empire": "Un jeu de gestion : on part d'une machine et on bâtit un empire du trombone.",
+TOUTES = PAGES_SITE + ["confidentialite", "conditions"]
+PROJETS = {"Vault Watch", "FlashCard Memory", "Vie en jeu", "Vault Read", "Ultimate Frisbee Manager",
+           "Le Comptoir", "Repas en famille", "ClipFactory Empire", "Escape room", "OPPI", "Subteal",
+           "Pointe de Rêve", "Le Tourbillon de la Vigne", "Hermès", "Pilotage"}
+LIENS = {
+    "https://atelier-connecte.github.io/Atelier-Connect-/",
+    "https://www.linkedin.com/in/valentin-coutry-ab1ba41a9/",
+    "https://ultimate-frisbee-manager.vercel.app",
+    "https://play.google.com/store/apps/details?id=com.kinder2149.paperclip2",
+    "https://oppitoys.com", "https://subteal.fr/",
+    "https://atelier-connecte.github.io/tourbillion_de_la_vigne/",
+    "confidentialite.html", "conditions.html", "mailto:vcoutry@gmail.com",
 }
-TEXTE_METHODE = ("Je ne code pas au hasard avec une IA : je suis une méthode écrite et versionnée, la même sur chaque projet. "
-                 "Chaque projet a sa fiche, ses règles et ses critères, fixés avant de commencer. "
-                 "J'utilise aussi graphify, un outil qui dessine la carte d'un projet à partir de son code, "
-                 "pour garder une vue claire quand il grossit.")
-TEXTE_DEBUTS = ("Avant les agents IA, j'ai monté des dizaines de petits sites pour les événements que j'organisais "
-                "comme référent jeunesse (jeux de piste, séjours, nouvelles aux familles), "
-                "puis mes premières missions indépendantes sur Shopify.")
 
 
-@controle("C8 : textes de la partie Textes (page et fenêtres)", ["accueil-entier"])
-def textes_charte(page, largeur):
-    attendu = {"sections": TITRES_SECTIONS, "projets": TITRES_PROJETS, "pitchs": PITCHS_PROJETS,
-               "methode": TEXTE_METHODE, "debuts": TEXTE_DEBUTS}
-    defauts = page.evaluate("""a => {
-        const d = [], norm = t => t.replace(/\\s+/g, ' ').trim();
-        const titres = [...document.querySelectorAll('main h2')].map(h => norm(h.textContent));
-        if (JSON.stringify(titres) !== JSON.stringify(a.sections)) d.push('titres de section : ' + titres.join(' | '));
-        const noms = [...document.querySelectorAll('.projet h3')].map(h => norm(h.textContent));
-        for (const t of a.projets) if (!noms.includes(t)) d.push('titre de projet absent : ' + t);
-        const pitchs = [...document.querySelectorAll('.projet-pitch')].map(p => norm(p.textContent));
-        for (const [nom, texte] of Object.entries(a.pitchs)) if (!pitchs.includes(texte)) d.push('phrase absente de ' + nom);
-        if (norm(document.querySelector('.method-text').textContent) !== a.methode) d.push('Méthode : texte différent');
-        if (norm(document.querySelector('.debuts-text').textContent) !== a.debuts) d.push('Mes débuts : texte différent');
-        const corps = document.body.cloneNode(true);
-        corps.querySelectorAll('script').forEach(s => s.remove());
-        const tout = norm(corps.textContent);
-        for (const interdit of ['Ce que ça démontre', 'développé graphify']) if (tout.includes(interdit)) d.push('formule interdite : ' + interdit);
+@controle("polices contenues dans le site", TOUTES)
+def polices(page, largeur):
+    return page.evaluate("""async () => {
+        await document.fonts.ready;
+        const d = [];
+        if (document.querySelector('link[href*="fonts.g"]')) d.push('appel à Google Fonts');
+        for (const f of performance.getEntriesByType('resource'))
+            if (!f.name.startsWith(location.origin) && !f.name.startsWith('data:')) d.push('ressource extérieure : ' + f.name);
+        for (const famille of ['Permanent Marker', 'Patrick Hand'])
+            if (![...document.fonts].some(f => f.family.includes(famille) && f.status === 'loaded'))
+                d.push('police non chargée : ' + famille);
         return d;
-    }""", attendu)
-    projets = page.locator(OUVRIR_PROJET)
-    for n in range(projets.count()):
-        titre = projets.nth(n).locator("h3").inner_text().strip()
-        if titre not in TITRES_PROJETS:
-            continue
-        projets.nth(n).locator(".vignette").click(force=True)
-        page.locator(FENETRE_PROJET).wait_for(state="visible")
-        page.wait_for_timeout(450)  # fin de la transition
-        lu = page.locator("#project-modal .modal-title").text_content().strip()
-        if lu != titre:
-            defauts.append(f"fenêtre de {titre} : titre {lu}")
-        if titre in PITCHS_PROJETS:
-            pitch = " ".join(page.locator("#project-modal .modal-description").text_content().split())
-            if pitch != PITCHS_PROJETS[titre]:
-                defauts.append(f"fenêtre de {titre} : phrase différente")
-        page.keyboard.press("Escape")
-        page.locator("#project-modal").wait_for(state="hidden")
+    }""")
+
+
+@controle("couverture et personnage", ["accueil"])
+def couverture(page, largeur):
+    return page.evaluate("""() => {
+        const d = [], h1 = document.querySelector('h1').innerText.replace(/\\s+/g, ' ');
+        if (!h1.includes('jeux de piste') || !h1.includes("une équipe d'IA")) d.push('titre : ' + h1);
+        const img = document.querySelector('.perso img').getBoundingClientRect();
+        if (img.width < 150 || img.top > innerHeight) d.push('personnage absent du premier écran');
+        const b = document.querySelector('.couverture .bouton').getBoundingClientRect();
+        if (b.bottom > innerHeight || b.height < 44) d.push('bouton devis hors écran ou trop petit');
+        return d;
+    }""")
+
+
+@controle("haltes, paysages et sentier (animations réduites : tracé entier)", ["accueil-entier"])
+def paysages(page, largeur):
+    return page.evaluate("""() => {
+        const d = [], haltes = [...document.querySelectorAll('.couverture, .etape, .arrivee')];
+        if (haltes.length !== 10) d.push(haltes.length + ' haltes');
+        haltes.forEach((h, i) => { if (!h.querySelector(':scope > .fond svg')) d.push('sans paysage : halte ' + i); });
+        const r = document.getElementById('rev');
+        if (!r || !r.getAttribute('d')) d.push('sentier non tracé');
+        else if (parseFloat(r.style.strokeDashoffset) !== 0) d.push('sentier non tracé en entier');
+        return d;
+    }""")
+
+
+@controle("liens et projets", ["accueil-entier"])
+def liens_projets(page, largeur):
+    hrefs = set(page.evaluate("[...document.querySelectorAll('a')].map(a => a.getAttribute('href'))"))
+    noms = set(page.evaluate("[...document.querySelectorAll('[data-projet]')].map(e => e.dataset.projet)"))
+    d = [f"lien inattendu : {h}" for h in hrefs - LIENS] + [f"lien absent : {h}" for h in LIENS - hrefs]
+    d += [f"projet absent : {n}" for n in PROJETS - noms]
+    texte = page.locator("body").inner_text()
+    if re.search(r"capture\s+à\s+venir", texte, re.I):
+        d.append("« capture à venir » encore présent")
+    for nom in ("FlashCard Memory", "Vault Watch"):
+        bloc = " ".join(page.locator(f'[data-projet="{nom}"] .tampon').first.text_content().split())
+        if "Play Store" not in bloc:
+            d.append(f"{nom} non annoncé sur le Play Store")
+    return d
+
+
+@controle("fenêtres de détail : clic, clavier, trois fermetures", ["accueil-entier"])
+def fenetres(page, largeur):
+    d = []
+    boutons = page.locator("[data-projet] .projet-ouvrir")
+    if boutons.count() != len(PROJETS):
+        d.append(f"{boutons.count()} titres atteignables au clavier")
+    for n in range(boutons.count()):
+        nom = boutons.nth(n).text_content().strip()
+        for mode in ("croix", "clic à côté", "Échap"):
+            if mode == "Échap":
+                boutons.nth(n).focus()
+                page.keyboard.press("Enter")
+            else:
+                boutons.nth(n).click()
+            page.locator(FENETRE_PROJET).wait_for(state="visible")
+            if page.locator(".modal-title").text_content().strip() != nom:
+                d.append(f"mauvaise fenêtre pour {nom}")
+            trop = page.evaluate("""() => { const m = document.getElementById('project-modal');
+                return m.scrollWidth > m.clientWidth + 1; }""")
+            if trop:
+                d.append(f"fenêtre de {nom} : défilement horizontal")
+            if mode == "croix":
+                page.locator("#close-modal").click()
+            elif mode == "clic à côté":
+                page.mouse.click(3, 3)
+            else:
+                page.keyboard.press("Escape")
+            page.locator("#project-modal").wait_for(state="hidden", timeout=3000)
     page.evaluate("() => { document.activeElement.blur(); scrollTo({top: 0, behavior: 'instant'}); }")
-    return defauts
+    return d
+
+
+@controle("pages Confidentialité et Conditions au même habit", ["confidentialite", "conditions"])
+def pages_juridiques(page, largeur):
+    return page.evaluate("""() => {
+        const d = [], s = getComputedStyle(document.body);
+        if (s.backgroundColor !== 'rgb(239, 230, 210)') d.push('fond ' + s.backgroundColor);
+        if (!s.fontFamily.includes('Patrick Hand')) d.push('police ' + s.fontFamily);
+        if (!document.querySelector('.legal-page')) d.push('feuille absente');
+        if (document.body.innerText.includes('Google Fonts')) d.push('mention périmée de Google Fonts');
+        return d;
+    }""")
 
 
 class Serveur(SimpleHTTPRequestHandler):
@@ -470,7 +216,7 @@ def verifier_ecran(navigateur, base, largeur, ecran):
     defauts = []  # (contrôle, cause)
     mobile = largeur < 768
     contexte = navigateur.new_context(viewport={"width": largeur, "height": LARGEURS[largeur]},
-                                      is_mobile=mobile, has_touch=mobile, locale="fr-FR")
+                                      is_mobile=mobile, has_touch=mobile, locale="fr-FR", reduced_motion="reduce")
     page = contexte.new_page()
     page.set_default_timeout(8000)
 

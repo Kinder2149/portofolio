@@ -1,8 +1,20 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Mission « Le carnet de route » : mis en ligne (accord de Kinder), en attente de son test
+
+- Nouvelle page en carnet de route (paysage par halte, sentier, photos, tampons), polices contenues dans le site, pages Confidentialité et Conditions au même habit (la mention Google Fonts, devenue fausse, est retirée).
+- Captures faites : Vie en jeu, Le Comptoir, Pilotage (démonstration), Pointe de Rêve. Non refaites : Ultimate Frisbee, FlashCard, Escape room. Repas en famille sans capture (connexion nécessaire).
+- Banc adapté à la nouvelle charte : vert. Fusion dans master avec l’accord écrit de Kinder.
+
 ## 2026-12-13 — Retouche : Vault Watch publié, Hermès à la place de LibreChat Jarvis
 
 - Vault Watch affiché « Publié sur le Play Store », avec le point vert. « LibreChat Jarvis » (archivé) remplacé par « Hermès », texte validé par Kinder, sans lien public ; image fabriquée à partir d'une capture (seuls les icônes et noms des six agents). Banc : exception « Poppins » du contrôle C7 retirée (master est à jour). Fusion (mise en ligne) en attente de l'accord écrit de Kinder.
+
+## 2026-12-13 — Mission « Le carnet de route » : Plan prêt
+
+- Charte, plan et critères validés par Kinder (`docs/PLAN_CARNET.md`). Chantier lancé ; code du site encore inchangé.
+
+## 2026-12-13 — Réflexion « carnet de route » : maquette en retouche couleur, relais vers une conversation neuve
 
 ## 2026-12-13 — Mission « Charte de design » close par arrêt (décision de Kinder)
 

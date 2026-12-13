@@ -1,684 +1,186 @@
-/* --- Variables et Styles Globaux --- */
-:root {
-    --font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-
-    /* Charte de design (PROJET_CONTEXTE, section 6) */
-    --ardoise: #59728f;
-    --fond: #eef1f5;
-    --blanc: #ffffff;
-    --filet: #cdd5df;
-    --encre: #222428;
-    --jaune: #ddbd3e;
-    --rayon: 8px;
-
-    --text-color: var(--encre);
-    /* Utilisées aussi par les pages Confidentialité et Conditions */
-    --card-bg: var(--blanc);
-    --card-border: var(--filet);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: var(--font-family);
-    color: var(--text-color);
-    background: var(--fond);
-    min-height: 100vh;
-    padding: 20px;
-    padding-top: 150px;
-    overflow-x: hidden;
-}
-
-button {
-    font-family: inherit;
-}
-
-strong {
-    font-weight: 600;
-}
-
-:focus-visible {
-    outline: 2px solid var(--ardoise);
-    outline-offset: 2px;
-}
-
-a {
-    color: inherit;
-}
-
-/* --- En-tête des pages Confidentialité et Conditions --- */
-.site-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 15px;
-    background: var(--fond);
-    border-bottom: 1px solid var(--filet);
-}
-
-.external-links {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.external-link {
-    padding: 13px 14px;
-    border-radius: var(--rayon);
-    border: 1px solid var(--filet);
-    text-decoration: none;
-    font-size: 0.8rem;
-    font-weight: 400;
-    transition: border-color 0.2s ease;
-    background-color: var(--blanc);
-}
-
-.external-link:hover {
-    border-color: var(--ardoise);
-}
-
-/* --- Premier écran (page principale) --- */
-body.portfolio {
-    padding: 0;
-}
-
-.portfolio main,
-.portfolio .legal-footer {
-    padding-left: 24px;
-    padding-right: 24px;
-}
-
-.tete {
-    background: var(--ardoise);
-    color: var(--blanc);
-    font-size: 1.125rem;
-    line-height: 1.55;
-    margin-bottom: 80px;
-}
-
-.tete-contenu {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 24px;
-}
-
-.tete :focus-visible {
-    outline-color: var(--blanc);
-}
-
-.category-nav {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 24px;
-    padding-top: 16px;
-}
-
-.nav-link {
-    padding: 12px 0;
-    font-size: 1rem;
-    text-decoration: none;
-}
-
-.nav-link:hover,
-.lien-linkedin:hover {
-    text-decoration: underline;
-}
-
-.hero {
-    display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 32px;
-    align-items: end;
-    padding-top: 48px;
-}
-
-.hero-texte {
-    padding-bottom: 48px;
-}
-
-.hero-title {
-    font-size: 4rem;
-    font-weight: 800;
-    line-height: 1.05;
-    margin-bottom: 16px;
-}
-
-/* Détail signature : la bande jaune du sac à dos */
-.bande {
-    display: block;
-    width: 96px;
-    height: 12px;
-    background: var(--jaune);
-    margin-bottom: 24px;
-}
-
-.hero-quoi {
-    font-size: 1.5rem;
-    line-height: 1.35;
-    max-width: 24ch;
-    margin-bottom: 12px;
-}
-
-.hero-preuve {
-    font-size: 1rem;
-    max-width: 52ch;
-    margin-bottom: 24px;
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    align-items: center;
-}
-
-.bouton-devis {
-    background: var(--jaune);
-    color: var(--encre);
-    border: 1px solid var(--jaune);
-    border-radius: var(--rayon);
-    padding: 11px 24px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.bouton-devis:hover {
-    border-color: var(--encre);
-}
-
-.lien-linkedin {
-    padding: 12px 0;
-}
-
-/* Le disque de l'image a la couleur du bandeau : seul le personnage se voit */
-.perso {
-    display: block;
-    width: 340px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-}
-
-.perso img {
-    display: block;
-    width: 100%;
-    height: auto;
-    /* Retire le lisere clair du disque, sans couper le sac ni le personnage */
-    clip-path: polygon(99.0% 50.4%, 99.0% 52.2%, 98.9% 53.9%, 98.7% 55.6%, 98.5% 57.3%, 98.3% 59.0%, 97.9% 60.7%, 97.6% 62.4%, 97.1% 64.1%, 96.6% 65.7%, 96.1% 67.3%, 95.5% 68.9%, 94.8% 70.5%, 94.1% 72.1%, 93.3% 73.6%, 92.5% 75.1%, 91.6% 76.6%, 90.7% 78.0%, 89.7% 79.5%, 88.6% 80.8%, 87.6% 82.2%, 86.5% 83.5%, 85.3% 84.7%, 84.1% 85.9%, 82.8% 87.1%, 81.5% 88.3%, 80.2% 89.3%, 78.9% 90.4%, 77.5% 91.4%, 76.0% 92.3%, 75.2% 94.3%, 73.8% 95.5%, 72.3% 96.3%, 70.7% 97.1%, 69.1% 97.8%, 67.4% 98.4%, 65.7% 98.7%, 64.1% 99.6%, 62.4% 100.0%, 60.6% 100.0%, 58.8% 100.0%, 57.0% 100.0%, 55.3% 100.0%, 53.6% 100.0%, 51.8% 100.0%, 50.1% 100.0%, 48.4% 100.0%, 46.6% 100.0%, 44.9% 100.0%, 43.1% 100.0%, 41.3% 100.0%, 39.5% 100.0%, 37.7% 100.0%, 35.9% 100.0%, 34.3% 99.4%, 32.7% 98.8%, 31.0% 98.2%, 29.3% 97.5%, 27.7% 96.7%, 26.2% 95.8%, 25.3% 93.8%, 24.2% 92.3%, 22.7% 91.4%, 18.9% 93.8%, 17.4% 92.7%, 15.9% 91.5%, 14.6% 90.2%, 14.2% 87.9%, 14.1% 85.5%, 13.7% 83.5%, 12.6% 82.2%, 11.5% 80.8%, 10.5% 79.5%, 9.5% 78.0%, 8.6% 76.6%, 7.7% 75.1%, 6.9% 73.6%, 6.1% 72.1%, 5.4% 70.5%, 4.7% 68.9%, 4.1% 67.3%, 3.6% 65.7%, 3.1% 64.1%, 2.6% 62.4%, 2.2% 60.7%, 1.9% 59.0%, 1.7% 57.3%, 1.4% 55.6%, 1.3% 53.9%, 1.2% 52.2%, 1.2% 50.4%, 1.2% 48.7%, 1.3% 47.0%, 1.4% 45.3%, 1.7% 43.6%, 1.9% 41.9%, 2.2% 40.2%, 2.6% 38.5%, 3.1% 36.8%, 3.6% 35.2%, 4.1% 33.6%, 4.7% 32.0%, 5.4% 30.4%, 6.1% 28.8%, 6.9% 27.3%, 7.7% 25.8%, 8.6% 24.3%, 9.5% 22.8%, 10.5% 21.4%, 11.5% 20.1%, 12.6% 18.7%, 13.7% 17.4%, 14.9% 16.2%, 16.1% 14.9%, 17.4% 13.8%, 18.7% 12.6%, 20.0% 11.6%, 21.3% 10.5%, 22.7% 9.5%, 24.2% 8.6%, 25.6% 7.7%, 27.1% 6.9%, 28.7% 6.1%, 30.2% 5.4%, 31.8% 4.7%, 33.4% 4.1%, 35.0% 3.5%, 36.6% 3.0%, 38.3% 2.6%, 39.9% 2.2%, 41.6% 1.8%, 43.3% 1.6%, 45.0% 1.4%, 46.7% 1.2%, 48.4% 1.1%, 50.1% 1.1%, 51.8% 1.1%, 53.5% 1.2%, 55.2% 1.4%, 56.9% 1.6%, 58.6% 1.8%, 60.3% 2.2%, 61.9% 2.6%, 63.6% 3.0%, 65.2% 3.5%, 66.8% 4.1%, 68.4% 4.7%, 70.0% 5.4%, 71.5% 6.1%, 73.1% 6.9%, 74.6% 7.7%, 76.0% 8.6%, 77.5% 9.5%, 78.9% 10.5%, 80.2% 11.6%, 81.5% 12.6%, 82.8% 13.8%, 84.1% 14.9%, 85.3% 16.2%, 86.5% 17.4%, 87.6% 18.7%, 88.6% 20.1%, 89.7% 21.4%, 90.7% 22.8%, 91.6% 24.3%, 92.5% 25.8%, 93.3% 27.3%, 94.1% 28.8%, 94.8% 30.4%, 95.5% 32.0%, 96.1% 33.6%, 96.6% 35.2%, 97.1% 36.8%, 97.6% 38.5%, 97.9% 40.2%, 98.3% 41.9%, 98.5% 43.6%, 98.7% 45.3%, 98.9% 47.0%, 99.0% 48.7%);
-}
-
-/* --- Sections de catégorie --- */
-main {
-    max-width: 1040px;
-    margin: 0 auto;
-}
-
-.category-section {
-    margin-bottom: 80px;
-    scroll-margin-top: 16px;
-}
-
-.category-title {
-    font-size: 2.25rem;
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 32px;
-}
-
-/* --- Projets : un en grand par section, les autres en liste --- */
-.projet {
-    position: relative;
-    display: grid;
-    gap: 24px;
-    align-items: start;
-    font-size: 1.125rem;
-    line-height: 1.55;
-    cursor: pointer;
-}
-
-.vedette {
-    grid-template-columns: 3fr 2fr;
-    gap: 32px;
-    margin-bottom: 48px;
-}
-
-.ligne {
-    grid-template-columns: 200px 1fr;
-    padding: 24px 0;
-    border-top: 1px solid var(--filet);
-}
-
-/* Même format pour toutes les vignettes ; l'image y tient entière */
-.vignette {
-    aspect-ratio: 16 / 10;
-    border: 1px solid var(--filet);
-    border-radius: var(--rayon);
-    background: var(--filet);
-    overflow: hidden;
-}
-
-.vignette img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.projet h3 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    line-height: 1.2;
-    margin-bottom: 8px;
-}
-
-/* Toute la surface du projet ouvre sa fenêtre */
-.projet-ouvrir {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.projet-ouvrir::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-}
-
-.projet:hover .projet-ouvrir {
-    text-decoration: underline;
-}
-
-.projet:hover .vignette {
-    border-color: var(--ardoise);
-}
-
-.projet-pitch {
-    max-width: 65ch;
-}
-
-.etat {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-    font-size: 0.875rem;
-    font-weight: 600;
-}
-
-.point {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: var(--rayon);
-    background: #2f7d4f;
-}
-
-/* --- Méthode et Mes débuts : texte seul, aligné sur le titre --- */
-.method-text,
-.method-tag,
-.debuts-text {
-    max-width: 65ch;
-    font-size: 1.125rem;
-    line-height: 1.55;
-}
-
-.method-tag {
-    display: block;
-    margin-top: 24px;
-    font-weight: 600;
-}
-
-/* --- Modal Projet --- */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(34, 36, 40, 0.6);
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.4s ease, visibility 0.4s ease;
-}
-
-.modal-overlay.visible {
-    opacity: 1;
-    visibility: visible;
-}
-
-.project-modal {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.95);
-    z-index: 1001;
-    width: 90vw;
-    max-width: 700px;
-    max-height: 85vh;
-    overflow-y: auto;
-    background: var(--blanc);
-    border: 1px solid var(--filet);
-    box-shadow: 0 20px 50px rgba(34, 36, 40, 0.3);
-    border-radius: var(--rayon);
-    padding: 2.2rem;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease;
-}
-
-.project-modal.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, -50%) scale(1);
-}
-
-.modal-title {
-    font-size: 1.75rem;
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 12px;
-    overflow-wrap: anywhere;
-}
-
-.modal-stack {
-    font-size: 1rem;
-    line-height: 1.55;
-    margin-bottom: 16px;
-}
-
-.modal-description {
-    font-size: 1.125rem;
-    line-height: 1.55;
-    margin-bottom: 24px;
-}
-
-.modal-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 24px;
-}
-
-.modal-meta:empty {
-    display: none;
-}
-
-.modal-meta-line {
-    font-size: 1rem;
-    line-height: 1.55;
-}
-
-.modal-gallery {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
-}
-
-.modal-gallery img {
-    height: 160px;
-    max-width: 100%;
-    object-fit: contain;
-    border-radius: var(--rayon);
-    border: 1px solid var(--filet);
-}
-
-.modal-link {
-    display: inline-block;
-    line-height: 24px;
-    text-decoration: none;
-    color: var(--encre);
-    background: var(--jaune);
-    border: 1px solid var(--jaune);
-    padding: 11px 24px;
-    border-radius: var(--rayon);
-    font-weight: 600;
-    transition: border-color 0.2s ease;
-}
-
-.modal-link:hover {
-    border-color: var(--encre);
-}
-
-/* --- Fiche de Profil --- */
-.profile-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(34, 36, 40, 0.6);
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.4s ease, visibility 0.4s ease;
-}
-
-.profile-overlay.visible {
-    opacity: 1;
-    visibility: visible;
-}
-
-.profile-card {
-    position: fixed;
-    z-index: 1001;
-    background: var(--blanc);
-    border: 1px solid var(--filet);
-    border-radius: var(--rayon);
-    width: min(90vw, 360px);
-    padding: 24px;
-    opacity: 0;
-    visibility: hidden;
-    transform: scale(0.95);
-    transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.95);
-}
-
-.profile-card.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, -50%) scale(1);
-}
-
-.close-button {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: var(--blanc);
-    border: 1px solid var(--filet);
-    color: var(--encre);
-    font-size: 1.5rem;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--rayon);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-    transition: border-color 0.2s ease;
-}
-
-.close-button:hover {
-    border-color: var(--ardoise);
-}
-
-/* La croix reste à portée quand la fenêtre défile */
-.project-modal .close-button {
-    position: sticky;
-    top: 0;
-    float: right;
-    margin: -8px -8px 8px 12px;
-}
-
-.profile-card-title {
-    font-size: 1.75rem;
-    font-weight: 800;
-    line-height: 1.15;
-    padding-right: 56px;
-    margin-bottom: 8px;
-}
-
-.profile-card-name {
-    font-size: 1.125rem;
-    margin-bottom: 16px;
-}
-
-.profile-card-contact a {
-    display: inline-block;
-    padding: 12px 0;
-    line-height: 20px;
-    color: var(--text-color);
-    text-underline-offset: 4px;
-}
-
-/* --- Pied de page --- */
-.legal-footer {
-    text-align: center;
-    font-size: 0.8rem;
-    margin: 32px 0 16px;
-}
-
-.legal-footer a {
-    display: inline-block;
-    padding: 12px 0;
-    line-height: 20px;
-    margin: 0 8px;
-}
-
-body.portfolio .legal-footer {
-    max-width: 1040px;
-    margin: 0 auto 16px;
-    text-align: left;
-    font-size: 0.875rem;
-}
-
-body.portfolio .legal-footer a {
-    margin: 0 24px 0 0;
-}
-
-/* Pages Confidentialité et Conditions : leurs styles en tête de page datent du
-   fond sombre ; on les rend lisibles ici (identité complète à leur étape). */
-body .legal-page {
-    border-radius: var(--rayon);
-}
-
-body .legal-page a,
-body .legal-footer a {
-    color: var(--encre);
-    opacity: 1;
-}
-
-body .legal-date {
-    opacity: 1;
-}
-
-/* Graisses de la charte : 800 pour les titres, 600 pour les sous-titres */
-body .legal-page h1 {
-    font-weight: 800;
-}
-
-body .legal-page h2 {
-    font-weight: 600;
-}
-
-/* Mouvement réduit : fondu seul */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .project-modal,
-    .profile-card {
-        transition-property: opacity, visibility;
-    }
-}
-
-/* --- Responsive --- */
-@media (max-width: 767px) {
-    body {
-        padding: 15px;
-        padding-top: 130px;
-    }
-
-    .portfolio main,
-    .portfolio .legal-footer,
-    .tete-contenu {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
-
-    .tete {
-        margin-bottom: 48px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        gap: 0;
-        padding-top: 24px;
-    }
-
-    .hero-texte {
-        padding-bottom: 16px;
-    }
-
-    .hero-title {
-        font-size: 2.25rem;
-    }
-
-    .hero-quoi {
-        font-size: 1.25rem;
-    }
-
-    .perso {
-        width: 220px;
-        margin-left: auto;
-    }
-
-    .category-title {
-        font-size: 1.75rem;
-    }
-
-    .vedette {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .ligne {
-        grid-template-columns: 96px 1fr;
-        gap: 16px;
-    }
-
-    .ligne .projet-pitch {
-        font-size: 1rem;
-    }
-
-    .project-modal {
-        padding: 1.5rem;
-        max-height: 90vh;
-    }
-}
+@font-face{font-family:'Permanent Marker';src:url('assets/fonts/PermanentMarker-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Patrick Hand';src:url('assets/fonts/PatrickHand-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Caveat';src:url('assets/fonts/Caveat.ttf') format('truetype');font-weight:400 700;font-display:swap}
+:root{--papier:#efe6d2;--feuille:#fffdf7;--encre:#2b3546;--crayon:#4d5a70;--ardoise:#59728f;--stylo:#2d4b73;--jaune:#ddbd3e;--vert:#2f7d4f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 20px/1.5 'Patrick Hand',cursive;color:var(--encre);background:var(--papier) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27760%27%20fill%3D%27none%27%20stroke%3D%27%238a7a52%27%20stroke-opacity%3D%27.17%27%20stroke-width%3D%271.2%27%3E%3Cpath%20d%3D%27M219%20210%20L218%20215%20L217%20220%20L213%20223%20L208%20225%20L203%20225%20L199%20226%20L196%20227%20L193%20229%20L190%20230%20L186%20230%20L182%20231%20L177%20232%20L171%20232%20L167%20229%20L165%20224%20L164%20219%20L163%20215%20L163%20210%20L165%20206%20L168%20202%20L171%20199%20L173%20196%20L175%20192%20L178%20189%20L182%20189%20L186%20189%20L190%20189%20L194%20188%20L198%20189%20L201%20191%20L204%20193%20L208%20195%20L213%20197%20L217%20200%20L219%20205Z%27/%3E%3Cpath%20d%3D%27M249%20210%20L247%20220%20L243%20229%20L236%20237%20L226%20240%20L216%20240%20L208%20241%20L202%20244%20L197%20248%20L190%20250%20L183%20251%20L174%20253%20L164%20255%20L153%20254%20L145%20248%20L141%20238%20L139%20229%20L137%20219%20L137%20210%20L140%20201%20L146%20194%20L151%20188%20L155%20181%20L159%20174%20L166%20169%20L175%20168%20L183%20168%20L190%20168%20L198%20167%20L205%20168%20L212%20172%20L219%20176%20L227%20179%20L237%20183%20L245%20190%20L249%20200Z%27/%3E%3Cpath%20d%3D%27M278%20210%20L275%20225%20L269%20239%20L259%20250%20L243%20255%20L228%20255%20L217%20256%20L208%20261%20L200%20267%20L190%20271%20L179%20273%20L166%20275%20L151%20278%20L135%20276%20L123%20267%20L117%20252%20L114%20238%20L111%20224%20L110%20210%20L115%20197%20L123%20186%20L131%20176%20L137%20166%20L144%20155%20L154%20148%20L167%20146%20L179%20147%20L190%20147%20L201%20146%20L213%20148%20L223%20153%20L233%20159%20L246%20163%20L261%20169%20L274%20180%20L279%20194Z%27/%3E%3Cpath%20d%3D%27M308%20210%20L303%20230%20L295%20248%20L280%20262%20L260%20269%20L240%20269%20L225%20271%20L215%20278%20L203%20286%20L190%20292%20L175%20295%20L158%20298%20L137%20301%20L116%20298%20L101%20285%20L93%20266%20L90%20247%20L86%20228%20L84%20210%20L89%20192%20L100%20177%20L111%20164%20L119%20150%20L128%20136%20L142%20127%20L159%20125%20L175%20127%20L190%20127%20L205%20126%20L220%20128%20L234%20134%20L247%20142%20L265%20147%20L285%20155%20L302%20169%20L310%20189Z%27/%3E%3Cpath%20d%3D%27M338%20210%20L331%20235%20L320%20257%20L302%20275%20L277%20283%20L252%20284%20L234%20286%20L221%20295%20L207%20307%20L190%20314%20L171%20317%20L150%20321%20L124%20324%20L98%20320%20L79%20303%20L70%20279%20L66%20255%20L61%20233%20L58%20210%20L64%20188%20L76%20169%20L90%20152%20L100%20134%20L112%20117%20L130%20106%20L152%20105%20L172%20108%20L190%20108%20L208%20106%20L227%20108%20L244%20116%20L262%20124%20L284%20131%20L310%20140%20L332%20158%20L340%20183Z%27/%3E%3Cpath%20d%3D%27M368%20210%20L358%20240%20L345%20266%20L323%20287%20L293%20296%20L263%20298%20L243%20301%20L227%20313%20L211%20327%20L190%20337%20L167%20340%20L141%20344%20L111%20347%20L80%20341%20L58%20321%20L48%20292%20L42%20264%20L36%20237%20L32%20210%20L38%20183%20L52%20160%20L68%20140%20L80%20118%20L95%2097%20L118%2085%20L144%2084%20L169%2089%20L190%2089%20L212%2087%20L234%2089%20L255%2097%20L277%20107%20L304%20114%20L336%20126%20L362%20148%20L371%20178Z%27/%3E%3Cpath%20d%3D%27M397%20210%20L385%20244%20L369%20275%20L343%20298%20L308%20309%20L275%20311%20L251%20316%20L234%20331%20L214%20349%20L190%20360%20L163%20364%20L133%20367%20L98%20370%20L62%20362%20L37%20338%20L26%20305%20L19%20272%20L11%20242%20L6%20210%20L11%20178%20L28%20151%20L46%20127%20L61%20102%20L79%2078%20L106%2064%20L137%2064%20L165%2070%20L190%2071%20L215%2068%20L241%2069%20L266%2078%20L292%2089%20L324%2097%20L362%20111%20L392%20137%20L403%20173Z%27/%3E%3Cpath%20d%3D%27M615%20560%20L614%20564%20L612%20568%20L611%20572%20L610%20577%20L607%20580%20L603%20582%20L598%20583%20L594%20584%20L590%20584%20L586%20582%20L583%20579%20L581%20575%20L579%20573%20L576%20572%20L573%20570%20L571%20567%20L568%20564%20L565%20560%20L563%20555%20L562%20550%20L564%20545%20L569%20542%20L573%20540%20L578%20538%20L582%20538%20L586%20539%20L590%20541%20L593%20543%20L596%20542%20L600%20542%20L604%20544%20L607%20546%20L609%20549%20L612%20552%20L615%20556Z%27/%3E%3Cpath%20d%3D%27M639%20560%20L637%20568%20L634%20576%20L633%20585%20L630%20594%20L624%20601%20L616%20605%20L607%20607%20L599%20608%20L590%20608%20L582%20605%20L576%20597%20L572%20590%20L568%20586%20L562%20583%20L556%20580%20L551%20574%20L546%20568%20L540%20560%20L535%20550%20L534%20540%20L539%20530%20L548%20524%20L557%20520%20L565%20517%20L574%20516%20L583%20519%20L590%20523%20L596%20525%20L603%20524%20L611%20524%20L618%20527%20L623%20532%20L628%20538%20L634%20544%20L639%20551Z%27/%3E%3Cpath%20d%3D%27M663%20560%20L660%20572%20L656%20584%20L654%20597%20L651%20611%20L642%20622%20L629%20628%20L616%20631%20L603%20633%20L590%20632%20L578%20626%20L570%20615%20L564%20605%20L558%20599%20L548%20595%20L539%20590%20L531%20582%20L523%20572%20L514%20560%20L507%20545%20L506%20529%20L514%20516%20L527%20507%20L541%20501%20L553%20496%20L566%20495%20L579%20498%20L590%20504%20L599%20506%20L610%20505%20L622%20505%20L632%20510%20L640%20518%20L647%20527%20L656%20536%20L662%20547Z%27/%3E%3Cpath%20d%3D%27M687%20560%20L683%20576%20L678%20592%20L676%20610%20L672%20628%20L660%20643%20L643%20652%20L625%20655%20L607%20657%20L590%20656%20L575%20647%20L564%20633%20L556%20619%20L547%20611%20L534%20607%20L521%20600%20L510%20589%20L500%20576%20L488%20560%20L478%20540%20L477%20519%20L489%20502%20L507%20490%20L525%20482%20L542%20476%20L559%20474%20L576%20478%20L590%20485%20L603%20487%20L617%20486%20L633%20486%20L647%20493%20L657%20504%20L666%20516%20L677%20528%20L685%20543Z%27/%3E%3Cpath%20d%3D%27M710%20560%20L705%20580%20L701%20600%20L698%20623%20L693%20646%20L678%20665%20L657%20675%20L633%20679%20L611%20681%20L590%20679%20L571%20668%20L557%20650%20L548%20633%20L537%20624%20L520%20618%20L503%20610%20L489%20597%20L476%20580%20L462%20560%20L450%20535%20L449%20509%20L464%20487%20L487%20473%20L509%20464%20L530%20456%20L551%20453%20L572%20457%20L590%20465%20L606%20468%20L624%20466%20L644%20466%20L661%20475%20L673%20490%20L684%20506%20L697%20521%20L708%20539Z%27/%3E%3Cpath%20d%3D%27M733%20560%20L728%20584%20L723%20608%20L721%20636%20L715%20665%20L697%20688%20L671%20699%20L642%20703%20L615%20705%20L590%20701%20L567%20688%20L551%20666%20L540%20646%20L526%20636%20L506%20630%20L485%20621%20L467%20605%20L452%20584%20L435%20560%20L421%20530%20L422%20499%20L440%20473%20L467%20457%20L494%20446%20L519%20436%20L543%20432%20L568%20436%20L590%20445%20L610%20448%20L632%20446%20L655%20447%20L676%20458%20L690%20476%20L702%20495%20L717%20514%20L730%20535Z%27/%3E%3Cpath%20d%3D%27M756%20560%20L751%20588%20L746%20617%20L744%20649%20L737%20683%20L716%20710%20L685%20724%20L651%20727%20L620%20728%20L590%20723%20L564%20707%20L546%20682%20L532%20660%20L516%20648%20L492%20643%20L466%20632%20L445%20613%20L427%20589%20L408%20560%20L393%20525%20L394%20489%20L416%20460%20L449%20441%20L480%20428%20L507%20417%20L536%20411%20L564%20415%20L590%20424%20L613%20428%20L639%20425%20L667%20427%20L690%20441%20L706%20463%20L720%20485%20L736%20507%20L751%20532Z%27/%3E%3Cpath%20d%3D%27M778%20560%20L774%20592%20L769%20625%20L768%20663%20L760%20702%20L735%20733%20L699%20748%20L660%20751%20L624%20751%20L590%20745%20L561%20726%20L540%20697%20L525%20673%20L505%20661%20L477%20655%20L446%20643%20L422%20621%20L401%20593%20L380%20560%20L365%20520%20L367%20479%20L393%20446%20L430%20426%20L465%20411%20L496%20397%20L528%20390%20L561%20393%20L590%20403%20L617%20406%20L647%20404%20L678%20407%20L704%20424%20L721%20450%20L736%20475%20L755%20500%20L772%20528Z%27/%3E%3Cpath%20d%3D%27M635%20150%20L636%20155%20L634%20159%20L631%20162%20L629%20166%20L627%20170%20L624%20174%20L619%20175%20L614%20175%20L610%20174%20L606%20173%20L602%20171%20L600%20168%20L598%20164%20L597%20161%20L594%20159%20L590%20157%20L587%20154%20L585%20150%20L584%20145%20L583%20140%20L583%20135%20L587%20130%20L592%20128%20L597%20128%20L602%20128%20L606%20128%20L610%20129%20L613%20131%20L616%20133%20L620%20133%20L624%20134%20L628%20135%20L631%20138%20L632%20142%20L634%20146Z%27/%3E%3Cpath%20d%3D%27M660%20150%20L661%20159%20L658%20167%20L653%20175%20L648%20182%20L644%20191%20L638%20198%20L629%20201%20L619%20200%20L610%20197%20L602%20195%20L595%20191%20L590%20185%20L587%20177%20L584%20172%20L578%20169%20L570%20165%20L563%20158%20L559%20150%20L557%20141%20L555%20130%20L557%20119%20L563%20111%20L574%20107%20L585%20107%20L594%20107%20L602%20107%20L610%20108%20L617%20112%20L623%20115%20L629%20116%20L638%20117%20L646%20120%20L651%20126%20L654%20134%20L657%20142Z%27/%3E%3Cpath%20d%3D%27M684%20150%20L686%20163%20L682%20176%20L674%20187%20L668%20199%20L662%20211%20L652%20222%20L638%20227%20L623%20225%20L610%20221%20L598%20217%20L588%20211%20L580%20201%20L576%20191%20L571%20183%20L562%20178%20L549%20172%20L539%20163%20L533%20150%20L530%20136%20L528%20120%20L530%20104%20L541%2092%20L557%2086%20L573%2086%20L587%2086%20L599%2085%20L610%2087%20L620%2092%20L629%2097%20L640%2099%20L652%20100%20L664%20105%20L672%20114%20L676%20126%20L680%20138Z%27/%3E%3Cpath%20d%3D%27M708%20150%20L710%20168%20L705%20185%20L696%20200%20L688%20215%20L679%20233%20L666%20248%20L648%20254%20L628%20251%20L610%20244%20L594%20238%20L581%20230%20L571%20218%20L565%20204%20L558%20194%20L545%20188%20L528%20180%20L514%20167%20L506%20150%20L502%20131%20L500%20110%20L504%2089%20L518%2073%20L540%2066%20L561%2065%20L579%2065%20L595%2064%20L610%2066%20L624%2072%20L636%2078%20L650%2081%20L667%2082%20L682%2089%20L692%20103%20L697%20118%20L702%20134Z%27/%3E%3Cpath%20d%3D%27M195%20620%20L195%20624%20L192%20628%20L188%20630%20L185%20633%20L182%20634%20L179%20636%20L176%20636%20L173%20636%20L170%20638%20L166%20640%20L162%20642%20L157%20642%20L153%20640%20L149%20637%20L146%20634%20L144%20629%20L145%20624%20L148%20620%20L151%20617%20L152%20614%20L154%20611%20L156%20608%20L159%20606%20L161%20604%20L163%20601%20L166%20598%20L170%20597%20L174%20598%20L178%20599%20L181%20600%20L185%20602%20L189%20604%20L191%20608%20L192%20612%20L193%20616Z%27/%3E%3Cpath%20d%3D%27M220%20620%20L219%20629%20L214%20636%20L206%20641%20L200%20645%20L194%20649%20L188%20651%20L182%20652%20L176%20653%20L170%20656%20L163%20661%20L154%20665%20L144%20665%20L136%20661%20L129%20655%20L122%20648%20L119%20639%20L121%20629%20L126%20620%20L132%20613%20L135%20607%20L138%20601%20L142%20596%20L147%20592%20L151%20588%20L156%20582%20L162%20576%20L170%20574%20L178%20575%20L185%20578%20L193%20581%20L201%20584%20L207%20589%20L211%20596%20L214%20604%20L218%20612Z%27/%3E%3Cpath%20d%3D%27M246%20620%20L244%20633%20L235%20644%20L224%20651%20L214%20657%20L205%20662%20L197%20666%20L187%20668%20L179%20669%20L170%20674%20L159%20683%20L145%20688%20L131%20688%20L119%20681%20L108%20672%20L99%20661%20L94%20648%20L97%20633%20L105%20620%20L113%20610%20L117%20601%20L121%20592%20L127%20584%20L135%20578%20L142%20571%20L149%20562%20L158%20554%20L170%20551%20L182%20554%20L192%20558%20L204%20562%20L216%20566%20L226%20573%20L232%20584%20L237%20596%20L242%20607Z%27/%3E%3Cpath%20d%3D%27M272%20620%20L269%20638%20L257%20652%20L241%20661%20L228%20668%20L217%20675%20L205%20681%20L193%20683%20L182%20685%20L170%20693%20L155%20704%20L136%20712%20L118%20711%20L101%20702%20L87%20689%20L75%20675%20L70%20657%20L73%20637%20L84%20620%20L94%20607%20L100%20594%20L104%20582%20L112%20571%20L122%20563%20L132%20554%20L142%20543%20L155%20532%20L170%20529%20L185%20533%20L200%20539%20L214%20543%20L231%20548%20L245%20557%20L254%20572%20L260%20587%20L267%20603Z%27/%3E%3Cpath%20d%3D%27M299%20620%20L294%20642%20L278%20659%20L258%20671%20L241%20679%20L227%20688%20L214%20695%20L199%20699%20L184%20702%20L170%20712%20L151%20727%20L128%20736%20L104%20734%20L84%20722%20L67%20706%20L53%20688%20L46%20665%20L51%20641%20L64%20620%20L76%20603%20L82%20588%20L87%20572%20L96%20558%20L109%20548%20L122%20537%20L135%20523%20L151%20511%20L170%20507%20L189%20512%20L206%20520%20L225%20524%20L246%20530%20L264%20542%20L275%20559%20L284%20579%20L293%20598Z%27/%3E%3C/svg%3E");position:relative;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--stylo);font-weight:600}
+h1,h2,h3{font-family:'Permanent Marker',cursive;font-weight:400;line-height:1.15}
+h2{font-size:56px}
+h3{font-size:28px;margin-bottom:10px}
+.main{font:500 26px/1.15 'Caveat',cursive;color:var(--stylo)}
+.page{max-width:1000px;margin:0 auto;position:relative;z-index:1}
+#trace{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
+.etape{position:relative;padding:72px 0 96px}
+.balise{position:absolute;top:72px;left:-84px;width:52px;height:52px;border-radius:50%;background:var(--feuille);border:3px solid var(--encre);display:grid;place-items:center}
+.balise::before{content:"";width:28px;height:9px;background:var(--jaune);box-shadow:0 0 0 1.5px var(--encre)}
+.droite .balise{left:auto;right:-84px}
+.repere{display:block;margin-bottom:6px}
+.sur{background:linear-gradient(transparent 62%,var(--jaune) 62% 92%,transparent 92%)}
+.photo{background:var(--feuille);padding:10px 10px 12px;box-shadow:0 2px 3px rgba(35,36,31,.16),0 12px 24px -14px rgba(35,36,31,.45);position:relative}
+.photo figcaption{font:500 23px/1.1 'Caveat',cursive;color:var(--stylo);padding:8px 2px 0}
+.scotch::after{content:"";position:absolute;top:-13px;left:50%;width:104px;height:28px;margin-left:-52px;background:rgba(221,189,62,.72);transform:rotate(-3deg)}
+.g{transform:rotate(-1.6deg)}.d{transform:rotate(1.4deg)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.large{grid-template-columns:5fr 7fr}
+:root{--col:4fr 8fr}
+.etat{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:14px;font-size:16px}
+.point{width:10px;height:10px;border-radius:50%;background:var(--vert);flex:none}
+.bouton{display:inline-block;background:var(--jaune);color:var(--encre);border:2px solid var(--encre);border-radius:6px;padding:14px 26px;text-decoration:none;font-weight:800;box-shadow:4px 4px 0 var(--encre)}
+.actions{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:32px}
+
+/* couverture */
+.couverture{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;padding:64px 0 72px;position:relative}
+.nom{font-size:18px;font-weight:600;border-left:8px solid var(--jaune);padding-left:12px;margin-bottom:28px}
+h1{font-size:50px}
+h1 .avant{display:block;font-family:'Patrick Hand',cursive;font-size:34px;color:var(--crayon);margin-bottom:18px;line-height:1.2}
+.moi{justify-self:end;width:100%;max-width:380px}
+.moi img{width:100%}
+.ici{position:absolute;right:24px;top:28px;transform:rotate(3deg)}
+
+/* souvenir */
+.souvenir p.recit{font-size:23px;line-height:1.45}
+
+/* telephones */
+.tel{border:7px solid var(--encre);border-radius:24px;overflow:hidden;background:var(--encre)}
+.tel img{width:100%;aspect-ratio:9/19;object-fit:cover;object-position:top}
+.eventail{display:flex;justify-content:center;align-items:flex-start;padding:10px 0}
+.eventail .tel{width:36%;margin:0 -2%}
+.eventail .tel:nth-child(1){transform:rotate(-6deg) translateY(26px)}
+.eventail .tel:nth-child(2){position:relative;z-index:2}
+.eventail .tel:nth-child(3){transform:rotate(6deg) translateY(26px)}
+.petits{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:88px}
+.petit{display:grid;grid-template-columns:130px 1fr;gap:24px;align-items:start}
+
+.plein{margin:36px 0 0}
+.fiche{background:var(--feuille);border:2px solid var(--encre);padding:22px 26px}
+.fiche.pose{width:74%;margin:-56px 0 0 auto;position:relative;z-index:2}
+
+.clients{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 32px;margin-top:36px;align-items:start}
+.c1{grid-column:1/8}.c2{grid-column:8/13;margin-top:64px}.c3{grid-column:1/6}.c4{grid-column:6/13;margin-top:-24px}
+.clients p{font-size:16px;line-height:1.45;margin-top:10px}
+.clients h3{margin:18px 0 0;font-size:24px}
+
+.agents{margin-top:36px;border-top:2px solid var(--encre)}
+.agent{display:grid;grid-template-columns:4fr 6fr;gap:40px;padding:36px 0;border-bottom:2px dashed var(--ardoise);align-items:center}
+
+.regles{background:var(--feuille);border:2px solid var(--encre);box-shadow:8px 8px 0 var(--ardoise);padding:40px 48px;margin-top:32px}
+.regles ol{list-style:none;counter-reset:r;columns:2;column-gap:56px}
+.regles li{counter-increment:r;break-inside:avoid;display:flex;gap:16px;margin-bottom:26px;font-weight:600}
+.regles li::before{content:counter(r);font:700 46px/.9 'Caveat',cursive;color:var(--stylo);min-width:26px}
+
+.debuts{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 20px;margin-top:40px;align-items:start}
+.debuts figure:nth-child(1){grid-column:1/8;transform:rotate(-1.5deg)}
+.debuts figure:nth-child(2){grid-column:8/13;transform:rotate(2deg);margin-top:36px}
+.debuts figure:nth-child(3){grid-column:1/7;transform:rotate(1.5deg)}
+.debuts figure:nth-child(4){grid-column:7/13;transform:rotate(-2deg);margin-top:22px}
+
+.arrivee{background:var(--ardoise);color:var(--feuille);padding:96px 24px 40px;text-align:center;position:relative;z-index:1}
+.arrivee h2{margin-bottom:16px}
+.arrivee .main{color:var(--jaune);font-size:30px}
+.arrivee a{color:var(--feuille)}
+.arrivee a.bouton{color:var(--encre)}
+.arrivee .actions{justify-content:center}
+.pied{margin-top:80px;font-size:14px;display:flex;gap:20px;justify-content:center}
+
+@media(max-width:1180px) and (min-width:761px){.page{margin:0 110px}}
+@media(max-width:760px){
+:root{--col:1fr}
+body{font-size:17px}
+h2{font-size:36px}h3{font-size:24px}
+.page{padding:0 16px 0 46px}
+.couverture{grid-template-columns:1fr;gap:28px;padding:28px 0 40px}
+.moi{justify-self:center;max-width:220px;grid-row:1;margin-top:20px}
+.ici{right:4px;top:14px}
+h1{font-size:36px}h1 .avant{font-size:24px}
+.etape{padding:44px 0 56px}
+.balise,.droite .balise{left:-42px;right:auto;top:46px;width:32px;height:32px;border-width:2px}
+.balise::before{width:17px;height:6px}
+.duo,.large,.petits,.agent{grid-template-columns:1fr;gap:28px}
+.petits{margin-top:56px;gap:40px}
+.petit{grid-template-columns:96px 1fr;gap:16px}
+.tel{border-width:5px;border-radius:18px}
+.fiche.pose{width:94%;margin-top:-24px;padding:18px}
+.clients,.debuts{display:flex;flex-direction:column}
+.c2,.c4{margin-top:0}
+.regles{padding:28px 20px}.regles ol{columns:1}
+.debuts figure:nth-child(n){margin-top:0}
+.arrivee{padding-top:64px}
+}
+
+.nom,.etat,.bouton,.regles li,a{font-weight:400}
+.bouton{font-family:'Permanent Marker',cursive;border-radius:4px 14px 6px 12px/12px 5px 14px 6px}
+.photo{border-radius:3px 9px 4px 11px/10px 3px 8px 4px}
+.scotch::after{clip-path:polygon(0 8%,6% 0,100% 4%,95% 30%,100% 52%,94% 74%,98% 100%,4% 92%,0 70%,6% 48%)}
+.punaise::before{content:"";position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ardoise);border:2px solid var(--encre);box-shadow:3px 5px 0 rgba(43,53,70,.22);z-index:2}
+.balise{background:none;border:0}
+.balise::before{display:none}
+.balise svg{width:100%;height:100%;overflow:visible}
+.tampon{display:inline-block;font:400 17px/1.15 'Permanent Marker',cursive;text-align:center;text-transform:uppercase;color:var(--stylo);border:3px solid var(--stylo);outline:1.5px solid var(--stylo);outline-offset:3px;border-radius:8px 12px 9px 14px;padding:7px 14px;margin:16px 0 4px;transform:rotate(-5deg);opacity:.85;background:radial-gradient(ellipse,rgba(221,189,62,.35) 40%,transparent 72%)}
+.boussole{position:absolute;right:-70px;bottom:20px;width:110px;transform:rotate(12deg)}
+.venir{aspect-ratio:4/3;border:2.5px dashed var(--ardoise);border-radius:12px 4px 14px 6px;display:grid;place-content:center;justify-items:center;gap:8px;background:rgba(255,253,247,.65);color:var(--stylo);font:700 30px/1 'Caveat',cursive;transform:rotate(-1.4deg)}
+.venir svg{width:64px}
+.petits{grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:start}
+.petit{display:block}
+.petit .tel,.petit .venir{width:150px;margin:0 auto 20px}
+.petit .venir{aspect-ratio:9/19;font-size:26px;text-align:center}
+.petit:nth-child(2){margin-top:44px}
+.duo.assos{margin-top:64px;align-items:start}
+.assos article:nth-child(2){margin-top:48px}
+.assos .venir{margin-bottom:18px}
+@media(max-width:760px){.boussole{display:none}.petits{grid-template-columns:1fr}.petit:nth-child(2),.assos article:nth-child(2){margin-top:0}h1{font-size:34px}}
+
+/* --- un paysage par halte --- */
+.page{z-index:auto}
+#trace{z-index:-1}
+.fond{position:absolute;z-index:-2;pointer-events:none;line-height:0}
+.fond svg{display:block}
+.etape{padding-bottom:190px}
+.main{font-size:31px}.photo figcaption{font-size:28px}.clients p{font-size:19px}.pied{font-size:17px}.etat{font-size:18px}
+.photo,.fiche,.regles,.venir{--encre:#2b3546;--stylo:#2d4b73;color:var(--encre)}
+.etape h2{color:var(--titre)}
+.etape{color:var(--encre)}
+.balise{background:var(--titre);border:3px solid #fff6e8;box-shadow:0 0 0 2px #1f2638}
+.balise svg{width:88%;height:88%}
+.arrivee{background:none;color:#2a1710;z-index:auto;padding-top:120px}
+.arrivee .main,.arrivee a{color:#2a1710}
+.arrivee .bouton{background:var(--jaune)}
+@media(max-width:760px){.etape{padding-bottom:130px}.main{font-size:27px}.photo figcaption{font-size:25px}.clients p{font-size:18px}}
+
+.assos .tel{width:200px;margin:0 auto 20px}
+.assos .fiche{align-self:center}
+
+/* --- projets cliquables --- */
+[data-projet]{cursor:pointer}
+.projet-ouvrir{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer}
+[data-projet]:hover .projet-ouvrir{text-decoration:underline wavy var(--jaune) 2px;text-underline-offset:6px}
+.perso{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px dashed var(--stylo);outline-offset:4px}
+
+/* --- fenêtre de détail et fiche de contact --- */
+.modal-overlay,.profile-overlay{position:fixed;inset:0;background:rgba(31,38,56,.65);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:10}
+.modal-overlay.visible,.profile-overlay.visible{opacity:1;visibility:visible}
+.project-modal,.profile-card{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-.5deg);background:var(--feuille);color:var(--encre);border:2px solid var(--encre);border-radius:4px 14px 6px 12px/12px 5px 14px 6px;box-shadow:8px 8px 0 rgba(31,38,56,.55);width:min(680px,calc(100vw - 24px));max-height:88vh;overflow-y:auto;overflow-x:hidden;padding:28px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:11}
+.profile-card{width:min(380px,calc(100vw - 24px));text-align:center}
+.project-modal.show,.profile-card.show{opacity:1;visibility:visible}
+.close-button{position:absolute;top:8px;right:8px;width:44px;height:44px;font:400 34px/1 'Patrick Hand',cursive;background:var(--feuille);color:var(--encre);border:2px solid var(--encre);border-radius:50%;cursor:pointer}
+.project-modal .close-button{position:sticky;top:0;float:right;margin:-16px -16px 0 8px}
+.modal-title{font-size:34px;margin-bottom:10px}
+.modal-stack,.modal-description,.modal-meta{margin-bottom:14px}
+.modal-gallery{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:18px 0}
+.modal-gallery img{max-width:100%;max-height:60vh;border:6px solid #fff;box-shadow:0 2px 8px rgba(35,36,31,.35)}
+.modal-gallery img:not(:only-child){max-width:calc(50% - 7px)}
+.modal-link{display:inline-block;padding:10px 0}
+
+/* --- pages Confidentialité et Conditions --- */
+.legal-entete,.legal-page,.legal-footer{max-width:760px;margin:0 auto}
+.legal-entete{padding:24px 24px 0}
+.legal-page{background:var(--feuille);border:2px solid var(--encre);box-shadow:8px 8px 0 var(--ardoise);border-radius:4px 14px 6px 12px/12px 5px 14px 6px;padding:32px;margin-top:24px;line-height:1.55}
+.legal-page h1{font-size:36px;margin-bottom:6px}
+.legal-page h2{font-size:23px;margin:28px 0 8px}
+.legal-page p{margin-bottom:12px}
+.legal-date{color:var(--crayon)}
+.legal-footer{text-align:center;padding:28px 24px}
+@media(max-width:760px){.legal-page{margin:20px 12px 0;padding:22px 18px}.project-modal{padding:20px}.modal-gallery img:not(:only-child){max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

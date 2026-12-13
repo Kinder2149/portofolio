@@ -13,19 +13,18 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : aucune
+MISSION : Le carnet de route — En attente de ton test (en ligne depuis le 2026-12-13)
 REPRISE
-  Fait : « Charte de design » close par arrêt ; réflexion (phase 2) : direction « Le carnet de route » acceptée
-  Reste : phrases de Kinder sur ses projets, maquettes de page entière, charte, plan et critères
-  Prochaine action : Kinder envoie une ou deux phrases par grand projet et un souvenir de jeu de piste ; maquettes après le 2026-12-15
-  Branche : claude/reflexion-direction-artistique-bf737d
+  Fait : étapes 1, 2, 3, 5 et vérification finale, banc vert ; étape 4 (captures) partielle
+  Reste : test de Kinder sur keamder.com ; captures Ultimate Frisbee, FlashCard, Escape room à refaire et Repas en famille à faire
+  Prochaine action : Kinder teste keamder.com et valide (ou signale ce qui ne va pas)
+  Branche : master (fusion avec l’accord écrit de Kinder le 2026-12-13), dépôt Kinder2149/portofolio
   Date : 2026-12-13
 SERVICES : section 2
 IDÉES PARQUÉES :
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
   - clavier : faire entrer le focus dans la fenêtre ouverte et le rendre à la fermeture
-  - banc : le contrôle C7 de Confidentialité attend encore « Poppins » dans master, à corriger
 ```
 *(Bloc ajouté le 2026-10-30, validé par Kinder.)*
 
@@ -146,6 +145,12 @@ Phase 2. Ni charte ni plan encore : ils se valideront sur maquettes de page enti
 - Chaque grand projet : pourquoi il existe et où il en est, avec les mots de Kinder. La méthode devient « les règles du jeu ».
 - Images : nouvelles captures propres, à inclure dans la mission.
 - Reste : phrases de Kinder sur ses projets, maquettes (après le 2026-12-15, forfait), charte, plan, critères.
+
+---
+
+### Décision du 2026-12-13 : mission « Le carnet de route » validée (« Je valide »)
+
+La charte, le plan, les critères (dont le critère de fin) et les phrases de `docs/PLAN_CARNET.md` sont figés. Cette charte remplace celle du 2026-12-13 ci-dessus dès la mise en ligne. Fusion dans `master` seulement avec l'accord écrit de Kinder.
 
 ---
 

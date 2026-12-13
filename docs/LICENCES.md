@@ -1,0 +1,11 @@
+# Polices du site (contenues dans `assets/fonts/`)
+
+Licences lues à la source (dépôt `github.com/google/fonts`) le 2026-12-13 ; texte complet à côté de chaque police.
+
+| Police | Licence | Texte |
+|---|---|---|
+| Permanent Marker | Apache 2.0 | `assets/fonts/LICENSE-PermanentMarker.txt` |
+| Patrick Hand | SIL OFL 1.1 (Patrick Wagesreiter) | `assets/fonts/OFL-PatrickHand.txt` |
+| Caveat | SIL OFL 1.1 (The Caveat Project Authors) | `assets/fonts/OFL-Caveat.txt` |
+
+Les deux licences permettent d'héberger les polices sur le site.
