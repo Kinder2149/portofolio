@@ -1,42 +1,40 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- 1. Base de données des projets, groupée par catégorie ---
-    // Pour ajouter un projet : copier un bloc { ... } et le coller dans le bon tableau `items`.
-    // Le premier projet de chaque tableau est affiché en grand, les autres en liste.
-    const categories = {
-        ia: {
-            items: [
+    // --- 1. Les projets : le détail montré au clic. La clé est la valeur de data-projet dans index.html. ---
+    const projets = [
                 {
-                    title: 'Hermès',
-                    pitch: "Mon équipe d'agents spécialistes, qui tourne sur mon propre serveur.",
-                    stack: ['Hermes Agent', 'Telegram', 'Serveur personnel'],
+                    title: 'Vault Watch',
+                    pitch: "Suivi personnel de films et séries (en remplacement de TVShowTime) : progression épisode par épisode, listes personnalisées, notes et « Quoi regarder ce soir ? ». 100% embarqué sur le téléphone, catalogue TMDB, sauvegarde vers le Drive personnel.",
+                    stack: ['React', 'Capacitor', 'SQLite embarqué', 'API TMDB'],
                     result: null,
                     role: null,
-                    image: 'projects/hermes.png',
+                    status: 'Sur le Play Store, septembre 2026',
+                    enLigne: true,
+                    image: 'projects/vault-watch.png',
+                    gallery: ['projects/vault-watch-1.png', 'projects/vault-watch-2.png', 'projects/vault-watch-3.png'],
                     link: null
                 },
                 {
-                    title: 'Big Bertha',
-                    pitch: "Un orchestrateur à deux phases (routing puis synthèse) avec base de connaissance vectorielle (RAG), conçu comme produit réutilisable pour des entreprises.",
-                    stack: ['FastAPI (Python)', 'ChromaDB', 'OpenRouter'],
-                    result: 'Testé en charge sur 14 jours simulés : 0 échec de job, 0 fallback de routing.',
-                    role: 'Conception de l’orchestrateur, des prompts système, du routing par coût/performance.',
-                    image: 'projects/big-bertha.png',
+                    title: 'FlashCard Memory',
+                    pitch: "Une application de flashcards avec import direct depuis Google Sheets (ou un fichier Excel local), génération de cartes par thème et statistiques de réussite par carte et par sens.",
+                    stack: ['Flutter'],
+                    result: null,
+                    role: null,
+                    status: 'Sur le Play Store, août 2026',
+                    enLigne: true,
+                    image: 'projects/flashcard-memory.png',
                     link: null
                 },
                 {
-                    title: 'Brain',
-                    pitch: "Un orchestrateur de cadrage à 4 agents qui transforme une idée floue en prompt exécutable pour Claude Code — utilisé quotidiennement dans mon propre travail.",
-                    stack: ['Python', 'SQLite'],
-                    result: '32 missions réelles traitées en v1.',
-                    role: 'Définition de la méthode, choix d’architecture.',
-                    image: 'projects/brain.png',
-                    link: { url: 'https://github.com/Kinder2149/Brain', label: 'Voir le repo' }
-                }
-            ]
-        },
-        apps: {
-            items: [
+                    title: 'Vault Read',
+                    pitch: "Suivi personnel de lecture, second projet de la même famille que Vault Watch : bibliothèque, progression, cycles/tomes, catalogue croisé Google Books / Open Library. 100% local et hors-serveur, empaqueté en application Android.",
+                    stack: ['React', 'Capacitor', 'SQLite embarqué', 'Google Books API', 'Open Library'],
+                    result: null,
+                    role: null,
+                    status: 'En phase de test',
+                    image: 'projects/vault-read.png',
+                    link: null
+                },
                 {
                     title: 'Ultimate Frisbee Manager',
                     pitch: "La gestion complète d'un club de sport : exercices, entraînements et matchs. Une dizaine de personnes l'utilisent.",
@@ -52,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['Flutter', 'Firebase'],
                     result: null,
                     role: null,
-                    status: 'Publié sur le Play Store',
+                    status: 'Sur le Play Store, avril 2025',
                     enLigne: true,
                     image: 'projects/clipfactory-empire.png',
                     gallery: ['paper-clip-1.jpg', 'paper-clip-2.jpg', 'paper-clip-3.png'],
@@ -64,47 +62,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['Godot 4'],
                     result: null,
                     role: null,
-                    status: 'Le plus abouti de mes projets Godot',
+                    status: 'En pause',
                     image: 'projects/escape-room.png',
                     link: null
                 },
-                {
-                    title: 'FlashCard Memory',
-                    pitch: "Une application de flashcards avec import direct depuis Google Sheets (ou un fichier Excel local), génération de cartes par thème et statistiques de réussite par carte et par sens.",
-                    stack: ['Flutter'],
-                    result: null,
-                    role: null,
-                    status: 'En ligne',
-                    enLigne: true,
-                    image: 'projects/flashcard-memory.png',
-                    link: null
-                },
-                {
-                    title: 'Vault Watch',
-                    pitch: "Suivi personnel de films et séries (en remplacement de TVShowTime) : progression épisode par épisode, listes personnalisées, notes et « Quoi regarder ce soir ? ». 100% embarqué sur le téléphone, catalogue TMDB, sauvegarde vers le Drive personnel.",
-                    stack: ['React', 'Capacitor', 'SQLite embarqué', 'API TMDB'],
-                    result: null,
-                    role: null,
-                    status: 'Publié sur le Play Store',
-                    enLigne: true,
-                    image: 'projects/vault-watch.png',
-                    gallery: ['projects/vault-watch-1.png', 'projects/vault-watch-2.png', 'projects/vault-watch-3.png'],
-                    link: null
-                },
-                {
-                    title: 'Vault Read',
-                    pitch: "Suivi personnel de lecture, second projet de la même famille que Vault Watch : bibliothèque, progression, cycles/tomes, catalogue croisé Google Books / Open Library. 100% local et hors-serveur, empaqueté en application Android.",
-                    stack: ['React', 'Capacitor', 'SQLite embarqué', 'Google Books API', 'Open Library'],
-                    result: null,
-                    role: null,
-                    status: 'En phase de test',
-                    image: 'projects/vault-read.png',
-                    link: null
-                }
-            ]
-        },
-        missions: {
-            items: [
                 {
                     title: 'OPPI',
                     pitch: "Site e-commerce livré pour une entreprise cliente, via une mission encadrée par une agence intermédiaire.",
@@ -113,6 +74,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     role: null,
                     image: 'projects/oppi.png',
                     link: { url: 'https://oppitoys.com', label: 'Voir la boutique' }
+                },
+                {
+                    title: 'Subteal',
+                    pitch: "Site e-commerce livré pour une entreprise cliente, via une mission encadrée par une agence intermédiaire.",
+                    stack: ['Shopify'],
+                    result: null,
+                    role: null,
+                    image: 'projects/subteal.png',
+                    link: { url: 'https://subteal.fr/', label: 'Voir la boutique' }
+                },
+                {
+                    title: 'Pointe de Rêve',
+                    pitch: "Site vitrine de démonstration avec espace de gestion protégé pour le gérant.",
+                    stack: ['HTML / CSS / JS'],
+                    result: null,
+                    role: null,
+                    image: 'projects/restaurant-pointe-de-reve.png',
+                    link: null
                 },
                 {
                     title: 'Le Tourbillon de la Vigne',
@@ -124,51 +103,42 @@ document.addEventListener('DOMContentLoaded', () => {
                     link: { url: 'https://atelier-connecte.github.io/tourbillion_de_la_vigne/', label: 'Voir le site' }
                 },
                 {
-                    title: 'Restaurant Pointe de Rêve',
-                    pitch: "Site vitrine de démonstration avec espace de gestion protégé pour le gérant.",
-                    stack: ['HTML / CSS / JS'],
+                    title: 'Hermès',
+                    pitch: "Mon équipe d'agents spécialistes, qui tourne sur mon propre serveur.",
+                    stack: ['Hermes Agent', 'Telegram', 'Serveur personnel'],
                     result: null,
                     role: null,
-                    image: 'projects/restaurant-pointe-de-reve.png',
+                    image: 'projects/hermes.png',
                     link: null
                 },
                 {
-                    title: 'Subteal',
-                    pitch: "Site e-commerce livré pour une entreprise cliente, via une mission encadrée par une agence intermédiaire.",
-                    stack: ['Shopify'],
-                    result: null,
-                    role: null,
-                    image: 'projects/subteal.png',
-                    link: { url: 'https://subteal.fr/', label: 'Voir la boutique' }
+                    title: 'Vie en jeu',
+                    pitch: 'La vie réelle transformée en jeu, avec de l’XP.',
+                    status: 'En ligne'
+                },
+                {
+                    title: 'Le Comptoir',
+                    pitch: 'Une caisse pour les buvettes d’association.',
+                    status: 'En test fermé'
+                },
+                {
+                    title: 'Repas en famille',
+                    pitch: 'Organiser les repas d’un événement.',
+                    status: 'En ligne'
+                },
+                {
+                    title: 'Pilotage',
+                    pitch: 'Un de mes outils de travail.'
                 }
-            ]
-        }
-    };
+    ];
+    const parNom = Object.fromEntries(projets.map(p => [p.title, p]));
 
-    // --- 2. Affichage des projets : le premier en grand, les autres en liste ---
-    function createProject(item, vedette) {
-        const projet = document.createElement('article');
-        projet.className = 'projet ' + (vedette ? 'vedette' : 'ligne');
-        const etat = item.status
-            ? `<p class="etat">${item.enLigne ? '<span class="point" aria-hidden="true"></span>' : ''}${item.status}</p>`
-            : '';
-
-        projet.innerHTML = `
-            <div class="vignette"><img src="assets/${item.image}" alt="${item.title}" loading="lazy"></div>
-            <div>
-                <h3><button type="button" class="projet-ouvrir">${item.title}</button></h3>
-                <p class="projet-pitch">${item.pitch}</p>
-                ${etat}
-            </div>
-        `;
-
-        projet.querySelector('button').addEventListener('click', () => openModal(item));
-        return projet;
-    }
-
-    Object.entries(categories).forEach(([key, category]) => {
-        const liste = document.querySelector(`.projets[data-category="${key}"]`);
-        category.items.forEach((item, i) => liste.appendChild(createProject(item, i === 0)));
+    // --- 2. Chaque bloc marqué data-projet ouvre le détail ; son titre devient un bouton (clavier). ---
+    document.querySelectorAll('[data-projet]').forEach(bloc => {
+        const item = parNom[bloc.dataset.projet];
+        const titre = bloc.querySelector('h3');
+        if (titre) titre.innerHTML = `<button type="button" class="projet-ouvrir">${titre.textContent}</button>`;
+        bloc.addEventListener('click', e => { if (!e.target.closest('a')) openModal(item); });
     });
 
     // --- 3. Modal de détail ---
@@ -196,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : '';
 
         modalContent.innerHTML = `
-            <h2 class="modal-title">${item.title}</h2>
+            <h2 class="modal-title" id="modal-title">${item.title}</h2>
             ${stack}
             <p class="modal-description">${item.pitch}</p>
             ${gallery}
@@ -248,3 +218,105 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+// ===== Le carnet : paysages et sentier =====
+// Paysages : un par halte (couleur, relief dessiné à la jonction, couleur du sentier).
+const D='#1f2638', L='#fff6e8';
+const HALTES=[
+ //  fond      relief lointain  texte  titre     sentier
+ ['#f8d5ac','#f8d5ac',D,'#8a2a14','#8a2a14','plat'],     // petit matin
+ ['#a8321f','#e0714a',L,'#ffd978','#ffd978','crete'],    // braise du Graoully
+ ['#8fcde3','#c4e6ef',D,'#0b4560','#0b4560','eau'],      // lac
+ ['#b3d36b','#d6e8a4',D,'#24501a','#24501a','collines'], // prairie
+ ['#46286a','#ee8434',L,'#ffb35c','#ffb35c','camp'],     // veillée
+ ['#e2906a','#f0b794','#2a1208','#4f1705','#4f1705','mesa'], // terre cuite
+ ['#1b2440','#3d4d78',L,'#ffd978','#cfd9f5','sapins'],   // nuit
+ ['#33446b','#1b2440',L,'#ffd978','#cfd9f5','collines'], // fin de nuit
+ ['#f3d288','#f9e5b4',D,'#7a3a0c','#7a3a0c','collines'], // sable des débuts
+ ['#f69a4a','#ffc46b','#2a1710','#2a1710','#2a1710','soleil'] // lever de soleil
+];
+function relief(type,W,H,c,loin){
+  const n=Math.max(4,Math.round(W/170)), p=W/n;
+  const vague=(y,a,dec)=>{let d=`M0 ${H}V${y}`;for(let i=-1;i<=n;i++){const x=i*p+dec;d+=`Q${x+p/4} ${y-a} ${x+p/2} ${y}T${x+p} ${y}`}return d+`V${H}Z`};
+  const sapin=(x,h,col)=>`<path fill="${col}" d="M${x} ${H-h}l${h*.2} ${h*.34}h${-h*.08}l${h*.22} ${h*.34}h${-h*.1}l${h*.24} ${h*.32}h${-h*.96}l${h*.24} ${-h*.32}h${-h*.1}l${h*.22} ${-h*.34}h${-h*.08}z"/>`;
+  const path=(d,col)=>`<path fill="${col}" d="${d}"/>`;
+  let s='';
+  if(type==='crete'){ // échine de dragon
+    const dents=(y,h,dec,col)=>{let d=`M0 ${H}V${y}`;for(let i=-1;i<=n*2;i++){const x=i*p/2+dec;d+=`L${x+p*.1} ${y}Q${x+p*.35} ${y-h*.3} ${x+p*.45} ${y-h}Q${x+p*.42} ${y-h*.2} ${x+p*.5} ${y}`}return path(d+`L${W+p} ${y}V${H}Z`,col)};
+    s=dents(H*.66,H*.5,p/4,loin)+dents(H*.82,H*.34,0,c);
+  } else if(type==='eau'){ s=path(vague(H*.42,16,p/3),loin)+path(vague(H*.66,14,0),'#ffffff66')+path(vague(H*.78,12,p/2),c);
+  } else if(type==='collines'){ s=path(vague(H*.55,H*.5,p/2),loin)+path(vague(H*.8,H*.34,0),c);
+    for(let i=0;i<n;i+=2) s+=sapin(i*p+p*.3,H*.42,c);
+  } else if(type==='camp'){ s=path(vague(H*.66,H*.4,p/3),loin)+path(vague(H*.86,H*.18,0),c);
+    for(let i=0;i<n;i++){const x=i*p+p*.45;
+      s+= i%2? sapin(x,H*.62,c) : `<path fill="${c}" d="M${x-46} ${H*.9}L${x} ${H*.26}L${x+46} ${H*.9}Z"/><path fill="#ffd978" d="M${x-13} ${H*.9}L${x} ${H*.52}L${x+13} ${H*.9}Z"/>`}
+  } else if(type==='mesa'){ let d=`M0 ${H}V${H*.7}`;for(let i=0;i<n;i++){const x=i*p,y=H*(i%2?.2:.42);d+=`L${x+p*.15} ${H*.7}L${x+p*.3} ${y}H${x+p*.68}L${x+p*.85} ${H*.7}`}
+    s=path(d+`H${W}V${H}Z`,loin)+path(vague(H*.82,H*.22,0),c);
+  } else if(type==='sapins'){ for(let x=10,i=0;x<W;x+=44,i++) s+=sapin(x+12,H*(.5+.3*((i*7)%5)/5),loin);
+    for(let x=-10,i=0;x<W;x+=58,i++) s+=sapin(x,H*(.38+.34*((i*3)%4)/4),c);
+    s+=path(`M0 ${H}V${H*.86}H${W}V${H}Z`,c);
+  } else if(type==='soleil'){ const x=W*.72;
+    s=`<circle cx="${x}" cy="${H*.72}" r="${H*.62}" fill="#ffd45c"/>`+path(`M0 ${H}V${H*.8}L${W*.18} ${H*.3}L${W*.34} ${H*.72}L${W*.5} ${H*.45}L${W*.68} ${H*.82}L${W*.86} ${H*.5}L${W} ${H*.76}V${H}Z`,'#d9642f')+path(vague(H*.88,H*.16,0),c);
+  }
+  return s;
+}
+function etoiles(W,h,haut){let s='';for(let i=0;i<Math.round(W*h/14000);i++){const x=(i*397)%W,y=haut+(i*211)%h,r=1+(i%3)*.7;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff6e8" opacity="${.35+(i%4)*.15}"/>`}return s}
+function courbes(W,y0,h,col){let s='';for(let k=0,y=y0+170;y<y0+h-80;y+=330,k++){const x=k%2?W*.9:W*.08;for(let r=1;r<5;r++)s+=`<ellipse cx="${x}" cy="${y}" rx="${r*62}" ry="${r*38}" transform="rotate(${k%2?18:-22} ${x} ${y})" fill="none" stroke="${col}" stroke-opacity=".13" stroke-width="2"/>`}return s}
+let zones=[];
+function paysage(){
+  document.querySelectorAll('.fond').forEach(f=>f.remove());
+  const W=document.documentElement.clientWidth, H=W<=760?80:140;
+  zones=[...document.querySelectorAll('.couverture,.etape,.arrivee')].map((el,i)=>{
+    const [c,loin,txt,titre,sentier,type]=HALTES[i];
+    el.style.setProperty('--encre',txt); el.style.setProperty('--titre',titre);
+    el.style.setProperty('--stylo',titre); el.style.setProperty('--crayon',txt);
+    el.style.position='relative';
+    const r=el.getBoundingClientRect(), haut=i?H:0, h=Math.ceil(r.height)+haut+1;
+    const f=document.createElement('div'); f.className='fond';
+    f.style.cssText=`left:${-r.left}px;top:${-haut}px;width:${W}px;height:${h}px`;
+    f.innerHTML=`<svg width="${W}" height="${h}">${i?relief(type,W,H,c,loin):''}<rect y="${haut?H-1:0}" width="${W}" height="${h}" fill="${c}"/>${courbes(W,haut,h-haut,txt)}${type==='sapins'||i===7?etoiles(W,h-H-60,H+20):''}</svg>`;
+    el.prepend(f);
+    return {haut:r.top+scrollY-haut/2,col:sentier};
+  });
+}
+// Le tracé : descend dans la marge de chaque étape, puis traverse entre deux étapes.
+function tracer(){
+  paysage();
+  const svg=document.getElementById('trace'), tel=innerWidth<=760;
+  svg.setAttribute('width',document.documentElement.clientWidth);
+  svg.setAttribute('height',0);
+  const pts=[...document.querySelectorAll('.balise')].map(b=>{const r=b.getBoundingClientRect();
+    return {x:r.left+r.width/2,y:r.top+scrollY+r.height/2,fin:b.parentElement.getBoundingClientRect().bottom+scrollY-70}});
+  const moi=document.querySelector('.ici').getBoundingClientRect();
+  let d=tel?`M${pts[0].x} ${pts[0].y}`:`M${moi.left} ${moi.bottom+scrollY}`;
+  if(!tel) d+=`C${moi.left} ${pts[0].y-20},${pts[0].x} ${pts[0].y-200},${pts[0].x} ${pts[0].y}`;
+  pts.forEach((p,i)=>{
+    const s=tel?7:22, fin=Math.max(p.fin,p.y+80), h=(fin-p.y)/3;
+    d+=`C${p.x-s} ${p.y+h},${p.x+s} ${p.y+2*h},${p.x} ${fin}`;
+    const n=pts[i+1];
+    if(n) d+=`C${p.x} ${fin+130},${n.x} ${n.y-130},${n.x} ${n.y}`;
+  });
+  const bas=document.querySelector('.arrivee').offsetTop;
+  svg.setAttribute('height',bas);
+  svg.querySelector('#sentier').setAttribute('d',d);
+  const g=svg.querySelector('#teintes'); g.setAttribute('y2',bas);
+  g.innerHTML=zones.map((z,i)=>{const a=Math.max(0,z.haut)/bas,b=(zones[i+1]?zones[i+1].haut:bas)/bas;
+    return `<stop offset="${a}" stop-color="${z.col}"/><stop offset="${Math.min(1,b)}" stop-color="${z.col}"/>`}).join('');
+  svg.querySelector('#rev').setAttribute('d',d);
+  avancer();
+}
+const calme=matchMedia('(prefers-reduced-motion: reduce)');
+function avancer(){
+  const r=document.getElementById('rev'), L=r.getTotalLength(), cible=scrollY+innerHeight*.8;
+  let a=0,b=L;
+  for(let i=0;i<20;i++){const m=(a+b)/2; r.getPointAtLength(m).y<cible?a=m:b=m}
+  r.style.strokeDasharray=L;
+  r.style.strokeDashoffset=calme.matches?0:L-a;
+}
+// Retracé dès que la page change de taille (polices, images, fenêtre).
+let prevu=0;
+const retracer=()=>{cancelAnimationFrame(prevu);prevu=requestAnimationFrame(tracer)};
+new ResizeObserver(retracer).observe(document.querySelector('.page'));
+addEventListener('resize',retracer);
+calme.addEventListener('change',avancer);
+addEventListener('scroll',avancer,{passive:true});

@@ -15,10 +15,10 @@
 STATUT DU PROJET : En production
 MISSION : Le carnet de route — Plan prêt (validé par Kinder le 2026-12-13)
 REPRISE
-  Fait : direction, textes, sélection et maquette en couleurs validés ; charte, plan et critères écrits (docs/PLAN_CARNET.md)
-  Reste : étapes 1 à 6 de docs/PLAN_CARNET.md
-  Prochaine action : chantier, étape 1 (session neuve) ; enregistrer et envoyer à chaque étape
-  Branche : claude/infallible-yalow-f5a3c3 (notes, plan et maquette ; envoyée, non fusionnée), dépôt Kinder2149/portofolio
+  Fait : étapes 1 (polices) et 2 (page) de docs/PLAN_CARNET.md ; master repris dans la branche
+  Reste : étapes 3 à 6 (détails, captures, pages annexes et banc, vérification finale)
+  Prochaine action : étape 3 puis 5 ; les captures (étape 4) ensuite
+  Branche : claude/awesome-sutherland-e5bef7 (non fusionnée), dépôt Kinder2149/portofolio
   Date : 2026-12-13
 SERVICES : section 2
 IDÉES PARQUÉES :
