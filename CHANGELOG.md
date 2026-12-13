@@ -1,5 +1,17 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Mission « Charte de design » close par arrêt (décision de Kinder)
+
+- Technique vérifiée (C1 à C8), direction artistique refusée. Le site reste en ligne tel quel. Détail : `_archives/MISSION_CHARTE_DESIGN.md`.
+
+## 2026-12-13 — Réflexion : direction « Le carnet de route » acceptée par Kinder
+
+- Détail dans PROJET_CONTEXTE, section 6. Maquettes, charte et plan à venir ; code du site inchangé.
+
+## 2026-12-13 — Charte de design : retour de Kinder après mise en ligne
+
+- Mission non validée : « c'est pas mal, mais c'est moche, sans âme et personnalité ». Réflexion ouverte sur la direction artistique ; code du site inchangé.
+
 ## 2026-12-13 — Police de la page Confidentialité : nom corrigé (décision de Kinder)
 
 - Dans confidentialite.html, « Poppins » devient « Bricolage Grotesque » (seul mot changé, phrase devenue fausse) ; exception admise au contrôle C7 du banc, qui compare désormais au texte de master avec ce seul remplacement. Banc complet vert (18 contrôles).
