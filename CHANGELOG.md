@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Retouche : Vault Watch publié, Hermès à la place de LibreChat Jarvis
+
+- Vault Watch affiché « Publié sur le Play Store », avec le point vert. « LibreChat Jarvis » (archivé) remplacé par « Hermès », texte validé par Kinder, sans lien public ; image fabriquée à partir d'une capture (seuls les icônes et noms des six agents). Banc : exception « Poppins » du contrôle C7 retirée (master est à jour). Fusion (mise en ligne) en attente de l'accord écrit de Kinder.
+
 ## 2026-12-13 — Mission « Charte de design » close par arrêt (décision de Kinder)
 
 - Technique vérifiée (C1 à C8), direction artistique refusée. Le site reste en ligne tel quel. Détail : `_archives/MISSION_CHARTE_DESIGN.md`.
