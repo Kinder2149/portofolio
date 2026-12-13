@@ -1,6 +1,6 @@
 # Mission « Le carnet de route » : charte, plan, critères
 
-**Statut : à valider par Kinder en une fois. Aucun code du site avant son « je valide ».**
+**Statut : validé par Kinder le 2026-12-13 (« Je valide »). Plan prêt.**
 Modèle visé : `docs/maquette_carnet.html` (ouvrable dans un navigateur).
 
 ## Charte (remplacera celle du 2026-12-13 une fois validée)

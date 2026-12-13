@@ -13,11 +13,11 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : aucune
+MISSION : Le carnet de route — Plan prêt (validé par Kinder le 2026-12-13)
 REPRISE
   Fait : direction, textes, sélection et maquette en couleurs validés ; charte, plan et critères écrits (docs/PLAN_CARNET.md)
-  Reste : le « je valide » de Kinder sur docs/PLAN_CARNET.md ; puis étapes 1 à 6 du plan
-  Prochaine action : obtenir la validation ; ensuite statut « Plan prêt » et chantier. Aucun code du site avant
+  Reste : étapes 1 à 6 de docs/PLAN_CARNET.md
+  Prochaine action : chantier, étape 1 (session neuve) ; enregistrer et envoyer à chaque étape
   Branche : claude/infallible-yalow-f5a3c3 (notes, plan et maquette ; envoyée, non fusionnée), dépôt Kinder2149/portofolio
   Date : 2026-12-13
 SERVICES : section 2
@@ -146,6 +146,12 @@ Phase 2. Ni charte ni plan encore : ils se valideront sur maquettes de page enti
 - Chaque grand projet : pourquoi il existe et où il en est, avec les mots de Kinder. La méthode devient « les règles du jeu ».
 - Images : nouvelles captures propres, à inclure dans la mission.
 - Reste : phrases de Kinder sur ses projets, maquettes (après le 2026-12-15, forfait), charte, plan, critères.
+
+---
+
+### Décision du 2026-12-13 : mission « Le carnet de route » validée (« Je valide »)
+
+La charte, le plan, les critères (dont le critère de fin) et les phrases de `docs/PLAN_CARNET.md` sont figés. Cette charte remplace celle du 2026-12-13 ci-dessus dès la mise en ligne. Fusion dans `master` seulement avec l'accord écrit de Kinder.
 
 ---
 

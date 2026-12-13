@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Mission « Le carnet de route » : Plan prêt
+
+- Charte, plan et critères validés par Kinder (`docs/PLAN_CARNET.md`). Chantier lancé ; code du site encore inchangé.
+
 ## 2026-12-13 — Réflexion « carnet de route » : maquette en retouche couleur, relais vers une conversation neuve
 
 ## 2026-12-13 — Mission « Charte de design » close par arrêt (décision de Kinder)
