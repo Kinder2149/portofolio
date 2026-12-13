@@ -8,3 +8,7 @@ Thumbs.db
 # Editor
 .vscode/
 .idea/
+
+# Banc d'essai : captures et résumés générés
+tests/resultats/
+__pycache__/

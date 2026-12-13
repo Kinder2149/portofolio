@@ -5,7 +5,7 @@
 > Si une demande sort de ce cadre : poser UNE question avant d'agir.
 
 **Famille** : Perso
-**Dernière mise à jour** : 2026-11-24
+**Dernière mise à jour** : 2026-12-13
 
 ---
 
@@ -13,16 +13,18 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : aucune
+MISSION : Charte de design du portfolio — En attente de ton test
 REPRISE
-  Fait : remise à jour pour la mise en production le 2026-09-07 ; doublon de profil rangé dans _archives le 2026-11-06 ; site en ligne vérifié le 2026-11-28
-  Reste : rien d'ouvert (backlog en section 9)
-  Prochaine action : Aucune : pas de mission ouverte (décision de Kinder, 2026-12-12) ; question gardée pour la prochaine réflexion : mettre le portfolio à jour avec les projets passés en production (voir Vitrine, rattrapage), ou le laisser tel quel ?
-  Branche : à vérifier
-  Date : 2026-12-12
+  Fait : étapes 1 à 7 closes ; vérification finale réussie (C1 à C8) ; « Poppins » corrigé (accord de Kinder) ; fusion dans master le 2026-12-13
+  Reste : test et validation écrite de Kinder
+  Prochaine action : Kinder teste https://keamder.com sur ordinateur et téléphone
+  Branche : mission-charte-design fusionnée, puis supprimée
+  Date : 2026-12-13
 SERVICES : section 2
 IDÉES PARQUÉES :
-  - aucune
+  - mettre le portfolio à jour avec les projets passés en production (rattrapage)
+  - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
+  - clavier : faire entrer le focus dans la fenêtre ouverte et le rendre à la fermeture
 ```
 *(Bloc ajouté le 2026-10-30, validé par Kinder.)*
 
@@ -35,6 +37,7 @@ IDÉES PARQUÉES :
 | Nom | Portfolio Keamder |
 | Famille | Perso |
 | Type | Site statique |
+| Profil de design | Vitrine |
 | Objectif (1 phrase) | Portfolio personnel de Kinder présentant ses réalisations (architecture IA, applications & jeux, missions clientes). |
 | Statut | Actif — remis à jour le 2026-09-07 pour mise en production (ajout Vault Watch/Vault Read, retrait des projets non pertinents, confirmé après audit croisé des projets sources) |
 | Publié | en ligne (https://keamder.com), vérifié le 2026-11-28 |
@@ -70,6 +73,9 @@ portofolio/
 ├── index.html
 ├── style.css
 ├── script.js
+├── confidentialite.html · conditions.html
+├── tasknowt/                            ← pages publiques de TaskNow't
+├── tests/banc.py                        ← banc d'essai (`python tests/banc.py`)
 ├── assets/
 └── _archives/
     └── PROFIL_DEVELOPPEUR_KEAMDER.md   ← archivé : profil généré automatiquement, pas un document de projet
@@ -108,6 +114,18 @@ portofolio/
 |---|---|---|
 | 2026-11-06 | **Critère de fin de la mission « Capture de Vault Read et rangement du doublon »** (écrit et validé par Kinder) : « Sur la page du portfolio ouverte dans un navigateur, la carte Vault Read affiche une vraie capture de l'application (écran bibliothèque, données de démonstration) à la place de l'icône. Le doublon PROFIL_DEVELOPPEUR_KEAMDER.md n'est plus à la racine du portfolio. » | Mission réelle de test de la méthode v2, issue des deux idées parquées du projet |
 | 2026-11-06 | La capture utilise des données de démonstration, jamais les vraies lectures de Kinder. Aucune mise en production ; la mission s'arrête à l'envoi de la branche de travail. | Le portfolio est public ; la fusion et la mise en ligne restent à la décision de Kinder |
+| 2026-12-13 | **Charte de design** (acceptée par Kinder), profil Vitrine, en six lignes ci-dessous | Identité propre, qui ne fasse pas « site généré par une IA » |
+
+### Charte de design (2026-12-13)
+
+1. **Parti pris** : « Voici qui je suis et ce que j'ai livré, preuves à l'appui. » Ton : à la première personne, phrases courtes, des faits, aucun superlatif.
+2. **Couleurs** : bleu ardoise du personnage `#59728f` (haut de page) ; neutres teintés vers lui : fond `#eef1f5`, filet `#cdd5df`, encre `#222428` ; jaune du sac `#ddbd3e` pour l'action ; état « en ligne » : point vert `#2f7d4f` toujours accompagné d'un mot.
+3. **Forme** : aplats, coins de 8 px partout, filet de 1 px, aucune ombre hors fenêtre de détail.
+4. **Police** : Bricolage Grotesque seule (Google Fonts), à la place de Poppins ; graisses 400, 600, 800.
+5. **Détail signature** : la bande jaune du sac à dos, sous le nom et sur le bouton principal.
+6. **Interdits** : dégradés, verre dépoli, halos, fond animé, émojis et icônes décoratives, boutons et puces en pilule, apparitions au défilement, carrousels, rangées de cartes identiques.
+
+Écart à l'échelle : celui du profil Vitrine (titres 28 à 64, texte 18, sections séparées de 80).
 
 ---
 
@@ -124,8 +142,8 @@ portofolio/
 ## 8. SESSION EN COURS
 
 **Graphify :** ☐ Absent → dispensable vu la taille (3 fichiers de code)
-**Objectif de la session :** Audit de reprise (doc uniquement)
-**Résultat fin de session :** PROJET_CONTEXTE.md créé
+**Objectif de la session :** chantier « Charte de design du portfolio » (2026-12-13)
+**Résultat fin de session :** étapes 1 à 7 faites, vérification finale réussie, branche envoyée ; fusion et test de Kinder à venir
 
 ---
 

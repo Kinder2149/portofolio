@@ -1,22 +1,20 @@
 /* --- Variables et Styles Globaux --- */
 :root {
-    --font-family: 'Poppins', sans-serif;
-    --text-color: #ffffff;
-    --arrow-bg: rgba(0, 0, 0, 0.3);
-    --arrow-hover-bg: rgba(0, 0, 0, 0.6);
-    --indicator-color: rgba(255, 255, 255, 0.5);
-    --indicator-active-color: #ffffff;
+    --font-family: 'Bricolage Grotesque', system-ui, sans-serif;
 
-    --accent-ia: #764ba2;
-    --accent-ia-2: #667eea;
-    --accent-apps: #00c9a7;
-    --accent-apps-2: #0f9d58;
-    --accent-missions: #ff9a5a;
-    --accent-missions-2: #ff5e7e;
+    /* Charte de design (PROJET_CONTEXTE, section 6) */
+    --ardoise: #59728f;
+    --fond: #eef1f5;
+    --blanc: #ffffff;
+    --filet: #cdd5df;
+    --encre: #222428;
+    --jaune: #ddbd3e;
+    --rayon: 8px;
 
-    --card-bg: rgba(255, 255, 255, 0.12);
-    --card-border: rgba(255, 255, 255, 0.22);
-    --card-bg-hover: rgba(255, 255, 255, 0.18);
+    --text-color: var(--encre);
+    /* Utilisées aussi par les pages Confidentialité et Conditions */
+    --card-bg: var(--blanc);
+    --card-border: var(--filet);
 }
 
 * {
@@ -29,115 +27,34 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Fond vivant : un grand dégradé multicolore qui dérive lentement,
-   dans l'esprit des dégradés uniques par projet de l'original,
-   mais continu puisqu'il n'y a plus un seul slide "actif". */
 body {
     font-family: var(--font-family);
     color: var(--text-color);
+    background: var(--fond);
     min-height: 100vh;
-    background: linear-gradient(120deg,
-        #0f2027 0%,
-        #302b63 20%,
-        #764ba2 40%,
-        #232526 60%,
-        #0f9d58 80%,
-        #0f2027 100%);
-    background-size: 400% 400%;
-    animation: driftBackground 40s ease-in-out infinite;
     padding: 20px;
     padding-top: 150px;
-    position: relative;
     overflow-x: hidden;
 }
 
-@keyframes driftBackground {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+button {
+    font-family: inherit;
 }
 
-/* Halos flous qui dérivent en arrière-plan, pour donner de la profondeur
-   derrière le verre dépoli des cartes (comme le fond derrière le carrousel). */
-body::before,
-body::after {
-    content: '';
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(90px);
-    z-index: -1;
-    opacity: 0.35;
-    pointer-events: none;
+strong {
+    font-weight: 600;
 }
 
-body::before {
-    width: 45vw;
-    height: 45vw;
-    background: radial-gradient(circle, #667eea, transparent 70%);
-    top: -10%;
-    left: -10%;
-    animation: floatBlob1 26s ease-in-out infinite;
-}
-
-body::after {
-    width: 40vw;
-    height: 40vw;
-    background: radial-gradient(circle, #ff5e7e, transparent 70%);
-    bottom: -10%;
-    right: -10%;
-    animation: floatBlob2 32s ease-in-out infinite;
-}
-
-@keyframes floatBlob1 {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(8vw, 10vh) scale(1.15); }
-}
-
-@keyframes floatBlob2 {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(-6vw, -8vh) scale(1.1); }
-}
-
-/* Halo réactif : deux calques qui se relaient en crossfade (comme le fond
-   d'origine qui changeait à chaque slide) pour suivre la carte active
-   du carrousel actuellement manipulé. */
-.bg-spotlight {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
-    pointer-events: none;
-}
-
-.bg-spotlight.active {
-    opacity: 0.5;
+:focus-visible {
+    outline: 2px solid var(--ardoise);
+    outline-offset: 2px;
 }
 
 a {
     color: inherit;
 }
 
-/* --- Photo de Profil Statique --- */
-.profile-pic-static {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    border: 3px solid #fff;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    z-index: 101;
-    transition: transform 0.3s ease;
-    cursor: pointer;
-}
-
-.profile-pic-static:hover {
-    transform: scale(1.1);
-}
-
-/* --- En-tête / Navigation --- */
+/* --- En-tête des pages Confidentialité et Conditions --- */
 .site-header {
     position: fixed;
     top: 0;
@@ -148,42 +65,9 @@ a {
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    padding: 15px 15px 15px 100px;
-    background: rgba(15, 12, 41, 0.55);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.category-nav {
-    display: flex;
-    gap: 8px;
-    max-width: 100%;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-}
-
-.category-nav::-webkit-scrollbar {
-    display: none;
-}
-
-.nav-link {
-    flex-shrink: 0;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background-color: rgba(255, 255, 255, 0.08);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-.nav-link:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-1px);
+    padding: 15px;
+    background: var(--fond);
+    border-bottom: 1px solid var(--filet);
 }
 
 .external-links {
@@ -194,299 +78,275 @@ a {
 }
 
 .external-link {
-    padding: 6px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 13px 14px;
+    border-radius: var(--rayon);
+    border: 1px solid var(--filet);
     text-decoration: none;
     font-size: 0.8rem;
     font-weight: 400;
-    opacity: 0.85;
-    transition: opacity 0.3s ease, background-color 0.3s ease;
+    transition: border-color 0.2s ease;
+    background-color: var(--blanc);
 }
 
 .external-link:hover {
-    opacity: 1;
-    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--ardoise);
 }
 
-.external-link-accent {
-    background: linear-gradient(135deg, var(--accent-ia-2), var(--accent-ia));
-    opacity: 1;
-    font-weight: 600;
+/* --- Premier écran (page principale) --- */
+body.portfolio {
+    padding: 0;
 }
 
-.external-link-accent:hover {
-    filter: brightness(1.15);
+.portfolio main,
+.portfolio .legal-footer {
+    padding-left: 24px;
+    padding-right: 24px;
 }
 
-/* --- Hero --- */
+.tete {
+    background: var(--ardoise);
+    color: var(--blanc);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    margin-bottom: 80px;
+}
+
+.tete-contenu {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.tete :focus-visible {
+    outline-color: var(--blanc);
+}
+
+.category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    padding-top: 16px;
+}
+
+.nav-link {
+    padding: 12px 0;
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.nav-link:hover,
+.lien-linkedin:hover {
+    text-decoration: underline;
+}
+
 .hero {
-    max-width: 700px;
-    margin: 0 auto 3rem;
-    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 32px;
+    align-items: end;
+    padding-top: 48px;
+}
+
+.hero-texte {
+    padding-bottom: 48px;
 }
 
 .hero-title {
-    font-size: 2.4rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 16px;
 }
 
-.hero-subtitle {
-    font-size: 1.1rem;
-    font-weight: 300;
-    opacity: 0.85;
+/* Détail signature : la bande jaune du sac à dos */
+.bande {
+    display: block;
+    width: 96px;
+    height: 12px;
+    background: var(--jaune);
+    margin-bottom: 24px;
+}
+
+.hero-quoi {
+    font-size: 1.5rem;
+    line-height: 1.35;
+    max-width: 24ch;
+    margin-bottom: 12px;
+}
+
+.hero-preuve {
+    font-size: 1rem;
+    max-width: 52ch;
+    margin-bottom: 24px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+}
+
+.bouton-devis {
+    background: var(--jaune);
+    color: var(--encre);
+    border: 1px solid var(--jaune);
+    border-radius: var(--rayon);
+    padding: 11px 24px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bouton-devis:hover {
+    border-color: var(--encre);
+}
+
+.lien-linkedin {
+    padding: 12px 0;
+}
+
+/* Le disque de l'image a la couleur du bandeau : seul le personnage se voit */
+.perso {
+    display: block;
+    width: 340px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.perso img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Retire le lisere clair du disque, sans couper le sac ni le personnage */
+    clip-path: polygon(99.0% 50.4%, 99.0% 52.2%, 98.9% 53.9%, 98.7% 55.6%, 98.5% 57.3%, 98.3% 59.0%, 97.9% 60.7%, 97.6% 62.4%, 97.1% 64.1%, 96.6% 65.7%, 96.1% 67.3%, 95.5% 68.9%, 94.8% 70.5%, 94.1% 72.1%, 93.3% 73.6%, 92.5% 75.1%, 91.6% 76.6%, 90.7% 78.0%, 89.7% 79.5%, 88.6% 80.8%, 87.6% 82.2%, 86.5% 83.5%, 85.3% 84.7%, 84.1% 85.9%, 82.8% 87.1%, 81.5% 88.3%, 80.2% 89.3%, 78.9% 90.4%, 77.5% 91.4%, 76.0% 92.3%, 75.2% 94.3%, 73.8% 95.5%, 72.3% 96.3%, 70.7% 97.1%, 69.1% 97.8%, 67.4% 98.4%, 65.7% 98.7%, 64.1% 99.6%, 62.4% 100.0%, 60.6% 100.0%, 58.8% 100.0%, 57.0% 100.0%, 55.3% 100.0%, 53.6% 100.0%, 51.8% 100.0%, 50.1% 100.0%, 48.4% 100.0%, 46.6% 100.0%, 44.9% 100.0%, 43.1% 100.0%, 41.3% 100.0%, 39.5% 100.0%, 37.7% 100.0%, 35.9% 100.0%, 34.3% 99.4%, 32.7% 98.8%, 31.0% 98.2%, 29.3% 97.5%, 27.7% 96.7%, 26.2% 95.8%, 25.3% 93.8%, 24.2% 92.3%, 22.7% 91.4%, 18.9% 93.8%, 17.4% 92.7%, 15.9% 91.5%, 14.6% 90.2%, 14.2% 87.9%, 14.1% 85.5%, 13.7% 83.5%, 12.6% 82.2%, 11.5% 80.8%, 10.5% 79.5%, 9.5% 78.0%, 8.6% 76.6%, 7.7% 75.1%, 6.9% 73.6%, 6.1% 72.1%, 5.4% 70.5%, 4.7% 68.9%, 4.1% 67.3%, 3.6% 65.7%, 3.1% 64.1%, 2.6% 62.4%, 2.2% 60.7%, 1.9% 59.0%, 1.7% 57.3%, 1.4% 55.6%, 1.3% 53.9%, 1.2% 52.2%, 1.2% 50.4%, 1.2% 48.7%, 1.3% 47.0%, 1.4% 45.3%, 1.7% 43.6%, 1.9% 41.9%, 2.2% 40.2%, 2.6% 38.5%, 3.1% 36.8%, 3.6% 35.2%, 4.1% 33.6%, 4.7% 32.0%, 5.4% 30.4%, 6.1% 28.8%, 6.9% 27.3%, 7.7% 25.8%, 8.6% 24.3%, 9.5% 22.8%, 10.5% 21.4%, 11.5% 20.1%, 12.6% 18.7%, 13.7% 17.4%, 14.9% 16.2%, 16.1% 14.9%, 17.4% 13.8%, 18.7% 12.6%, 20.0% 11.6%, 21.3% 10.5%, 22.7% 9.5%, 24.2% 8.6%, 25.6% 7.7%, 27.1% 6.9%, 28.7% 6.1%, 30.2% 5.4%, 31.8% 4.7%, 33.4% 4.1%, 35.0% 3.5%, 36.6% 3.0%, 38.3% 2.6%, 39.9% 2.2%, 41.6% 1.8%, 43.3% 1.6%, 45.0% 1.4%, 46.7% 1.2%, 48.4% 1.1%, 50.1% 1.1%, 51.8% 1.1%, 53.5% 1.2%, 55.2% 1.4%, 56.9% 1.6%, 58.6% 1.8%, 60.3% 2.2%, 61.9% 2.6%, 63.6% 3.0%, 65.2% 3.5%, 66.8% 4.1%, 68.4% 4.7%, 70.0% 5.4%, 71.5% 6.1%, 73.1% 6.9%, 74.6% 7.7%, 76.0% 8.6%, 77.5% 9.5%, 78.9% 10.5%, 80.2% 11.6%, 81.5% 12.6%, 82.8% 13.8%, 84.1% 14.9%, 85.3% 16.2%, 86.5% 17.4%, 87.6% 18.7%, 88.6% 20.1%, 89.7% 21.4%, 90.7% 22.8%, 91.6% 24.3%, 92.5% 25.8%, 93.3% 27.3%, 94.1% 28.8%, 94.8% 30.4%, 95.5% 32.0%, 96.1% 33.6%, 96.6% 35.2%, 97.1% 36.8%, 97.6% 38.5%, 97.9% 40.2%, 98.3% 41.9%, 98.5% 43.6%, 98.7% 45.3%, 98.9% 47.0%, 99.0% 48.7%);
 }
 
 /* --- Sections de catégorie --- */
 main {
-    max-width: 1200px;
+    max-width: 1040px;
     margin: 0 auto;
 }
 
 .category-section {
-    margin-bottom: 4rem;
-    scroll-margin-top: 140px;
+    margin-bottom: 80px;
+    scroll-margin-top: 16px;
 }
 
 .category-title {
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    text-align: center;
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 32px;
 }
 
-/* --- Carrousel de cartes (une rangée par catégorie, comme l'original) --- */
-.carousel-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    opacity: 0;
-    transform: scale(0.96) translateY(15px);
-    transition: opacity 0.7s ease-in-out, transform 0.7s ease-in-out;
-}
-
-.carousel-wrapper.in-view {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-}
-
-.carousel-viewport {
-    flex: 1;
-    overflow: hidden;
-    /* Fondu sur les bords : les cartes qui entrent/sortent s'estompent,
-       pour retrouver la sensation de crossfade du carrousel d'origine
-       même si le mouvement lui-même est un glissement. */
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%);
-}
-
-.carousel-track {
-    display: flex;
-    gap: 20px;
-    transition: transform 0.6s ease-in-out;
-    will-change: transform;
-}
-
-.carousel-arrow {
-    flex-shrink: 0;
-    background-color: var(--arrow-bg);
-    color: var(--text-color);
-    border: none;
-    cursor: pointer;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    z-index: 2;
-}
-
-.carousel-arrow:hover {
-    background-color: var(--arrow-hover-bg);
-    transform: scale(1.08);
-}
-
-/* Bloc Architecture IA : pas de carrousel à faire défiler (peu de cartes), on retire les flèches */
-.carousel-wrapper[data-category="ia"] .carousel-arrow {
-    display: none;
-}
-
-.carousel-indicators {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 1.2rem;
-}
-
-.carousel-indicators .indicator {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background-color: var(--indicator-color);
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-.carousel-indicators .indicator.active {
-    background-color: var(--indicator-active-color);
-    transform: scale(1.25);
-}
-
-.project-card {
+/* --- Projets : un en grand par section, les autres en liste --- */
+.projet {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 22px;
-    /* 3 cartes visibles sur desktop, ajustées par media query plus bas */
-    flex: 0 0 calc((100% - 2 * 20px) / 3);
-    min-width: 0;
-    border-radius: 20px;
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    display: grid;
+    gap: 24px;
+    align-items: start;
+    font-size: 1.125rem;
+    line-height: 1.55;
     cursor: pointer;
-    overflow: hidden;
-    transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
 }
 
-.project-card::before {
+.vedette {
+    grid-template-columns: 3fr 2fr;
+    gap: 32px;
+    margin-bottom: 48px;
+}
+
+.ligne {
+    grid-template-columns: 200px 1fr;
+    padding: 24px 0;
+    border-top: 1px solid var(--filet);
+}
+
+/* Même format pour toutes les vignettes ; l'image y tient entière */
+.vignette {
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    background: var(--filet);
+    overflow: hidden;
+}
+
+.vignette img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.projet h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+/* Toute la surface du projet ouvre sa fenêtre */
+.projet-ouvrir {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.projet-ouvrir::after {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 20px;
-    padding: 1px;
-    background: var(--card-accent, linear-gradient(90deg, #667eea, #764ba2));
-    opacity: 0.5;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
 }
 
-.project-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    background: var(--card-bg-hover);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35), 0 0 30px var(--card-glow, rgba(118, 75, 162, 0.35));
+.projet:hover .projet-ouvrir {
+    text-decoration: underline;
 }
 
-.project-card:hover::before {
-    opacity: 1;
+.projet:hover .vignette {
+    border-color: var(--ardoise);
 }
 
-/* Vraie capture d'écran en tête de carte, comme le faisait l'original */
-.project-card-media {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 14px;
-    overflow: hidden;
-    background: rgba(0, 0, 0, 0.15);
+.projet-pitch {
+    max-width: 65ch;
 }
 
-/* Capture d'écran mobile (portrait) : la case 16:9 écraserait l'image à une
-   fine bande centrale avec object-fit:cover. On lui donne une case plus
-   verticale pour garder l'essentiel de l'écran visible. */
-.project-card-media.is-portrait {
-    aspect-ratio: 3 / 4;
-}
-
-.project-card-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-    transition: transform 0.5s ease;
-}
-
-.project-card:hover .project-card-media img {
-    transform: scale(1.06);
-}
-
-.project-card-media-placeholder {
+.etat {
     display: flex;
     align-items: center;
-    justify-content: center;
-    border: 1px dashed rgba(255, 255, 255, 0.25);
-}
-
-.project-card-icon {
-    font-size: 2.2rem;
-}
-
-.project-card-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-}
-
-.project-card-pitch {
-    font-size: 0.9rem;
-    font-weight: 300;
-    line-height: 1.5;
-    opacity: 0.85;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.project-card-status {
-    margin-top: auto;
-    font-size: 0.75rem;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 0.875rem;
     font-weight: 600;
-    opacity: 0.7;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
 }
 
-/* --- Bloc Méthode --- */
-.method-block {
-    max-width: 850px;
-    margin: 0 auto;
-    padding: 30px;
-    border-radius: 18px;
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+.point {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--rayon);
+    background: #2f7d4f;
 }
 
-.method-text {
-    font-size: 1rem;
-    font-weight: 300;
-    line-height: 1.7;
-    margin-bottom: 1.2rem;
+/* --- Méthode et Mes débuts : texte seul, aligné sur le titre --- */
+.method-text,
+.method-tag,
+.debuts-text {
+    max-width: 65ch;
+    font-size: 1.125rem;
+    line-height: 1.55;
 }
 
 .method-tag {
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--accent-ia-2), var(--accent-ia));
-    font-size: 0.85rem;
+    display: block;
+    margin-top: 24px;
     font-weight: 600;
-}
-
-/* --- Bloc Débuts --- */
-.debuts-block {
-    max-width: 700px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.debuts-text {
-    font-size: 0.95rem;
-    font-weight: 300;
-    line-height: 1.7;
-    opacity: 0.8;
-    font-style: italic;
 }
 
 /* --- Modal Projet --- */
@@ -496,9 +356,7 @@ main {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(34, 36, 40, 0.6);
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
@@ -520,13 +378,10 @@ main {
     max-width: 700px;
     max-height: 85vh;
     overflow-y: auto;
-    /* Même verre dépoli clair que la fiche profil d'origine, pas un fond sombre opaque */
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-    border-radius: 20px;
+    background: var(--blanc);
+    border: 1px solid var(--filet);
+    box-shadow: 0 20px 50px rgba(34, 36, 40, 0.3);
+    border-radius: var(--rayon);
     padding: 2.2rem;
     opacity: 0;
     visibility: hidden;
@@ -540,89 +395,71 @@ main {
 }
 
 .modal-title {
-    font-size: 1.7rem;
-    font-weight: 700;
-    margin-bottom: 0.8rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
 }
 
-.modal-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 1.2rem;
-}
-
-.modal-tags .tag {
-    padding: .25rem .7rem;
-    border-radius: 999px;
-    font-size: .8rem;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+.modal-stack {
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 16px;
 }
 
 .modal-description {
-    font-size: 0.95rem;
-    font-weight: 300;
-    line-height: 1.7;
-    margin-bottom: 1.3rem;
-    opacity: 0.95;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
 }
 
 .modal-meta {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.modal-meta:empty {
+    display: none;
 }
 
 .modal-meta-line {
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-
-.modal-meta-line strong {
-    font-weight: 600;
-    opacity: 0.9;
+    font-size: 1rem;
+    line-height: 1.55;
 }
 
 .modal-gallery {
     display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    margin-bottom: 1.3rem;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
 }
 
 .modal-gallery img {
     height: 160px;
-    border-radius: 12px;
-    flex-shrink: 0;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: var(--rayon);
+    border: 1px solid var(--filet);
 }
 
 .modal-link {
     display: inline-block;
+    line-height: 24px;
     text-decoration: none;
-    color: var(--text-color);
-    background: linear-gradient(135deg, var(--accent-ia-2), var(--accent-ia));
-    padding: 10px 22px;
-    border-radius: 50px;
+    color: var(--encre);
+    background: var(--jaune);
+    border: 1px solid var(--jaune);
+    padding: 11px 24px;
+    border-radius: var(--rayon);
     font-weight: 600;
-    transition: filter 0.3s ease;
+    transition: border-color 0.2s ease;
 }
 
 .modal-link:hover {
-    filter: brightness(1.15);
-}
-
-.modal-link-disabled {
-    display: inline-block;
-    padding: 10px 22px;
-    border-radius: 50px;
-    font-weight: 400;
-    font-size: 0.85rem;
-    background: rgba(255, 255, 255, 0.08);
-    opacity: 0.6;
+    border-color: var(--encre);
 }
 
 /* --- Fiche de Profil --- */
@@ -632,9 +469,7 @@ main {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(34, 36, 40, 0.6);
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
@@ -649,11 +484,11 @@ main {
 .profile-card {
     position: fixed;
     z-index: 1001;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    border-radius: 20px;
-    padding: 2rem;
+    background: var(--blanc);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    width: min(90vw, 360px);
+    padding: 24px;
     opacity: 0;
     visibility: hidden;
     transform: scale(0.95);
@@ -671,53 +506,116 @@ main {
 
 .close-button {
     position: absolute;
-    top: 15px;
-    right: 15px;
-    background: rgba(255, 255, 255, 0.2);
-    border: none;
-    color: #fff;
+    top: 12px;
+    right: 12px;
+    background: var(--blanc);
+    border: 1px solid var(--filet);
+    color: var(--encre);
     font-size: 1.5rem;
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--rayon);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     line-height: 1;
-    transition: background-color 0.3s ease;
+    transition: border-color 0.2s ease;
 }
 
 .close-button:hover {
-    background: rgba(255, 255, 255, 0.4);
+    border-color: var(--ardoise);
 }
 
-.profile-card-content {
-    text-align: center;
+/* La croix reste à portée quand la fenêtre défile */
+.project-modal .close-button {
+    position: sticky;
+    top: 0;
+    float: right;
+    margin: -8px -8px 8px 12px;
 }
 
 .profile-card-title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.15;
+    padding-right: 56px;
+    margin-bottom: 8px;
 }
 
 .profile-card-name {
-    font-size: 1.1rem;
-    font-weight: 400;
-    margin-bottom: 1.5rem;
-    opacity: 0.9;
+    font-size: 1.125rem;
+    margin-bottom: 16px;
 }
 
 .profile-card-contact a {
+    display: inline-block;
+    padding: 12px 0;
+    line-height: 20px;
     color: var(--text-color);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-    transition: border-color 0.3s ease;
+    text-underline-offset: 4px;
 }
 
-.profile-card-contact a:hover {
-    border-color: #fff;
+/* --- Pied de page --- */
+.legal-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    margin: 32px 0 16px;
+}
+
+.legal-footer a {
+    display: inline-block;
+    padding: 12px 0;
+    line-height: 20px;
+    margin: 0 8px;
+}
+
+body.portfolio .legal-footer {
+    max-width: 1040px;
+    margin: 0 auto 16px;
+    text-align: left;
+    font-size: 0.875rem;
+}
+
+body.portfolio .legal-footer a {
+    margin: 0 24px 0 0;
+}
+
+/* Pages Confidentialité et Conditions : leurs styles en tête de page datent du
+   fond sombre ; on les rend lisibles ici (identité complète à leur étape). */
+body .legal-page {
+    border-radius: var(--rayon);
+}
+
+body .legal-page a,
+body .legal-footer a {
+    color: var(--encre);
+    opacity: 1;
+}
+
+body .legal-date {
+    opacity: 1;
+}
+
+/* Graisses de la charte : 800 pour les titres, 600 pour les sous-titres */
+body .legal-page h1 {
+    font-weight: 800;
+}
+
+body .legal-page h2 {
+    font-weight: 600;
+}
+
+/* Mouvement réduit : fondu seul */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .project-modal,
+    .profile-card {
+        transition-property: opacity, visibility;
+    }
 }
 
 /* --- Responsive --- */
@@ -727,53 +625,60 @@ main {
         padding-top: 130px;
     }
 
-    .profile-pic-static {
-        top: 12px;
-        left: 12px;
-        width: 44px;
-        height: 44px;
+    .portfolio main,
+    .portfolio .legal-footer,
+    .tete-contenu {
+        padding-left: 16px;
+        padding-right: 16px;
     }
 
-    .site-header {
-        padding-left: 70px;
+    .tete {
+        margin-bottom: 48px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-top: 24px;
+    }
+
+    .hero-texte {
+        padding-bottom: 16px;
     }
 
     .hero-title {
-        font-size: 1.8rem;
+        font-size: 2.25rem;
     }
 
-    .hero-subtitle {
-        font-size: 0.95rem;
+    .hero-quoi {
+        font-size: 1.25rem;
+    }
+
+    .perso {
+        width: 220px;
+        margin-left: auto;
     }
 
     .category-title {
-        font-size: 1.3rem;
+        font-size: 1.75rem;
     }
 
-    .project-card {
-        flex: 0 0 100%;
+    .vedette {
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
 
-    .carousel-arrow {
-        width: 36px;
-        height: 36px;
-        font-size: 0.95rem;
+    .ligne {
+        grid-template-columns: 96px 1fr;
+        gap: 16px;
+    }
+
+    .ligne .projet-pitch {
+        font-size: 1rem;
     }
 
     .project-modal {
         padding: 1.5rem;
         max-height: 90vh;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-    .project-card {
-        flex: 0 0 calc((100% - 20px) / 2);
-    }
-}
-
-@media (min-width: 1024px) {
-    .project-card {
-        flex: 0 0 calc((100% - 2 * 20px) / 3);
     }
 }

@@ -9,91 +9,69 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 
     <!-- Fichier CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- Halos de fond qui se relaient (crossfade) pour suivre la carte active du carrousel -->
-    <div class="bg-spotlight spotlight-a"></div>
-    <div class="bg-spotlight spotlight-b"></div>
-
-    <img src="assets/kinder.png" alt="Photo de profil" class="profile-pic-static">
-
-    <header class="site-header">
-        <nav class="category-nav">
-            <a href="#cat-ia" class="nav-link">🧠 Architecture IA</a>
-            <a href="#cat-apps" class="nav-link">🚀 Apps &amp; jeux</a>
-            <a href="#cat-missions" class="nav-link">🤝 Missions clientes</a>
-            <a href="#cat-methode" class="nav-link">🛠️ Méthode</a>
-            <a href="#cat-debuts" class="nav-link">🌱 Mes débuts</a>
-        </nav>
-        <div class="external-links">
-            <a href="https://www.linkedin.com/in/valentin-coutry-ab1ba41a9/" target="_blank" rel="noopener noreferrer" class="external-link">LinkedIn</a>
-            <a href="https://atelier-connecte.github.io/Atelier-Connect-/" target="_blank" rel="noopener noreferrer" class="external-link external-link-accent">Atelier Connecté — Devis</a>
+<body class="portfolio">
+    <header class="tete">
+        <div class="tete-contenu">
+            <nav class="category-nav">
+                <a href="#cat-ia" class="nav-link">Architecture IA</a>
+                <a href="#cat-apps" class="nav-link">Apps et jeux</a>
+                <a href="#cat-missions" class="nav-link">Missions clientes</a>
+                <a href="#cat-methode" class="nav-link">Méthode</a>
+                <a href="#cat-debuts" class="nav-link">Mes débuts</a>
+            </nav>
+            <div class="hero">
+                <div class="hero-texte">
+                    <h1 class="hero-title">Valentin Coutry</h1>
+                    <span class="bande"></span>
+                    <p class="hero-quoi">Je conçois des applications et des agents IA, et je les livre.</p>
+                    <p class="hero-preuve">En ligne aujourd'hui : un outil de club utilisé, un jeu sur le Play Store, des boutiques clientes.</p>
+                    <div class="hero-actions">
+                        <a href="https://atelier-connecte.github.io/Atelier-Connect-/" target="_blank" rel="noopener noreferrer" class="bouton-devis">Demander un devis</a>
+                        <a href="https://www.linkedin.com/in/valentin-coutry-ab1ba41a9/" target="_blank" rel="noopener noreferrer" class="lien-linkedin">LinkedIn</a>
+                    </div>
+                </div>
+                <button type="button" class="perso"><img src="assets/kinder.png" width="1018" height="1009" alt="Portrait illustré de Valentin, capuche et sac à dos"></button>
+            </div>
         </div>
     </header>
 
     <main>
-        <div class="hero">
-            <h1 class="hero-title">Valentin Coutry</h1>
-            <p class="hero-subtitle">De l'automatisation IA sur mesure à l'application complète livrée.</p>
-        </div>
-
         <!-- 1. Architecture IA -->
         <section id="cat-ia" class="category-section">
-            <h2 class="category-title">🧠 Architecture IA</h2>
-            <div class="carousel-wrapper" data-category="ia">
-                <button class="carousel-arrow prev" aria-label="Projet précédent">&#10094;</button>
-                <div class="carousel-viewport">
-                    <div class="carousel-track"></div>
-                </div>
-                <button class="carousel-arrow next" aria-label="Projet suivant">&#10095;</button>
-            </div>
-            <div class="carousel-indicators"></div>
+            <h2 class="category-title">Architecture IA</h2>
+            <div class="projets" data-category="ia"></div>
         </section>
 
         <!-- 2. Applications & jeux pilotés par IA -->
         <section id="cat-apps" class="category-section">
-            <h2 class="category-title">🚀 Applications &amp; jeux pilotés par IA</h2>
-            <div class="carousel-wrapper" data-category="apps">
-                <button class="carousel-arrow prev" aria-label="Projet précédent">&#10094;</button>
-                <div class="carousel-viewport">
-                    <div class="carousel-track"></div>
-                </div>
-                <button class="carousel-arrow next" aria-label="Projet suivant">&#10095;</button>
-            </div>
-            <div class="carousel-indicators"></div>
+            <h2 class="category-title">Apps et jeux</h2>
+            <div class="projets" data-category="apps"></div>
         </section>
 
         <!-- 3. Missions clientes livrées -->
         <section id="cat-missions" class="category-section">
-            <h2 class="category-title">🤝 Missions clientes livrées</h2>
-            <div class="carousel-wrapper" data-category="missions">
-                <button class="carousel-arrow prev" aria-label="Projet précédent">&#10094;</button>
-                <div class="carousel-viewport">
-                    <div class="carousel-track"></div>
-                </div>
-                <button class="carousel-arrow next" aria-label="Projet suivant">&#10095;</button>
-            </div>
-            <div class="carousel-indicators"></div>
+            <h2 class="category-title">Missions clientes</h2>
+            <div class="projets" data-category="missions"></div>
         </section>
 
         <!-- 4. Méthode & environnement de travail -->
         <section id="cat-methode" class="category-section">
-            <h2 class="category-title">🛠️ Méthode &amp; environnement de travail</h2>
+            <h2 class="category-title">Méthode</h2>
             <div class="method-block">
-                <p class="method-text">Je ne code pas « avec de l'IA » au hasard — j'ai construit une méthodologie versionnée et documentée, appliquée systématiquement à chaque projet : structure de fichiers standardisée, règles de comportement pour l'IA, protocole d'arbitrage en cas de contradiction, fichier de contexte dédié par projet. J'ai aussi développé <strong>graphify</strong>, un outil qui génère un graphe de connaissance à partir de n'importe quel code ou document, pour garder une vision claire de chaque projet à mesure qu'il grossit. Ma configuration d'environnement (permissions fines, automatisations, connexions à mes outils) est pensée pour que le pilotage par IA reste rigoureux et traçable — pas de l'improvisation.</p>
-                <span class="method-tag">Ce que ça démontre : une discipline d'organisation et de gouvernance de projet rare pour un profil piloté à 100% par IA.</span>
+                <p class="method-text">Je ne code pas au hasard avec une IA : je suis une méthode écrite et versionnée, la même sur chaque projet. Chaque projet a sa fiche, ses règles et ses critères, fixés avant de commencer. J'utilise aussi graphify, un outil qui dessine la carte d'un projet à partir de son code, pour garder une vue claire quand il grossit.</p>
             </div>
         </section>
 
         <!-- 5. Mes débuts -->
         <section id="cat-debuts" class="category-section">
-            <h2 class="category-title">🌱 Mes débuts</h2>
+            <h2 class="category-title">Mes débuts</h2>
             <div class="debuts-block">
-                <p class="debuts-text">Avant l'architecture d'agents, il y a eu des dizaines de petits sites — pour des événements que j'organisais en tant que référent jeunesse (jeux de piste, séjours, actions de communication avec les familles), puis mes premières missions freelance en Shopify. C'est là que tout a commencé.</p>
+                <p class="debuts-text">Avant les agents IA, j'ai monté des dizaines de petits sites pour les événements que j'organisais comme référent jeunesse (jeux de piste, séjours, nouvelles aux familles), puis mes premières missions indépendantes sur Shopify.</p>
             </div>
         </section>
     </main>
@@ -116,7 +94,7 @@
         </div>
     </div>
 
-    <p class="legal-footer" style="text-align:center;font-size:0.8rem;margin:32px 0 16px;"><a href="confidentialite.html" style="color:#fff;opacity:0.7;margin:0 8px;">Confidentialité</a><a href="conditions.html" style="color:#fff;opacity:0.7;margin:0 8px;">Conditions</a></p>
+    <p class="legal-footer"><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a></p>
 
     <!-- Fichier JavaScript (placé à la fin pour un chargement optimisé) -->
     <script src="script.js"></script>

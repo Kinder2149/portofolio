@@ -1,5 +1,46 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Police de la page Confidentialité : nom corrigé (décision de Kinder)
+
+- Dans confidentialite.html, « Poppins » devient « Bricolage Grotesque » (seul mot changé, phrase devenue fausse) ; exception admise au contrôle C7 du banc, qui compare désormais au texte de master avec ce seul remplacement. Banc complet vert (18 contrôles).
+
+## 2026-12-13 — Charte de design : vérification finale réussie
+
+- C1 à C8 réussis (vérificateur, session neuve ; C6 en émulation 390 px), banc complet vert (18 contrôles). Maquette de travail retirée. Branche `mission-charte-design` envoyée ; fusion (mise en ligne) en attente de l'accord écrit de Kinder.
+- Notés pour la suite, hors critères : la page Confidentialité cite encore la police « Poppins » ; le clavier ne passe pas dans les fenêtres ; Ultimate Frisbee Manager et OPPI sans statut « En ligne » ; image de la fenêtre de détail petite.
+
+## 2026-12-13 — Charte de design, étape 7 : textes
+
+- Textes de la partie Textes mis en place : titres de section sans émojis (« Apps et jeux », « Missions clientes », « Méthode »), Méthode réécrite sans l'étiquette « Ce que ça démontre » ni « J'ai développé graphify », Mes débuts réécrit, titres « LibreChat Jarvis », « Escape room », « FlashCard Memory », « Ultimate Frisbee Manager », phrases de Ultimate Frisbee Manager et ClipFactory Empire ; contrôle C8 ajouté au banc.
+
+## 2026-12-13 — Charte de design, étape 6 : pages Confidentialité et Conditions
+
+- Police Bricolage Grotesque chargée comme sur l'accueil (Poppins retiré du chargement), graisses 800 pour les titres et 600 pour les sous-titres, liens lisibles sur fond clair ; texte inchangé (contrôle C7 ajouté au banc, qui compare au texte de master).
+
+## 2026-12-13 — Charte de design, étape 5 : fenêtre, contact, Méthode, Débuts, pied de page
+
+- Technologies écrites en liste de texte, « Lien à venir » retiré, croix de 44 px qui ne chevauche plus rien, Méthode et Débuts alignés à gauche sous leur titre, pied de page aligné, liens et boutons d'au moins 44 px ; contrôles C5 et C6 ajoutés au banc.
+
+## 2026-12-13 — Charte de design, étape 4 : sections de projets
+
+- Carrousels, flèches et apparitions au défilement retirés : les 13 projets sont visibles, un en grand par section et les autres en liste, vignettes au même format, point vert sur les projets en ligne, émojis retirés des titres ; contrôles C4 et C5 ajoutés au banc.
+
+## 2026-12-13 — Charte de design, étape 3 : premier écran
+
+- Bandeau bleu ardoise (nom, bande jaune, phrase, preuve, « Demander un devis », LinkedIn, grand personnage qui ouvre la fiche contact), menu en texte simple qui défile avec la page ; photo ronde fixe retirée ; contrôles C1 et C2 ajoutés au banc.
+
+## 2026-12-13 — Charte de design, étape 2 : fondations
+
+- Fond clair, texte encre, Bricolage Grotesque à la place de Poppins (page principale), coins de 8 px, filet de 1 px ; dégradés, halos, fond animé, verre dépoli et ombres (hors fenêtre de détail) retirés, ainsi que le code devenu mort ; deux contrôles ajoutés au banc.
+
+## 2026-12-13 — Charte de design, étape 1 : banc et état de départ
+
+- Banc d'essai `python tests/banc.py` (1280 et 390 px, captures et résumé dans `tests/resultats/`, ignorés par git). État de départ du site : vert, aucun rouge connu. Code du site inchangé.
+
+## 2026-12-13 — Mission « Charte de design du portfolio » : Plan prêt
+
+- Profil Vitrine et charte en six lignes figés (PROJET_CONTEXTE, section 6). Plan en 8 étapes, critères C1 à C8 et textes validés par Kinder (docs/MISSION_CHARTE_DESIGN.md). Code du site inchangé.
+
 ## 2026-12-05 — Pages publiques de TaskNow't (accueil et confidentialité) ajoutées sous /tasknowt/, textes et adresse validés par Kinder
 
 ## 2026-11-24 — Pages Confidentialité et Conditions ajoutées (prérequis de la publication du projet Google Hermes Secretaire)
