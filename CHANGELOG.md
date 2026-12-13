@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Charte de design, étape 7 : textes
+
+- Textes de la partie Textes mis en place : titres de section sans émojis (« Apps et jeux », « Missions clientes », « Méthode »), Méthode réécrite sans l'étiquette « Ce que ça démontre » ni « J'ai développé graphify », Mes débuts réécrit, titres « LibreChat Jarvis », « Escape room », « FlashCard Memory », « Ultimate Frisbee Manager », phrases de Ultimate Frisbee Manager et ClipFactory Empire ; contrôle C8 ajouté au banc.
+
 ## 2026-12-13 — Charte de design, étape 6 : pages Confidentialité et Conditions
 
 - Police Bricolage Grotesque chargée comme sur l'accueil (Poppins retiré du chargement), graisses 800 pour les titres et 600 pour les sous-titres, liens lisibles sur fond clair ; texte inchangé (contrôle C7 ajouté au banc, qui compare au texte de master).

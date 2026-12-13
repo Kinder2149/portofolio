@@ -176,7 +176,7 @@ def projets_visibles(page, largeur):
         if (projets.length !== 13) defauts.push(projets.length + ' projets');
         const grands = [...document.querySelectorAll('.category-section')]
             .flatMap(s => [...s.querySelectorAll('.projet.vedette h3')].map(h => h.innerText.trim())).join(' | ');
-        if (grands !== 'Librechat_Jarvis | Ultimate-frisbee-manager | OPPI') defauts.push('en grand : ' + grands);
+        if (grands !== 'LibreChat Jarvis | Ultimate Frisbee Manager | OPPI') defauts.push('en grand : ' + grands);
         if (document.querySelector('[class*="carousel"]')) defauts.push('carrousel présent');
         const code = await (await fetch('script.js')).text();
         if (code.includes('IntersectionObserver')) defauts.push('apparition au défilement');
@@ -373,6 +373,62 @@ def pages_juridiques(page, largeur):
     if reel != attendu:
         rang = next((k for k, (a, b) in enumerate(zip(reel, attendu)) if a != b), min(len(reel), len(attendu)))
         defauts.append(f"texte différent de master vers le caractère {rang} : « {reel[rang:rang + 40]} »")
+    return defauts
+
+
+TITRES_SECTIONS = ["Architecture IA", "Apps et jeux", "Missions clientes", "Méthode", "Mes débuts"]
+TITRES_PROJETS = ["LibreChat Jarvis", "Escape room", "FlashCard Memory", "Ultimate Frisbee Manager", "ClipFactory Empire"]
+PITCHS_PROJETS = {
+    "Ultimate Frisbee Manager": "La gestion complète d'un club de sport : exercices, entraînements et matchs. Une dizaine de personnes l'utilisent.",
+    "ClipFactory Empire": "Un jeu de gestion : on part d'une machine et on bâtit un empire du trombone.",
+}
+TEXTE_METHODE = ("Je ne code pas au hasard avec une IA : je suis une méthode écrite et versionnée, la même sur chaque projet. "
+                 "Chaque projet a sa fiche, ses règles et ses critères, fixés avant de commencer. "
+                 "J'utilise aussi graphify, un outil qui dessine la carte d'un projet à partir de son code, "
+                 "pour garder une vue claire quand il grossit.")
+TEXTE_DEBUTS = ("Avant les agents IA, j'ai monté des dizaines de petits sites pour les événements que j'organisais "
+                "comme référent jeunesse (jeux de piste, séjours, nouvelles aux familles), "
+                "puis mes premières missions indépendantes sur Shopify.")
+
+
+@controle("C8 : textes de la partie Textes (page et fenêtres)", ["accueil-entier"])
+def textes_charte(page, largeur):
+    attendu = {"sections": TITRES_SECTIONS, "projets": TITRES_PROJETS, "pitchs": PITCHS_PROJETS,
+               "methode": TEXTE_METHODE, "debuts": TEXTE_DEBUTS}
+    defauts = page.evaluate("""a => {
+        const d = [], norm = t => t.replace(/\\s+/g, ' ').trim();
+        const titres = [...document.querySelectorAll('main h2')].map(h => norm(h.textContent));
+        if (JSON.stringify(titres) !== JSON.stringify(a.sections)) d.push('titres de section : ' + titres.join(' | '));
+        const noms = [...document.querySelectorAll('.projet h3')].map(h => norm(h.textContent));
+        for (const t of a.projets) if (!noms.includes(t)) d.push('titre de projet absent : ' + t);
+        const pitchs = [...document.querySelectorAll('.projet-pitch')].map(p => norm(p.textContent));
+        for (const [nom, texte] of Object.entries(a.pitchs)) if (!pitchs.includes(texte)) d.push('phrase absente de ' + nom);
+        if (norm(document.querySelector('.method-text').textContent) !== a.methode) d.push('Méthode : texte différent');
+        if (norm(document.querySelector('.debuts-text').textContent) !== a.debuts) d.push('Mes débuts : texte différent');
+        const corps = document.body.cloneNode(true);
+        corps.querySelectorAll('script').forEach(s => s.remove());
+        const tout = norm(corps.textContent);
+        for (const interdit of ['Ce que ça démontre', 'développé graphify']) if (tout.includes(interdit)) d.push('formule interdite : ' + interdit);
+        return d;
+    }""", attendu)
+    projets = page.locator(OUVRIR_PROJET)
+    for n in range(projets.count()):
+        titre = projets.nth(n).locator("h3").inner_text().strip()
+        if titre not in TITRES_PROJETS:
+            continue
+        projets.nth(n).locator(".vignette").click(force=True)
+        page.locator(FENETRE_PROJET).wait_for(state="visible")
+        page.wait_for_timeout(450)  # fin de la transition
+        lu = page.locator("#project-modal .modal-title").text_content().strip()
+        if lu != titre:
+            defauts.append(f"fenêtre de {titre} : titre {lu}")
+        if titre in PITCHS_PROJETS:
+            pitch = " ".join(page.locator("#project-modal .modal-description").text_content().split())
+            if pitch != PITCHS_PROJETS[titre]:
+                defauts.append(f"fenêtre de {titre} : phrase différente")
+        page.keyboard.press("Escape")
+        page.locator("#project-modal").wait_for(state="hidden")
+    page.evaluate("() => { document.activeElement.blur(); scrollTo({top: 0, behavior: 'instant'}); }")
     return defauts
 
 

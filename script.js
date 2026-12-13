@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ia: {
             items: [
                 {
-                    title: 'Librechat_Jarvis',
+                    title: 'LibreChat Jarvis',
                     pitch: "Une équipe de 5 agents IA orchestrés (Brain, Planificateur, Rédacteur, Testeur, Vérificateur), conçue et pilotée pour transformer une demande floue en mission exécutable — avec un modèle, un rôle et des outils adaptés à chaque agent.",
                     stack: ['LibreChat (Node.js)', 'OpenRouter', 'MongoDB', 'MCP (filesystem + Notion)', 'Docker'],
                     result: '-63% de coût sur une mission comparable, -62% sur l’élagage de contexte (mesuré en production).',
@@ -38,8 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
         apps: {
             items: [
                 {
-                    title: 'Ultimate-frisbee-manager',
-                    pitch: "Une application de gestion complète pour un club de sport, en production réelle avec des utilisateurs actifs — la preuve que la méthode « cadrage + exécution pilotée par IA » tient à l’échelle et dans la durée.",
+                    title: 'Ultimate Frisbee Manager',
+                    pitch: "La gestion complète d'un club de sport : exercices, entraînements et matchs. Une dizaine de personnes l'utilisent.",
                     stack: ['Angular 17', 'Node.js / Express', 'PostgreSQL (Supabase) + Prisma', 'Cloudinary', 'Vercel'],
                     result: '~10 utilisateurs actifs réels, en production.',
                     role: 'Spécification fonctionnelle, arbitrages de stack, pilotage du développement piloté à 100% par IA, validation à chaque étape.',
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     title: 'ClipFactory Empire',
-                    pitch: "Devenez le magnat du trombone ! Commencez avec une simple machine et développez votre empire en produisant, vendant et améliorant vos trombones. Gérez vos ressources et dominez le marché.",
+                    pitch: "Un jeu de gestion : on part d'une machine et on bâtit un empire du trombone.",
                     stack: ['Flutter', 'Firebase'],
                     result: null,
                     role: null,
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     link: { url: 'https://play.google.com/store/apps/details?id=com.kinder2149.paperclip2', label: 'Voir sur le Play Store' }
                 },
                 {
-                    title: 'escape-room',
+                    title: 'Escape room',
                     pitch: "Un jeu d’évasion en vue FPS avec IA ennemie et une chaîne d’objectifs scriptée.",
                     stack: ['Godot 4'],
                     result: null,
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     link: null
                 },
                 {
-                    title: 'FlashCard_Memory',
+                    title: 'FlashCard Memory',
                     pitch: "Une application de flashcards avec import direct depuis Google Sheets (ou un fichier Excel local), génération de cartes par thème et statistiques de réussite par carte et par sens.",
                     stack: ['Flutter'],
                     result: null,
