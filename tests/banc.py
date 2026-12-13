@@ -369,7 +369,13 @@ def pages_juridiques(page, largeur):
                                capture_output=True, text=True, encoding="utf-8")
     if reference.returncode != 0:
         return defauts + [f"master:{fichier} introuvable"]
-    attendu, reel = texte_de(reference.stdout), texte_de(page.content())
+    # Seule exception admise (décision de Kinder, 2026-12-13) : « Poppins » devient « Bricolage Grotesque ».
+    attendu = texte_de(reference.stdout)
+    if fichier == "confidentialite.html":
+        if attendu.count("« Poppins »") != 1:
+            return defauts + ["master : « Poppins » absent ou présent plusieurs fois, exception non applicable"]
+        attendu = attendu.replace("« Poppins »", "« Bricolage Grotesque »")
+    reel = texte_de(page.content())
     if reel != attendu:
         rang = next((k for k, (a, b) in enumerate(zip(reel, attendu)) if a != b), min(len(reel), len(attendu)))
         defauts.append(f"texte différent de master vers le caractère {rang} : « {reel[rang:rang + 40]} »")

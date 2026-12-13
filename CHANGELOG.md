@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Police de la page Confidentialité : nom corrigé (décision de Kinder)
+
+- Dans confidentialite.html, « Poppins » devient « Bricolage Grotesque » (seul mot changé, phrase devenue fausse) ; exception admise au contrôle C7 du banc, qui compare désormais au texte de master avec ce seul remplacement. Banc complet vert (18 contrôles).
+
 ## 2026-12-13 — Charte de design : vérification finale réussie
 
 - C1 à C8 réussis (vérificateur, session neuve ; C6 en émulation 390 px), banc complet vert (18 contrôles). Maquette de travail retirée. Branche `mission-charte-design` envoyée ; fusion (mise en ligne) en attente de l'accord écrit de Kinder.
