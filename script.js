@@ -7,13 +7,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ia: {
             items: [
                 {
-                    title: 'LibreChat Jarvis',
-                    pitch: "Une équipe de 5 agents IA orchestrés (Brain, Planificateur, Rédacteur, Testeur, Vérificateur), conçue et pilotée pour transformer une demande floue en mission exécutable — avec un modèle, un rôle et des outils adaptés à chaque agent.",
-                    stack: ['LibreChat (Node.js)', 'OpenRouter', 'MongoDB', 'MCP (filesystem + Notion)', 'Docker'],
-                    result: '-63% de coût sur une mission comparable, -62% sur l’élagage de contexte (mesuré en production).',
-                    role: 'Architecture de l’équipe d’agents, arbitrages de sécurité et de coût, pilotage de l’optimisation.',
-                    image: 'projects/librechat-jarvis.png',
-                    link: { url: 'https://github.com/Kinder2149/librechat-jarvis', label: 'Voir le repo' }
+                    title: 'Hermès',
+                    pitch: "Mon équipe d'agents spécialistes, qui tourne sur mon propre serveur.",
+                    stack: ['Hermes Agent', 'Telegram', 'Serveur personnel'],
+                    result: null,
+                    role: null,
+                    image: 'projects/hermes.png',
+                    link: null
                 },
                 {
                     title: 'Big Bertha',
@@ -85,7 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['React', 'Capacitor', 'SQLite embarqué', 'API TMDB'],
                     result: null,
                     role: null,
-                    status: 'Publication sur le Play Store dans quelques jours',
+                    status: 'Publié sur le Play Store',
+                    enLigne: true,
                     image: 'projects/vault-watch.png',
                     gallery: ['projects/vault-watch-1.png', 'projects/vault-watch-2.png', 'projects/vault-watch-3.png'],
                     link: null
