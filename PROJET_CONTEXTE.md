@@ -15,9 +15,9 @@
 STATUT DU PROJET : En production
 MISSION : aucune
 REPRISE
-  Fait : « Charte de design » close par arrêt ; réflexion (phase 2) : direction « Le carnet de route » acceptée
-  Reste : maquettes de page entière, charte, plan et critères
-  Prochaine action : après le 2026-12-15, faire les maquettes (ordinateur et 390 px) avec docs/REFLEXION_CARNET.md
+  Fait : direction « Le carnet de route » et textes confirmés ; première maquette pleine page (branche claude/laughing-einstein-6ecf92, docs/maquette_carnet.html)
+  Reste : retour de Kinder sur la maquette, charte, plan et critères
+  Prochaine action : Kinder dit ce qui lui plaît et ce qui sonne faux ; reprise après le 2026-12-15 (pause forfait à 90 %)
   Branche : claude/reflexion-direction-artistique-bf737d
   Date : 2026-12-13
 SERVICES : section 2
