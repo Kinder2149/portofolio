@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Charte de design, étape 1 : banc et état de départ
+
+- Banc d'essai `python tests/banc.py` (1280 et 390 px, captures et résumé dans `tests/resultats/`, ignorés par git). État de départ du site : vert, aucun rouge connu. Code du site inchangé.
+
 ## 2026-12-13 — Mission « Charte de design du portfolio » : Plan prêt
 
 - Profil Vitrine et charte en six lignes figés (PROJET_CONTEXTE, section 6). Plan en 8 étapes, critères C1 à C8 et textes validés par Kinder (docs/MISSION_CHARTE_DESIGN.md). Code du site inchangé.

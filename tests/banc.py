@@ -1,0 +1,222 @@
+"""Banc d'essai du portfolio.
+
+Une seule commande, depuis la racine du projet :
+
+    python tests/banc.py                 (niveau N1 par défaut ; --niveau N3 à la clôture)
+
+Il sert le site en local, l'ouvre en 1280 px et 390 px, contrôle chaque écran
+(défilement horizontal, images, erreurs), le capture, puis écrit le résumé dans
+tests/resultats/resume.md. Code de sortie : 0 vert, 1 rouge.
+
+Ajouter un écran : une ligne dans ECRANS.
+Ajouter un contrôle de mission (C1 à C8) : une fonction décorée par @controle,
+qui reçoit (page, largeur) et rend la liste des défauts (vide = vert).
+"""
+import argparse
+import functools
+import subprocess
+import sys
+import threading
+import time
+from datetime import datetime
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+RACINE = Path(__file__).resolve().parent.parent
+SORTIE = Path(__file__).resolve().parent / "resultats"
+CAPTURES = SORTIE / "captures"
+
+LARGEURS = {1280: 800, 390: 844}  # largeur : hauteur
+
+# Sélecteurs des fenêtres : à ajuster ici si une étape les renomme.
+OUVRIR_PROJET = ".project-card"
+FENETRE_PROJET = "#project-modal.show"
+OUVRIR_CONTACT = ".profile-pic-static"
+FICHE_CONTACT = "#profile-card.show"
+
+# nom (= nom de la capture), page, (à toucher, à voir apparaître), capture de la page entière
+ECRANS = [
+    ("accueil", "index.html", None, False),
+    ("accueil-entier", "index.html", None, True),
+    ("fenetre-projet", "index.html", (OUVRIR_PROJET, FENETRE_PROJET), False),
+    ("fiche-contact", "index.html", (OUVRIR_CONTACT, FICHE_CONTACT), False),
+    ("confidentialite", "confidentialite.html", None, True),
+    ("conditions", "conditions.html", None, True),
+]
+
+GENERIQUES = ["défilement horizontal", "image cassée", "erreur console", "erreur de page",
+              "ressource locale", "ouverture et capture"]
+
+CONTROLES = []  # (nom, écrans concernés, fonction)
+
+
+def controle(nom, ecrans):
+    def inscrire(fonction):
+        CONTROLES.append((nom, ecrans, fonction))
+        return fonction
+    return inscrire
+
+
+# --- Contrôles de mission (C1 à C8) : à inscrire ici par les étapes suivantes ---
+
+
+class Serveur(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def version_du_code(racine):
+    def git(*args):
+        return subprocess.run(["git", "-C", str(racine), *args], capture_output=True,
+                              text=True, encoding="utf-8").stdout.strip()
+    empreinte = git("rev-parse", "--short", "HEAD") or "inconnue"
+    return empreinte + (" + modifications non enregistrées" if git("status", "--porcelain") else "")
+
+
+def charger_tout(page):
+    """Fait défiler la page (apparitions, images différées) puis attend les images."""
+    page.evaluate("""async () => {
+        const pause = ms => new Promise(r => setTimeout(r, ms));
+        for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
+            scrollTo({top: y, behavior: 'instant'}); await pause(60);
+        }
+        const images = [...document.images];
+        images.forEach(i => i.loading = 'eager');
+        await Promise.race([
+            Promise.all(images.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))),
+            pause(8000)
+        ]);
+        await document.fonts.ready;
+        scrollTo({top: 0, behavior: 'instant'});
+    }""")
+    page.wait_for_timeout(900)  # fin des transitions
+
+
+def verifier_ecran(navigateur, base, largeur, ecran):
+    nom, fichier, ouverture, entiere = ecran
+    defauts = []  # (contrôle, cause)
+    mobile = largeur < 768
+    contexte = navigateur.new_context(viewport={"width": largeur, "height": LARGEURS[largeur]},
+                                      is_mobile=mobile, has_touch=mobile, locale="fr-FR")
+    page = contexte.new_page()
+    page.set_default_timeout(8000)
+
+    def console(message):
+        url = message.location.get("url", "")
+        # Les échecs de chargement extérieurs (polices en ligne...) ne sont pas des erreurs du site.
+        externe = message.text.startswith("Failed to load resource") and not url.startswith(base)
+        if message.type == "error" and not externe:
+            defauts.append(("erreur console", message.text))
+
+    def reponse(r):
+        if r.url.startswith(base) and r.status >= 400:
+            defauts.append(("ressource locale", f"{r.status} {r.url[len(base):]}"))
+
+    def echec(requete):
+        if requete.url.startswith(base) and "ERR_ABORTED" not in (requete.failure or ""):
+            defauts.append(("ressource locale", f"{requete.failure} {requete.url[len(base):]}"))
+
+    page.on("console", console)
+    page.on("pageerror", lambda e: defauts.append(("erreur de page", str(e))))
+    page.on("response", reponse)
+    page.on("requestfailed", echec)
+
+    try:
+        statut = page.goto(base + fichier, wait_until="load", timeout=20000)
+        if not statut or not statut.ok:
+            defauts.append(("ressource locale", f"page introuvable : {fichier}"))
+        charger_tout(page)
+        if ouverture:
+            declencheur, attendu = ouverture
+            page.locator(declencheur).first.click()
+            page.locator(attendu).first.wait_for(state="visible")
+            page.wait_for_timeout(700)
+            charger_images = "Promise.all([...document.images].map(i => i.decode().catch(() => 0)))"
+            page.evaluate(charger_images)
+
+        trop = page.evaluate("""largeur => {
+            const total = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+            return total > largeur + 1 ? total : 0;
+        }""", largeur)
+        if trop:
+            defauts.append(("défilement horizontal", f"page large de {trop} px pour {largeur} px"))
+        cassees = page.evaluate("""() => [...document.images]
+            .filter(i => i.complete && i.naturalWidth === 0)
+            .map(i => i.getAttribute('src'))""")
+        defauts += [("image cassée", source) for source in cassees]
+
+        for nom_controle, ecrans, fonction in CONTROLES:
+            if nom in ecrans:
+                defauts += [(nom_controle, cause) for cause in fonction(page, largeur)]
+
+        page.screenshot(path=CAPTURES / f"{nom}-{largeur}.png", full_page=entiere,
+                        animations="disabled")
+    except Exception as erreur:  # un écran en panne ne doit pas arrêter les autres
+        defauts.append(("ouverture et capture", str(erreur).splitlines()[0]))
+    finally:
+        contexte.close()
+    return list(dict.fromkeys(defauts))
+
+
+def main():
+    analyse = argparse.ArgumentParser(description="Banc d'essai du portfolio")
+    analyse.add_argument("--niveau", default="N1", choices=["N1", "N2", "N3"])
+    analyse.add_argument("--racine", type=Path, default=RACINE, help="dossier du site à servir")
+    options = analyse.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    debut = time.monotonic()
+    CAPTURES.mkdir(parents=True, exist_ok=True)
+    for ancienne in CAPTURES.glob("*.png"):
+        ancienne.unlink()
+
+    serveur = ThreadingHTTPServer(("127.0.0.1", 0),
+                                  functools.partial(Serveur, directory=str(options.racine)))
+    fil = threading.Thread(target=serveur.serve_forever, daemon=True)
+    fil.start()
+    base = f"http://127.0.0.1:{serveur.server_address[1]}/"
+
+    resultats = []  # (écran, largeur, défauts, durée)
+    try:
+        with sync_playwright() as p:
+            navigateur = p.chromium.launch()
+            for ecran in ECRANS:
+                for largeur in LARGEURS:
+                    depart = time.monotonic()
+                    defauts = verifier_ecran(navigateur, base, largeur, ecran)
+                    resultats.append((ecran[0], largeur, defauts, time.monotonic() - depart))
+            navigateur.close()
+    finally:
+        serveur.shutdown()
+        serveur.server_close()
+
+    noms = GENERIQUES + [nom for nom, _, _ in CONTROLES]
+    tous = [(c, cause, e, l) for e, l, defauts, _ in resultats for c, cause in defauts]
+    lignes = [
+        f"# Banc du portfolio : {'ROUGE' if tous else 'VERT'}",
+        "",
+        f"Date : {datetime.now():%Y-%m-%d %H:%M} · Code : {version_du_code(options.racine)} · "
+        f"Niveau : {options.niveau} · Durée : {time.monotonic() - debut:.1f} s",
+        "",
+        "## Contrôles",
+    ]
+    lignes += [f"- {nom} : {'ROUGE' if any(t[0] == nom for t in tous) else 'vert'}" for nom in noms]
+    lignes += ["", "## Écrans (capture : captures/<écran>-<largeur>.png)"]
+    lignes += [f"- {e} {l} : {'ROUGE' if d else 'vert'} ({duree:.1f} s)" for e, l, d, duree in resultats]
+    if tous:
+        causes = {}
+        for c, cause, e, l in tous:
+            causes.setdefault((c, cause), []).append(f"{e} {l}")
+        lignes += ["", "## Causes"]
+        lignes += [f"- {c} : {cause} ({', '.join(ou)})" for (c, cause), ou in causes.items()]
+
+    resume = "\n".join(lignes) + "\n"
+    (SORTIE / "resume.md").write_text(resume, encoding="utf-8")
+    print(resume)
+    return 1 if tous else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
