@@ -597,6 +597,15 @@ body .legal-date {
     opacity: 1;
 }
 
+/* Graisses de la charte : 800 pour les titres, 600 pour les sous-titres */
+body .legal-page h1 {
+    font-weight: 800;
+}
+
+body .legal-page h2 {
+    font-weight: 600;
+}
+
 /* Mouvement réduit : fondu seul */
 @media (prefers-reduced-motion: reduce) {
     html {

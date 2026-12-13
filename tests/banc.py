@@ -19,6 +19,7 @@ import sys
 import threading
 import time
 from datetime import datetime
+from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -299,6 +300,80 @@ def fiche_textes(page, largeur):
         }
         return d;
     }""")
+
+
+class TexteAffiche(HTMLParser):
+    """Texte affiché d'une page : titre et corps, sans scripts ni styles."""
+
+    def __init__(self):
+        super().__init__()
+        self.morceaux, self._pile = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self._pile.append(tag)
+
+    def handle_endtag(self, tag):
+        if self._pile and self._pile[-1] == tag:
+            self._pile.pop()
+
+    def handle_data(self, data):
+        if not self._pile:
+            self.morceaux.append(data)
+
+
+def texte_de(html):
+    analyseur = TexteAffiche()
+    analyseur.feed(html)
+    return " ".join(" ".join(analyseur.morceaux).split())
+
+
+@controle("C7 : pages Confidentialité et Conditions à la charte, texte inchangé", ["confidentialite", "conditions"])
+def pages_juridiques(page, largeur):
+    defauts = page.evaluate("""() => {
+        const d = [], s = getComputedStyle(document.body);
+        if (s.backgroundColor !== 'rgb(238, 241, 245)') d.push('fond ' + s.backgroundColor);
+        const liens = [...document.querySelectorAll('link[href*="fonts.googleapis.com/css"]')].map(l => l.href);
+        if (liens.length !== 1 || !liens[0].includes('Bricolage+Grotesque') || liens[0].includes('Poppins'))
+            d.push('police chargée : ' + liens.join(' '));
+        if (![...document.fonts].some(f => f.family.includes('Bricolage') && f.status === 'loaded'))
+            d.push('Bricolage Grotesque non chargée');
+        for (const e of document.querySelectorAll('body, body *')) {
+            const c = getComputedStyle(e);
+            if (!c.fontFamily.includes('Bricolage')) d.push('autre police sur ' + e.tagName + ' ' + e.className);
+            if (!['400', '600', '800'].includes(c.fontWeight)) d.push('graisse ' + c.fontWeight + ' sur ' + e.tagName + ' ' + e.className);
+        }
+        const luminance = c => {
+            const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const contraste = (a, b) => {
+            const x = luminance(a), y = luminance(b);
+            return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+        };
+        const rgb = t => t.match(/\\d+(\\.\\d+)?/g).slice(0, 3).map(Number);
+        const fonds = [[238, 241, 245], [255, 255, 255]];
+        for (const a of document.querySelectorAll('body a')) {
+            if (!a.getClientRects().length) continue;
+            let opacite = 1;
+            for (let e = a; e; e = e.parentElement) opacite *= parseFloat(getComputedStyle(e).opacity);
+            const couleur = rgb(getComputedStyle(a).color);
+            if (opacite < 1 || Math.min(...fonds.map(f => contraste(couleur, f))) < 4.5)
+                d.push('lien illisible : ' + a.innerText.trim() + ' ' + getComputedStyle(a).color + ' opacité ' + opacite.toFixed(2));
+        }
+        return d;
+    }""")
+    # Texte : identique à la branche master (titre et corps, mot pour mot).
+    fichier = page.url.rsplit("/", 1)[-1]
+    reference = subprocess.run(["git", "-C", str(RACINE), "show", f"master:{fichier}"],
+                               capture_output=True, text=True, encoding="utf-8")
+    if reference.returncode != 0:
+        return defauts + [f"master:{fichier} introuvable"]
+    attendu, reel = texte_de(reference.stdout), texte_de(page.content())
+    if reel != attendu:
+        rang = next((k for k, (a, b) in enumerate(zip(reel, attendu)) if a != b), min(len(reel), len(attendu)))
+        defauts.append(f"texte différent de master vers le caractère {rang} : « {reel[rang:rang + 40]} »")
+    return defauts
 
 
 class Serveur(SimpleHTTPRequestHandler):

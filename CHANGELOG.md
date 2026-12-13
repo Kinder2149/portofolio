@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Charte de design, étape 6 : pages Confidentialité et Conditions
+
+- Police Bricolage Grotesque chargée comme sur l'accueil (Poppins retiré du chargement), graisses 800 pour les titres et 600 pour les sous-titres, liens lisibles sur fond clair ; texte inchangé (contrôle C7 ajouté au banc, qui compare au texte de master).
+
 ## 2026-12-13 — Charte de design, étape 5 : fenêtre, contact, Méthode, Débuts, pied de page
 
 - Technologies écrites en liste de texte, « Lien à venir » retiré, croix de 44 px qui ne chevauche plus rien, Méthode et Débuts alignés à gauche sous leur titre, pied de page aligné, liens et boutons d'au moins 44 px ; contrôles C5 et C6 ajoutés au banc.
