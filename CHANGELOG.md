@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Charte de design, étape 4 : sections de projets
+
+- Carrousels, flèches et apparitions au défilement retirés : les 13 projets sont visibles, un en grand par section et les autres en liste, vignettes au même format, point vert sur les projets en ligne, émojis retirés des titres ; contrôles C4 et C5 ajoutés au banc.
+
 ## 2026-12-13 — Charte de design, étape 3 : premier écran
 
 - Bandeau bleu ardoise (nom, bande jaune, phrase, preuve, « Demander un devis », LinkedIn, grand personnage qui ouvre la fiche contact), menu en texte simple qui défile avec la page ; photo ronde fixe retirée ; contrôles C1 et C2 ajoutés au banc.

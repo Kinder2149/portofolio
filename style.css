@@ -226,175 +226,112 @@ body.portfolio {
 
 /* --- Sections de catégorie --- */
 main {
-    max-width: 1200px;
+    max-width: 1040px;
     margin: 0 auto;
 }
 
 .category-section {
-    margin-bottom: 4rem;
+    margin-bottom: 80px;
     scroll-margin-top: 16px;
 }
 
 .category-title {
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    text-align: center;
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 32px;
 }
 
-/* --- Carrousel de cartes (une rangée par catégorie, comme l'original) --- */
-.carousel-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    opacity: 0;
-    transform: scale(0.96) translateY(15px);
-    transition: opacity 0.7s ease-in-out, transform 0.7s ease-in-out;
-}
-
-.carousel-wrapper.in-view {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-}
-
-.carousel-viewport {
-    flex: 1;
-    overflow: hidden;
-}
-
-.carousel-track {
-    display: flex;
-    gap: 20px;
-    transition: transform 0.6s ease-in-out;
-    will-change: transform;
-}
-
-.carousel-arrow {
-    flex-shrink: 0;
-    background-color: var(--blanc);
-    color: var(--text-color);
-    border: 1px solid var(--filet);
-    cursor: pointer;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--rayon);
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.2s ease;
-    z-index: 2;
-}
-
-.carousel-arrow:hover {
-    border-color: var(--ardoise);
-}
-
-/* Bloc Architecture IA : pas de carrousel à faire défiler (peu de cartes), on retire les flèches */
-.carousel-wrapper[data-category="ia"] .carousel-arrow {
-    display: none;
-}
-
-.carousel-indicators {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 1.2rem;
-}
-
-.carousel-indicators .indicator {
-    width: 9px;
-    height: 9px;
-    border-radius: var(--rayon);
-    background-color: var(--filet);
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-.carousel-indicators .indicator.active {
-    background-color: var(--encre);
-    transform: scale(1.25);
-}
-
-.project-card {
+/* --- Projets : un en grand par section, les autres en liste --- */
+.projet {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 22px;
-    /* 3 cartes visibles sur desktop, ajustées par media query plus bas */
-    flex: 0 0 calc((100% - 2 * 20px) / 3);
-    min-width: 0;
-    border-radius: var(--rayon);
-    border: 1px solid var(--filet);
-    background: var(--blanc);
+    display: grid;
+    gap: 24px;
+    align-items: start;
+    font-size: 1.125rem;
+    line-height: 1.55;
     cursor: pointer;
-    transition: border-color 0.2s ease;
 }
 
-
-.project-card:hover {
-    border-color: var(--ardoise);
+.vedette {
+    grid-template-columns: 3fr 2fr;
+    gap: 32px;
+    margin-bottom: 48px;
 }
 
+.ligne {
+    grid-template-columns: 200px 1fr;
+    padding: 24px 0;
+    border-top: 1px solid var(--filet);
+}
 
-/* Vraie capture d'écran en tête de carte, comme le faisait l'original */
-.project-card-media {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--rayon);
-    overflow: hidden;
-    background: var(--fond);
+/* Même format pour toutes les vignettes ; l'image y tient entière */
+.vignette {
+    aspect-ratio: 16 / 10;
     border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    background: var(--filet);
+    overflow: hidden;
 }
 
-/* Capture d'écran mobile (portrait) : la case 16:9 écraserait l'image à une
-   fine bande centrale avec object-fit:cover. On lui donne une case plus
-   verticale pour garder l'essentiel de l'écran visible. */
-.project-card-media.is-portrait {
-    aspect-ratio: 3 / 4;
-}
-
-.project-card-media img {
+.vignette img {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
+    object-fit: contain;
 }
 
+.projet h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
 
-.project-card-media-placeholder {
+/* Toute la surface du projet ouvre sa fenêtre */
+.projet-ouvrir {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.projet-ouvrir::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.projet:hover .projet-ouvrir {
+    text-decoration: underline;
+}
+
+.projet:hover .vignette {
+    border-color: var(--ardoise);
+}
+
+.projet-pitch {
+    max-width: 65ch;
+}
+
+.etat {
     display: flex;
     align-items: center;
-    justify-content: center;
-}
-
-.project-card-icon {
-    font-size: 2.2rem;
-}
-
-.project-card-title {
-    font-size: 1.2rem;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 0.875rem;
     font-weight: 600;
 }
 
-.project-card-pitch {
-    font-size: 0.9rem;
-    font-weight: 400;
-    line-height: 1.5;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.project-card-status {
-    margin-top: auto;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+.point {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--rayon);
+    background: #2f7d4f;
 }
 
 /* --- Bloc Méthode --- */
@@ -724,33 +661,25 @@ body .legal-date {
     }
 
     .category-title {
-        font-size: 1.3rem;
+        font-size: 1.75rem;
     }
 
-    .project-card {
-        flex: 0 0 100%;
+    .vedette {
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
 
-    .carousel-arrow {
-        width: 36px;
-        height: 36px;
-        font-size: 0.95rem;
+    .ligne {
+        grid-template-columns: 96px 1fr;
+        gap: 16px;
+    }
+
+    .ligne .projet-pitch {
+        font-size: 1rem;
     }
 
     .project-modal {
         padding: 1.5rem;
         max-height: 90vh;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-    .project-card {
-        flex: 0 0 calc((100% - 20px) / 2);
-    }
-}
-
-@media (min-width: 1024px) {
-    .project-card {
-        flex: 0 0 calc((100% - 2 * 20px) / 3);
     }
 }

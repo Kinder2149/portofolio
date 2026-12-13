@@ -31,7 +31,7 @@ CAPTURES = SORTIE / "captures"
 LARGEURS = {1280: 800, 390: 844}  # largeur : hauteur
 
 # Sélecteurs des fenêtres : à ajuster ici si une étape les renomme.
-OUVRIR_PROJET = ".project-card"
+OUVRIR_PROJET = ".projet"
 FENETRE_PROJET = "#project-modal.show"
 OUVRIR_CONTACT = ".perso"
 FICHE_CONTACT = "#profile-card.show"
@@ -166,6 +166,72 @@ def bandeau_menu(page, largeur):
         if (document.querySelector('.profile-pic-static')) defauts.push('ancienne photo ronde présente');
         return [...new Set(defauts)];
     }""", largeur)
+
+
+@controle("C4 : 13 projets visibles, un en grand par section", ["accueil-entier"])
+def projets_visibles(page, largeur):
+    return page.evaluate("""async largeur => {
+        const defauts = [], projets = [...document.querySelectorAll('.projet')];
+        if (projets.length !== 13) defauts.push(projets.length + ' projets');
+        const grands = [...document.querySelectorAll('.category-section')]
+            .flatMap(s => [...s.querySelectorAll('.projet.vedette h3')].map(h => h.innerText.trim())).join(' | ');
+        if (grands !== 'Librechat_Jarvis | Ultimate-frisbee-manager | OPPI') defauts.push('en grand : ' + grands);
+        if (document.querySelector('[class*="carousel"]')) defauts.push('carrousel présent');
+        const code = await (await fetch('script.js')).text();
+        if (code.includes('IntersectionObserver')) defauts.push('apparition au défilement');
+        const formats = new Set(), enLigne = ['Publié sur le Play Store', 'En ligne'];
+        for (const p of projets) {
+            const nom = p.querySelector('h3').innerText, r = p.getBoundingClientRect();
+            if (!r.height || r.left < 0 || r.right > largeur) defauts.push('pas visible : ' + nom);
+            for (let e = p; e; e = e.parentElement) {
+                const s = getComputedStyle(e);
+                if (s.opacity !== '1' || s.visibility !== 'visible' || s.transform !== 'none') defauts.push('masqué ou animé : ' + nom);
+            }
+            const v = p.querySelector('.vignette').getBoundingClientRect(), img = p.querySelector('img');
+            formats.add((v.width / v.height).toFixed(1));
+            const i = img.getBoundingClientRect();
+            if (getComputedStyle(img).objectFit !== 'contain' || i.height > v.height || i.width > v.width)
+                defauts.push('capture rognée : ' + nom);
+            const etat = p.querySelector('.etat');
+            if (etat) {
+                if (getComputedStyle(etat).textTransform !== 'none') defauts.push('statut en majuscules : ' + nom);
+                const point = etat.querySelector('.point');
+                if (!!point !== enLigne.includes(etat.innerText.trim())) defauts.push('point vert à tort ou absent : ' + nom);
+                if (point && getComputedStyle(point).backgroundColor !== 'rgb(47, 125, 79)') defauts.push('point pas vert : ' + nom);
+            }
+        }
+        if (formats.size !== 1) defauts.push('formats de vignettes : ' + [...formats].join(' '));
+        for (const t of document.querySelectorAll('h2, h3'))
+            if (/\\p{Extended_Pictographic}/u.test(t.innerText)) defauts.push('émoji dans un titre : ' + t.innerText);
+        return [...new Set(defauts)];
+    }""", largeur)
+
+
+@controle("C5 : fenêtre de détail, trois fermetures", ["accueil-entier"])
+def fenetre_fermetures(page, largeur):
+    defauts = []
+    projets = page.locator(OUVRIR_PROJET)
+    fermetures = {
+        "croix": lambda: page.locator("#close-modal").click(),
+        "clic à côté": lambda: page.mouse.click(5, 5),
+        "Échap": lambda: page.keyboard.press("Escape"),
+    }
+    for n in range(projets.count()):
+        nom = projets.nth(n).locator("h3").inner_text()
+        for mode, fermer in fermetures.items():
+            # clic sur la vignette : toute la surface du projet doit ouvrir sa fenêtre
+            projets.nth(n).locator(".vignette").click(force=True)
+            page.locator(FENETRE_PROJET).wait_for(state="visible")
+            titre = page.locator(".modal-title").inner_text()
+            if titre != nom:
+                defauts.append(f"fenêtre de {nom} : titre {titre}")
+            fermer()
+            try:
+                page.locator("#project-modal").wait_for(state="hidden", timeout=3000)
+            except Exception:
+                return defauts + [f"ne se ferme pas ({mode}) : {nom}"]
+    page.evaluate("() => { document.activeElement.blur(); scrollTo({top: 0, behavior: 'instant'}); }")
+    return defauts
 
 
 class Serveur(SimpleHTTPRequestHandler):
