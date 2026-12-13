@@ -13,19 +13,18 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Le carnet de route — Plan prêt (validé par Kinder le 2026-12-13)
+MISSION : Le carnet de route — En attente de ton test (chantier fait, pas encore en ligne)
 REPRISE
-  Fait : étapes 1 (polices) et 2 (page) de docs/PLAN_CARNET.md ; master repris dans la branche
-  Reste : étapes 3 à 6 (détails, captures, pages annexes et banc, vérification finale)
-  Prochaine action : étape 3 puis 5 ; les captures (étape 4) ensuite
-  Branche : claude/awesome-sutherland-e5bef7 (non fusionnée), dépôt Kinder2149/portofolio
+  Fait : étapes 1 à 5 de docs/PLAN_CARNET.md, banc vert
+  Reste : accord de fusion de Kinder, puis son test sur keamder.com ; captures Ultimate Frisbee, FlashCard, Escape room à refaire et Repas en famille à faire
+  Prochaine action : Kinder donne (ou refuse) l'accord de fusion dans master
+  Branche : claude/awesome-sutherland-e5bef7 (envoyée, non fusionnée), dépôt Kinder2149/portofolio
   Date : 2026-12-13
 SERVICES : section 2
 IDÉES PARQUÉES :
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
   - clavier : faire entrer le focus dans la fenêtre ouverte et le rendre à la fermeture
-  - banc : le contrôle C7 de Confidentialité attend encore « Poppins » dans master, à corriger
 ```
 *(Bloc ajouté le 2026-10-30, validé par Kinder.)*
 
