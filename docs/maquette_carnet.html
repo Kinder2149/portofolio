@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — Le carnet de route</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#f4efe2;--feuille:#fffdf7;--encre:#23241f;--crayon:#5c5a4f;--ardoise:#59728f;--stylo:#2d4b73;--jaune:#ddbd3e;--vert:#2f7d4f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 18px/1.55 'Bricolage Grotesque',sans-serif;color:var(--encre);background:var(--papier) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 0H0V28' fill='none' stroke='%2359728f' stroke-opacity='.13'/%3E%3C/svg%3E");position:relative;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--stylo);font-weight:600}
+h1,h2,h3{line-height:1.08;font-weight:800;letter-spacing:-.015em}
+h2{font-size:56px}
+h3{font-size:28px;margin-bottom:10px}
+.main{font:500 26px/1.15 'Caveat',cursive;color:var(--stylo)}
+.page{max-width:1000px;margin:0 auto;position:relative;z-index:1}
+#trace{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
+.etape{position:relative;padding:72px 0 96px}
+.balise{position:absolute;top:72px;left:-84px;width:52px;height:52px;border-radius:50%;background:var(--feuille);border:3px solid var(--encre);display:grid;place-items:center}
+.balise::before{content:"";width:28px;height:9px;background:var(--jaune);box-shadow:0 0 0 1.5px var(--encre)}
+.droite .balise{left:auto;right:-84px}
+.repere{display:block;margin-bottom:6px}
+.sur{background:linear-gradient(transparent 62%,var(--jaune) 62% 92%,transparent 92%)}
+.photo{background:var(--feuille);padding:10px 10px 12px;box-shadow:0 2px 3px rgba(35,36,31,.16),0 12px 24px -14px rgba(35,36,31,.45);position:relative}
+.photo figcaption{font:500 23px/1.1 'Caveat',cursive;color:var(--stylo);padding:8px 2px 0}
+.scotch::after{content:"";position:absolute;top:-13px;left:50%;width:104px;height:28px;margin-left:-52px;background:rgba(221,189,62,.72);transform:rotate(-3deg)}
+.g{transform:rotate(-1.6deg)}.d{transform:rotate(1.4deg)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.large{grid-template-columns:5fr 7fr}
+:root{--col:4fr 8fr}
+.etat{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:14px;font-size:16px}
+.point{width:10px;height:10px;border-radius:50%;background:var(--vert);flex:none}
+.bouton{display:inline-block;background:var(--jaune);color:var(--encre);border:2px solid var(--encre);border-radius:6px;padding:14px 26px;text-decoration:none;font-weight:800;box-shadow:4px 4px 0 var(--encre)}
+.actions{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:32px}
+
+/* couverture */
+.couverture{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;padding:64px 0 72px;position:relative}
+.nom{font-size:18px;font-weight:600;border-left:8px solid var(--jaune);padding-left:12px;margin-bottom:28px}
+h1{font-size:54px}
+h1 .avant{display:block;font-weight:400;font-size:34px;color:var(--crayon);margin-bottom:18px;line-height:1.2}
+.moi{justify-self:end;width:100%;max-width:380px}
+.moi img{width:100%}
+.ici{position:absolute;right:24px;top:28px;transform:rotate(3deg)}
+
+/* souvenir */
+.souvenir p.recit{font-size:23px;line-height:1.45}
+
+/* telephones */
+.tel{border:7px solid var(--encre);border-radius:24px;overflow:hidden;background:var(--encre)}
+.tel img{width:100%;aspect-ratio:9/19;object-fit:cover;object-position:top}
+.eventail{display:flex;justify-content:center;align-items:flex-start;padding:10px 0}
+.eventail .tel{width:36%;margin:0 -2%}
+.eventail .tel:nth-child(1){transform:rotate(-6deg) translateY(26px)}
+.eventail .tel:nth-child(2){position:relative;z-index:2}
+.eventail .tel:nth-child(3){transform:rotate(6deg) translateY(26px)}
+.petits{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:88px}
+.petit{display:grid;grid-template-columns:130px 1fr;gap:24px;align-items:start}
+
+.plein{margin:36px 0 0}
+.fiche{background:var(--feuille);border:2px solid var(--encre);padding:22px 26px}
+.fiche.pose{width:74%;margin:-56px 0 0 auto;position:relative;z-index:2}
+
+.clients{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 32px;margin-top:36px;align-items:start}
+.c1{grid-column:1/8}.c2{grid-column:8/13;margin-top:64px}.c3{grid-column:1/6}.c4{grid-column:6/13;margin-top:-24px}
+.clients p{font-size:16px;line-height:1.45;margin-top:10px}
+.clients h3{margin:18px 0 0;font-size:24px}
+
+.agents{margin-top:36px;border-top:2px solid var(--encre)}
+.agent{display:grid;grid-template-columns:4fr 6fr;gap:40px;padding:36px 0;border-bottom:2px dashed var(--ardoise);align-items:center}
+
+.regles{background:var(--feuille);border:2px solid var(--encre);box-shadow:8px 8px 0 var(--ardoise);padding:40px 48px;margin-top:32px}
+.regles ol{list-style:none;counter-reset:r;columns:2;column-gap:56px}
+.regles li{counter-increment:r;break-inside:avoid;display:flex;gap:16px;margin-bottom:26px;font-weight:600}
+.regles li::before{content:counter(r);font:700 46px/.9 'Caveat',cursive;color:var(--stylo);min-width:26px}
+
+.debuts{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 20px;margin-top:40px;align-items:start}
+.debuts figure:nth-child(1){grid-column:1/8;transform:rotate(-1.5deg)}
+.debuts figure:nth-child(2){grid-column:8/13;transform:rotate(2deg);margin-top:36px}
+.debuts figure:nth-child(3){grid-column:1/5;transform:rotate(1.5deg)}
+.debuts figure:nth-child(4){grid-column:5/9;transform:rotate(-2deg);margin-top:22px}
+.debuts figure:nth-child(5){grid-column:9/13;transform:rotate(1deg)}
+
+.arrivee{background:var(--ardoise);color:var(--feuille);padding:96px 24px 40px;text-align:center;position:relative;z-index:1}
+.arrivee h2{margin-bottom:16px}
+.arrivee .main{color:var(--jaune);font-size:30px}
+.arrivee a{color:var(--feuille)}
+.arrivee a.bouton{color:var(--encre)}
+.arrivee .actions{justify-content:center}
+.pied{margin-top:80px;font-size:14px;display:flex;gap:20px;justify-content:center}
+
+@media(max-width:1180px) and (min-width:761px){.page{margin:0 110px}}
+@media(max-width:760px){
+:root{--col:1fr}
+body{font-size:17px}
+h2{font-size:36px}h3{font-size:24px}
+.page{padding:0 16px 0 46px}
+.couverture{grid-template-columns:1fr;gap:28px;padding:28px 0 40px}
+.moi{justify-self:center;max-width:220px;grid-row:1;margin-top:20px}
+.ici{right:4px;top:14px}
+h1{font-size:36px}h1 .avant{font-size:24px}
+.etape{padding:44px 0 56px}
+.balise,.droite .balise{left:-42px;right:auto;top:46px;width:32px;height:32px;border-width:2px}
+.balise::before{width:17px;height:6px}
+.duo,.large,.petits,.agent{grid-template-columns:1fr;gap:28px}
+.petits{margin-top:56px;gap:40px}
+.petit{grid-template-columns:96px 1fr;gap:16px}
+.tel{border-width:5px;border-radius:18px}
+.fiche.pose{width:94%;margin-top:-24px;padding:18px}
+.clients,.debuts{display:flex;flex-direction:column}
+.c2,.c4{margin-top:0}
+.regles{padding:28px 20px}.regles ol{columns:1}
+.debuts figure:nth-child(n){margin-top:0}
+.arrivee{padding-top:64px}
+}
+</style>
+</head>
+<body>
+<svg id="trace" aria-hidden="true"><path fill="none" stroke="#23241f" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/></svg>
+
+<div class="page">
+
+<header class="couverture">
+  <span class="ici main">vous êtes ici ↓</span>
+  <div>
+    <p class="nom">Valentin Coutry · carnet de route</p>
+    <h1><span class="avant">Avant, j'organisais des jeux de piste pour des jeunes.</span>Aujourd'hui, je mène <span class="sur">une équipe d'IA.</span></h1>
+    <div class="actions">
+      <a class="bouton" href="https://atelier-connecte.github.io/Atelier-Connect-/">Demander un devis</a>
+      <a href="https://www.linkedin.com/in/valentin-coutry-ab1ba41a9/">LinkedIn</a>
+    </div>
+  </div>
+  <figure class="photo scotch d moi">
+    <img src="../assets/kinder.png" alt="Portrait illustré de Valentin, capuche et sac à dos">
+    <figcaption>Keamder, sac sur le dos.</figcaption>
+  </figure>
+</header>
+
+<section class="etape souvenir">
+  <span class="balise"></span>
+  <span class="repere main">le point de départ</span>
+  <div class="duo large" style="margin-top:12px">
+    <p class="recit">Avec les jeunes du centre socio-culturel Gilbert Jansem, à Marly, on a monté une chasse au trésor : des énigmes dans la ville, des QR codes, et la descendance d'un dragon à retrouver.</p>
+    <figure class="photo scotch g"><img src="../assets/la_legende_du_graoully.PNG" alt="Page d'accueil de la chasse au trésor La légende du Graoully"><figcaption>Le site de « La légende du Graoully ».</figcaption></figure>
+  </div>
+</section>
+
+<section class="etape droite">
+  <span class="balise"></span>
+  <span class="repere main">première halte</span>
+  <h2>Pour moi</h2>
+  <div class="duo" style="margin-top:32px">
+    <div>
+      <h3>Vault Watch</h3>
+      <p>Je voulais remplacer TVShowTime pour suivre mes films et séries.</p>
+      <p class="etat"><span class="point"></span>Sur le Play Store depuis septembre 2026</p>
+    </div>
+    <div class="eventail">
+      <div class="tel"><img src="../assets/projects/vault-watch-3.png" alt="Vault Watch, mes listes"></div>
+      <div class="tel"><img src="../assets/projects/vault-watch.png" alt="Vault Watch, quoi regarder ce soir"></div>
+      <div class="tel"><img src="../assets/projects/vault-watch-2.png" alt="Vault Watch, suivi d'une série"></div>
+    </div>
+  </div>
+  <div class="petits">
+    <article class="petit">
+      <div class="tel g"><img src="../assets/projects/vault-read.png" alt="Vault Read, bibliothèque"></div>
+      <div><h3>Vault Read</h3><p>La même famille, pour mes lectures : bibliothèque, progression, tomes.</p><p class="etat">En phase de test</p></div>
+    </article>
+    <article class="petit">
+      <div class="tel d"><img src="../assets/projects/flashcard-memory.png" alt="FlashCard Memory"></div>
+      <div><h3>FlashCard Memory</h3><p>Des cartes à réviser, importées d'un tableur, avec les réussites carte par carte.</p><p class="etat"><span class="point"></span>En ligne</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="etape">
+  <span class="balise"></span>
+  <span class="repere main">deuxième halte</span>
+  <h2>Pour un club</h2>
+  <figure class="photo plein"><img src="../assets/projects/ultimate-frisbee-manager.png" alt="Ultimate Frisbee Manager, écran de connexion"></figure>
+  <div class="fiche pose">
+    <h3>Ultimate Frisbee Manager</h3>
+    <p>Un outil pour préparer les séances d'ultimate : exercices, entraînements, matchs. <span class="sur">Une dizaine de personnes l'utilisent.</span></p>
+    <p class="etat"><span class="point"></span>En ligne <a href="https://ultimate-frisbee-manager.vercel.app">Voir l'application</a></p>
+  </div>
+</section>
+
+<section class="etape droite">
+  <span class="balise"></span>
+  <span class="repere main">troisième halte</span>
+  <h2>Pour jouer</h2>
+  <div class="duo" style="margin-top:36px;grid-template-columns:var(--col)">
+    <div class="tel g" style="max-width:240px;justify-self:center"><img src="../assets/paper-clip-2.jpg" alt="ClipFactory Empire, écran de production"></div>
+    <div>
+      <h3>ClipFactory Empire</h3>
+      <p>Un jeu : une machine, des trombones, un empire à bâtir.</p>
+      <p class="etat"><span class="point"></span>Sur le Play Store depuis avril 2025 <a href="https://play.google.com/store/apps/details?id=com.kinder2149.paperclip2">Voir</a></p>
+      <figure class="photo d" style="margin-top:40px"><img src="../assets/projects/escape-room.png" alt="Escape room en vue à la première personne"><figcaption>Morceaux de clé : 0 / 2…</figcaption></figure>
+      <h3 style="margin-top:22px">Escape room</h3>
+      <p>Un jeu d'évasion en vue subjective, avec un ennemi et des objectifs à enchaîner. Mon projet Godot le plus abouti.</p>
+    </div>
+  </div>
+</section>
+
+<section class="etape">
+  <span class="balise"></span>
+  <span class="repere main">quatrième halte</span>
+  <h2>Pour des clients</h2>
+  <div class="clients">
+    <article class="c1"><figure class="photo g"><img src="../assets/oppi.PNG" alt="Boutique OPPI"></figure><h3>OPPI</h3><p>La boutique en ligne d'une marque de jouets, réalisée en mission pour une agence. <a href="https://oppitoys.com">Voir la boutique</a></p></article>
+    <article class="c2"><figure class="photo d"><img src="../assets/subteal.PNG" alt="Boutique Subteal"></figure><h3>Subteal</h3><p>Une boutique en ligne, elle aussi en mission pour une agence. <a href="https://subteal.fr/">Voir la boutique</a></p></article>
+    <article class="c3"><figure class="photo d"><img src="../assets/projects/restaurant-pointe-de-reve.png" alt="Site Restaurant Pointe de Rêve"></figure><h3>Pointe de Rêve</h3><p>Site de démonstration pour un restaurant, avec un espace réservé au gérant.</p></article>
+    <article class="c4"><figure class="photo g"><img src="../assets/projects/tourbillon-de-la-vigne.png" alt="Site Le Tourbillon de la Vigne"></figure><h3>Le Tourbillon de la Vigne</h3><p>Site de démonstration pour un restaurant, pour aller à la rencontre de clients. <a href="https://atelier-connecte.github.io/tourbillion_de_la_vigne/">Voir le site</a></p></article>
+  </div>
+</section>
+
+<section class="etape droite">
+  <span class="balise"></span>
+  <span class="repere main">cinquième halte</span>
+  <h2>Pour mon équipe d'IA</h2>
+  <div class="agents">
+    <article class="agent">
+      <div><h3>Hermès</h3><p>Mon équipe d'agents spécialistes, qui tourne sur mon propre serveur.</p></div>
+      <figure class="photo"><img src="../assets/projects/hermes.png" alt="Les agents Hermès : Technique, Chef, Recherche, Secrétaire, Notion, Instagram"></figure>
+    </article>
+    <article class="agent">
+      <div><h3>Big Bertha</h3><p>Elle choisit qui répond, puis assemble la réponse, en s'appuyant sur une base de connaissances.</p><p class="main" style="margin-top:10px">14 jours simulés, 0 échec.</p></div>
+      <figure class="photo g"><img src="../assets/projects/big-bertha.png" alt="Interface de Big Bertha"></figure>
+    </article>
+    <article class="agent">
+      <div><h3>Brain</h3><p>Quatre agents qui transforment une idée floue en consigne prête à exécuter.</p><p class="main" style="margin-top:10px">32 vraies missions en première version.</p><p><a href="https://github.com/Kinder2149/Brain">Voir le code</a></p></div>
+      <figure class="photo d"><img src="../assets/projects/brain.png" alt="Dépôt du projet Brain"></figure>
+    </article>
+  </div>
+</section>
+
+<section class="etape">
+  <span class="balise"></span>
+  <span class="repere main">avant de repartir</span>
+  <h2>Les règles du jeu</h2>
+  <div class="regles">
+    <ol>
+      <li>Chaque projet a sa fiche.</li>
+      <li>La règle de réussite s'écrit avant de commencer.</li>
+      <li>La même méthode sur tous les projets, écrite et gardée à jour.</li>
+      <li>L'IA code, je dirige et je tranche.</li>
+      <li>Je vérifie à chaque étape.</li>
+      <li>Quand un projet grossit, on dessine sa carte.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="etape droite">
+  <span class="balise"></span>
+  <span class="repere main">retour sur les premières traces</span>
+  <h2>Les débuts</h2>
+  <p style="margin-top:16px;max-width:640px">Avant les agents IA, j'ai monté des dizaines de petits sites pour les événements que j'organisais comme référent jeunesse (jeux de piste, séjours, nouvelles aux familles), puis mes premières missions indépendantes sur Shopify.</p>
+  <div class="debuts">
+    <figure class="photo scotch"><img src="../assets/enquete_multivers.PNG" alt="Site Enquête dans le Multivers"><figcaption>Enquête dans le Multivers</figcaption></figure>
+    <figure class="photo scotch"><img src="../assets/mythology_escape.PNG" alt="Site Mythologie Escape"><figcaption>Mythologie Escape</figcaption></figure>
+    <figure class="photo"><img src="../assets/jeux_olympique.PNG" alt="Site des Jeux olympiques de Marly"><figcaption>Les Jeux olympiques de Marly</figcaption></figure>
+    <figure class="photo"><img src="../assets/csc.PNG" alt="Site du CSC Gilbert Jansem"><figcaption>CSC Gilbert Jansem</figcaption></figure>
+    <figure class="photo"><img src="../assets/la_legende_du_graoully.PNG" alt="Site La légende du Graoully"><figcaption>La légende du Graoully</figcaption></figure>
+  </div>
+</section>
+
+</div>
+
+<footer class="arrivee">
+  <p class="main">arrivée</p>
+  <h2>On fait la suite ensemble ?</h2>
+  <p>Un site, une application, une équipe d'agents : écrivez-moi.</p>
+  <div class="actions">
+    <a class="bouton" href="https://atelier-connecte.github.io/Atelier-Connect-/">Demander un devis</a>
+    <a href="https://www.linkedin.com/in/valentin-coutry-ab1ba41a9/">LinkedIn</a>
+  </div>
+  <p class="pied"><a href="../confidentialite.html">Confidentialité</a><a href="../conditions.html">Conditions</a></p>
+</footer>
+
+<script>
+// Le tracé : descend dans la marge de chaque étape, puis traverse entre deux étapes.
+function tracer(){
+  const svg=document.getElementById('trace'), tel=innerWidth<=760;
+  svg.setAttribute('width',document.documentElement.clientWidth);
+  svg.setAttribute('height',0);
+  const pts=[...document.querySelectorAll('.balise')].map(b=>{const r=b.getBoundingClientRect();
+    return {x:r.left+r.width/2,y:r.top+scrollY+r.height/2,fin:b.parentElement.getBoundingClientRect().bottom+scrollY-70}});
+  const moi=document.querySelector('.ici').getBoundingClientRect();
+  let d=tel?`M${pts[0].x} ${pts[0].y}`:`M${moi.left} ${moi.bottom+scrollY}`;
+  if(!tel) d+=`C${moi.left} ${pts[0].y-20},${pts[0].x} ${pts[0].y-200},${pts[0].x} ${pts[0].y}`;
+  pts.forEach((p,i)=>{
+    const s=tel?7:22, fin=Math.max(p.fin,p.y+80), h=(fin-p.y)/3;
+    d+=`C${p.x-s} ${p.y+h},${p.x+s} ${p.y+2*h},${p.x} ${fin}`;
+    const n=pts[i+1];
+    if(n) d+=`C${p.x} ${fin+130},${n.x} ${n.y-130},${n.x} ${n.y}`;
+  });
+  const bas=document.querySelector('.arrivee').offsetTop;
+  svg.setAttribute('height',bas);
+  svg.querySelector('path').setAttribute('d',d);
+}
+addEventListener('load',()=>{tracer();document.fonts.ready.then(tracer)});
+addEventListener('resize',tracer);
+</script>
+</body>
+</html>
