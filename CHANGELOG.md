@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-13 — Mission « Charte de design du portfolio » : Plan prêt
+
+- Profil Vitrine et charte en six lignes figés (PROJET_CONTEXTE, section 6). Plan en 8 étapes, critères C1 à C8 et textes validés par Kinder (docs/MISSION_CHARTE_DESIGN.md). Code du site inchangé.
+
 ## 2026-12-05 — Pages publiques de TaskNow't (accueil et confidentialité) ajoutées sous /tasknowt/, textes et adresse validés par Kinder
 
 ## 2026-11-24 — Pages Confidentialité et Conditions ajoutées (prérequis de la publication du projet Google Hermes Secretaire)
