@@ -5,11 +5,11 @@
 > Si une demande sort de ce cadre : poser UNE question avant d'agir.
 
 **Famille** : Perso
-**Dernière mise à jour** : 2026-12-13
+**Dernière mise à jour** : 2026-12-16
 
 ---
 
-## STATUT — fait foi pour les statuts (lu par Pilotage et par le tableau de mission)
+## STATUT — fait foi pour les statuts (lu par Pilotage)
 
 ```
 STATUT DU PROJET : En production
@@ -88,14 +88,14 @@ portofolio/
 ## 4. FONCTIONNALITÉS
 
 **✅ Stables**
-- Page portfolio avec sections (sites internet, jeu Android)
-- Présentation "ClipFactory Empire"
+- Page en carnet de route, en sections : Pour moi (Vault Watch, FlashCard Memory, Vie en jeu, Vault Read) · Pour les associations et les miens (Ultimate Frisbee Manager, Le Comptoir, Repas en famille) · Pour jouer (ClipFactory Empire, Escape room) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Pour mon équipe d'IA (Hermès, Pilotage) · règles du jeu, débuts, contact (relevé dans `index.html` le 2026-12-16)
+- Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
-- (aucune, projet semble terminé — "Final version 1.17")
+- Mission « Le carnet de route » : en attente du test de Kinder (voir bloc STATUT)
 
 **❌ Bugs connus**
-- Aucun constaté (pas de test fonctionnel dans cet audit doc-only)
+- Captures Ultimate Frisbee, FlashCard et Escape room à refaire ; Repas en famille sans capture (voir bloc STATUT)
 
 **🔒 Hors scope**
 - (non documenté)
@@ -176,7 +176,7 @@ La charte, le plan, les critères (dont le critère de fin) et les phrases de `d
 
 1. ~~Confirmer avec Kinder si ce portfolio est toujours d'actualité~~ — **Résolu 2026-09-07** : toujours d'actualité, remis à jour pour envoi en production.
 2. ~~`PROFIL_DEVELOPPEUR_KEAMDER.md` fait doublon avec le profil Kinder global tenu par Claude Code (`~/.claude/projects/V--DEV/memory/user_kinder.md`) — à archiver ici~~ — **Fait 2026-11-06** : archivé dans `_archives/` (commit 7dc0ab2).
-3. Pas de `CHANGELOG.md` — dispensable vu la taille du projet, l'historique des commits git suffit.
+3. ~~Pas de `CHANGELOG.md`~~ — **Périmé, constaté le 2026-12-16** : `CHANGELOG.md` existe et est tenu.
 4. ~~Vault Read n'a pas de vraie capture d'écran~~ — **Périmé, constaté le 2026-11-06** : `assets/projects/vault-read.png` est une vraie capture de l'écran Bibliothèque (ajoutée le 2026-09-08, commit 12a447b) et la carte l'utilise déjà (`script.js`). Une capture plus fidèle (1080×1920, plus de données) reste une amélioration possible, non retenue ici.
 
 ### Plan de la mission « Capture de Vault Read et rangement du doublon » (2026-11-06) — validé par Kinder le 2026-11-06
@@ -194,15 +194,3 @@ Critère de fin de mission : voir section 6, décision du 2026-11-06.
 
 4. **Étape 4 — Clôture** *(dernière étape du plan)*
    *Critère :* vérification finale par une autre IA, sur Sonnet, dans une conversation neuve : le critère de fin de mission est constaté à l'écran ; PROJET_CONTEXTE et CHANGELOG sont à jour ; la branche de travail est envoyée en ligne, sans fusion dans la branche principale.
-
-
-### Sorti du bloc STATUT le 2026-12-12
-
-Ancien bloc conservé mot pour mot (missions closes ou en attente, étapes, idées et notes qui ne tiennent pas dans le nouveau bloc) :
-
-```
-STATUT DU PROJET : En production
-MISSION : Remise à jour pour la mise en production (2026-09-07) — Close
-IDÉES PARQUÉES :
-  (aucune)
-```
