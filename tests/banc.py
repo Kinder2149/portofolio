@@ -68,7 +68,7 @@ PROJETS = {"Vault Watch", "FlashCard Memory", "Vie en jeu", "Vault Read", "Ultim
            "Le Comptoir", "Repas en famille", "ClipFactory Empire", "Escape room", "OPPI", "Subteal",
            "Pointe de Rêve", "Le Tourbillon de la Vigne", "Hermès", "Pilotage"}
 LIENS = {
-    "https://atelier-connecte.github.io/Atelier-Connect-/",
+    "https://atelier-connecte.keamder.com",
     "https://www.linkedin.com/in/valentin-coutry-ab1ba41a9/",
     "https://ultimate-frisbee-manager.vercel.app",
     "https://play.google.com/store/apps/details?id=com.kinder2149.paperclip2",
@@ -132,6 +132,25 @@ def liens_projets(page, largeur):
         bloc = " ".join(page.locator(f'[data-projet="{nom}"] .tampon').first.text_content().split())
         if "Play Store" not in bloc:
             d.append(f"{nom} non annoncé sur le Play Store")
+    return d
+
+
+_ADRESSES_VUES = {}
+
+
+@controle("adresses en ligne : chaque lien externe répond", ["accueil-entier"])
+def adresses(page, largeur):
+    import urllib.request
+    d = []
+    for url in sorted(h for h in LIENS if h.startswith("https://") and "linkedin.com" not in h)  # LinkedIn refuse les robots (999):
+        if url not in _ADRESSES_VUES:
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (banc portfolio)"})
+                _ADRESSES_VUES[url] = urllib.request.urlopen(req, timeout=20).status
+            except Exception as e:
+                _ADRESSES_VUES[url] = getattr(e, "code", str(e))
+        if _ADRESSES_VUES[url] != 200:
+            d.append(f"{url} répond {_ADRESSES_VUES[url]}")
     return d
 
 

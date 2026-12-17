@@ -1,5 +1,11 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-17 — Mission « Mise à jour du contenu » (branche mission-mise-a-jour-contenu, non fusionnée)
+
+- Statuts et textes alignés sur les fiches : Vie en jeu « En pause » (adresse web morte, point vert retiré), Vault Read « En test fermé sur le Play Store, en pause » (texte et technologies corrigés), Le Comptoir « En test fermé, en pause », Escape room (manoir, porte rouge, deux rôdeurs). Les deux boutons « Demander un devis » mènent à atelier-connecte.keamder.com.
+- Banc : contrôle des adresses en ligne ajouté (LinkedIn exclu, il refuse les robots), vert. Design inchangé.
+- Non fait : captures, légende de l’image Hermès (à confirmer par Kinder).
+
 ## 2026-12-13 — Mission « Le carnet de route » : mis en ligne (accord de Kinder), en attente de son test
 
 - Nouvelle page en carnet de route (paysage par halte, sentier, photos, tampons), polices contenues dans le site, pages Confidentialité et Conditions au même habit (la mention Google Fonts, devenue fausse, est retirée).

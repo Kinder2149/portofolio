@@ -27,11 +27,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     title: 'Vault Read',
-                    pitch: "Suivi personnel de lecture, second projet de la même famille que Vault Watch : bibliothèque, progression, cycles/tomes, catalogue croisé Google Books / Open Library. 100% local et hors-serveur, empaqueté en application Android.",
-                    stack: ['React', 'Capacitor', 'SQLite embarqué', 'Google Books API', 'Open Library'],
+                    pitch: "Suivi personnel de lecture, second projet de la même famille que Vault Watch : bibliothèque, progression, cycles et tomes. La bibliothèque reste sur le téléphone ; seuls les titres cherchés partent vers des catalogues (Google Books, Open Library, BnF, plus mon service Vault Books).",
+                    stack: ['React', 'Capacitor', 'SQLite embarqué', 'Google Books API', 'Open Library', 'BnF'],
                     result: null,
                     role: null,
-                    status: 'En phase de test',
+                    status: 'En test fermé sur le Play Store depuis septembre 2026, en pause',
                     image: 'projects/vault-read.png',
                     link: null
                 },
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     title: 'Escape room',
-                    pitch: "Un jeu d’évasion en vue FPS avec IA ennemie et une chaîne d’objectifs scriptée.",
+                    pitch: "Un jeu d’évasion en vue première personne : dans un manoir, remonter une chaîne d’objets jusqu’à la porte rouge, en évitant deux rôdeurs.",
                     stack: ['Godot 4'],
                     result: null,
                     role: null,
@@ -115,13 +115,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     title: 'Vie en jeu',
                     image: 'projects/vie-en-jeu.png',
                     pitch: 'La vie réelle transformée en jeu, avec de l’XP.',
-                    status: 'En ligne'
+                    status: 'En pause'
                 },
                 {
                     title: 'Le Comptoir',
                     image: 'projects/le-comptoir.png',
                     pitch: 'Une caisse pour les buvettes d’association.',
-                    status: 'En test fermé'
+                    status: 'En test fermé depuis octobre 2026, en pause'
                 },
                 {
                     title: 'Repas en famille',
