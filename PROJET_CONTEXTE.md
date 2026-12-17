@@ -13,11 +13,11 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Mise à jour du contenu — En chantier (étapes 1 et 2 faites, vérification finale à lancer) ; « Le carnet de route » reste en attente du test de Kinder (en ligne depuis le 2026-12-13)
+MISSION : Mise à jour du contenu — Vérifiée, en attente de ton accord de fusion ; « Le carnet de route » reste en attente du test de Kinder (en ligne depuis le 2026-12-13)
 REPRISE
   Fait : statuts et textes alignés sur les fiches du 2026-12-16 (Vie en jeu, Vault Read, Le Comptoir, Escape room, lien Atelier Connecté), contrôle des adresses ajouté au banc, banc vert
-  Reste : vérification finale par une session neuve ; accord écrit de Kinder pour fusionner ; test de Kinder sur keamder.com ; captures Ultimate Frisbee, FlashCard, Escape room à refaire et Repas en famille à faire ; légende de l’image Hermès (« Chef » retiré de l’équipe, nombre d’agents à confirmer)
-  Prochaine action : vérification finale, puis Kinder valide la fusion
+  Reste : accord écrit de Kinder pour fusionner ; test de Kinder sur keamder.com ; captures Ultimate Frisbee, FlashCard, Escape room à refaire et Repas en famille à faire ; légende de l’image Hermès (« Chef » retiré de l’équipe, nombre d’agents à confirmer)
+  Prochaine action : Kinder donne (ou non) son accord écrit de fusion ; vérification finale faite le 2026-12-17, 8 critères sur 8
   Branche : mission-mise-a-jour-contenu (non fusionnée), dépôt Kinder2149/portofolio
   Date : 2026-12-17
 SERVICES : section 2
