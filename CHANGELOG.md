@@ -1,12 +1,14 @@
 # CHANGELOG — Portfolio Keamder
 
-## 2026-12-17 — Retrait de Repas en famille et captures refaites (branche mission-retrait-repas-famille, non fusionnée)
+## 2026-12-17 — Test de Kinder : validé (« Je valide »), mission close; « Le carnet de route » validé avec elle
+
+## 2026-12-17 — Retrait de Repas en famille et captures refaites (fusionnée dans master, 16d516f, accord écrit de Kinder)
 
 - Repas en famille retiré du site (décision de Kinder) ; Le Comptoir mis en page seul.
 - Captures refaites : Ultimate Frisbee Manager (tableau de bord de l’espace Ulti Coach), FlashCard Memory (écran de jeu, 4 cartes de démonstration, construit après mise à jour de Gradle dans le projet FlashCard, branche maj-gradle), Escape room (salle du manoir).
 - Légende de l’image Hermès : Technique, Recherche, Secrétaire, Notion, Instagram (sans « Chef »). Texte alternatif de la capture Ultimate Frisbee corrigé.
 - Banc d’essai réparé (erreur de syntaxe ligne 145 de tests/banc.py), vert. Vérification finale : tous les points satisfaits.
-- À refaire si Kinder le demande : capture Ultimate Frisbee (curseur visible, menu coupé à droite). Fusion en attente de l’accord écrit de Kinder.
+- À refaire si Kinder le demande : capture Ultimate Frisbee (curseur visible, menu coupé à droite). Fusion faite le 2026-12-17.
 
 ## 2026-12-17 — Mission « Mise à jour du contenu » (fusionnée dans master avec l’accord écrit de Kinder, 2026-12-17 ; vérification finale 8 critères sur 8)
 

@@ -5,7 +5,7 @@
 > Si une demande sort de ce cadre : poser UNE question avant d'agir.
 
 **Famille** : Perso
-**Dernière mise à jour** : 2026-12-16
+**Dernière mise à jour** : 2026-12-17
 
 ---
 
@@ -13,18 +13,12 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Mise à jour du contenu — Fusionnée et en ligne le 2026-12-17 (accord écrit de Kinder), en attente de ton test ; « Le carnet de route » reste en attente du test de Kinder (en ligne depuis le 2026-12-13)
+MISSION : aucune active — « Mise à jour du contenu » et « Le carnet de route » validées par Kinder après son test sur keamder.com (2026-12-17, « Je valide »), closes
 REPRISE
-  Fait : mise à jour du contenu fusionnée et en ligne (2026-12-17) ; Repas en famille retiré du site et Le Comptoir mis en page seul, banc vert, envoyé sur la branche mission-retrait-repas-famille (fusionnée dans master le 2026-12-17, accord écrit de Kinder) ; capture FlashCard tentée par une sous-conversation Haiku le 2026-12-17 : ÉCHEC, aucune image (Gradle 8.14.0 trop ancien pour la version de Flutter du poste, et l'APK de septembre ne s'installe pas : stockage de l'émulateur Medium_Phone_API_36.1 plein ; fichiers du projet FlashCard remis à l'état git, reste android/build/ non suivi)
-  Reste : test de Kinder sur keamder.com ; en option, capture Ultimate Frisbee à refaire (curseur visible, menu coupé) ; /exercices d'Ultimate Frisbee Manager reste vide (anomalie de l'application)
-  Fait le 2026-12-17 (suite) : capture Ultimate Frisbee refaite (tableau de bord de l'espace Ulti Coach, lecteur : 89 exercices, 61 entraînements, 86 échauffements, 44 situations ; 1280×800) et enregistrée en assets/projects/ultimate-frisbee-manager.png ; la page /exercices reste vide (« Aucun exercice ») : anomalie de l'application, non traitée ; le curseur de souris est visible sur l'image et le menu est coupé à droite : à refaire si Kinder le demande
-  Fait le 2026-12-17 (FlashCard) : Gradle mis à jour dans FlashCard_Memory (Gradle 9.5.0, AGP 9.3.1, Kotlin intégré, SDK 36 imposé aux extensions), build debug et release réussis, branche maj-gradle envoyée (non fusionnée, accord de Kinder requis) ; capture assets/projects/flashcard-memory.png refaite (écran de jeu « Carte 1 / 4 », 4 cartes de démonstration chat/maison/pomme/livre, 1080×2400) depuis l'APK de production sur l'émulateur Medium_Phone_API_36.1 (l'APK de débogage est trop lourd pour son stockage)
-  Fait le 2026-12-17 (Escape room) : capture refaite par une sous-conversation Haiku (salle du manoir, 1280×800, commit bdd6eb7 envoyé), relue et validée
-  Fait le 2026-12-17 (Hermès) : légende de l'image (texte alternatif dans index.html) sans « Chef » : Technique, Recherche, Secrétaire, Notion, Instagram (choix de Kinder : les agents qui ont une icône) ; banc d'essai réparé (erreur de syntaxe sur un commentaire, ligne 145 de tests/banc.py) et vert
-  Vérification finale (2026-12-17, session neuve) : tous les points satisfaits ; CHANGELOG et texte alternatif d'Ultimate Frisbee corrigés ensuite
-  Fusion faite le 2026-12-17 (accord écrit de Kinder, commit 16d516f), branche mission-retrait-repas-famille supprimée ; maj-gradle de FlashCard_Memory fusionnée aussi (commit 373dc69, accord de Kinder)
-  Prochaine action : test de Kinder sur keamder.com (retrait de Repas en famille, trois captures, légende Hermès) ; en option, refaire la capture Ultimate Frisbee (curseur visible, menu coupé)
-  Branche : master, à jour (mission-retrait-repas-famille fusionnée puis supprimée)
+  Fait : retrait de Repas en famille, trois captures refaites, légende Hermès sans « Chef », fusionnés dans master (16d516f) et en ligne ; test de Kinder validé le 2026-12-17
+  Reste : en option, refaire la capture Ultimate Frisbee (curseur visible, menu coupé à droite) ; /exercices d'Ultimate Frisbee Manager reste vide, anomalie de l'application, hors portfolio
+  Prochaine action : aucune ; attendre la prochaine mission décidée par Kinder
+  Branche : master à jour, aucune autre branche de travail
   Date : 2026-12-17
 SERVICES : section 2
 IDÉES PARQUÉES :
@@ -98,10 +92,10 @@ portofolio/
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
-- Mission « Le carnet de route » : en attente du test de Kinder (voir bloc STATUT)
+- Rien en cours ; « Le carnet de route » validé par Kinder le 2026-12-17
 
 **❌ Bugs connus**
-- Captures Ultimate Frisbee, FlashCard et Escape room à refaire (voir bloc STATUT)
+- Aucun bloquant ; capture Ultimate Frisbee à refaire en option (voir bloc STATUT)
 
 **🔒 Hors scope**
 - (non documenté)
