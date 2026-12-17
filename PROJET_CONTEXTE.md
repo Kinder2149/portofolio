@@ -16,7 +16,7 @@ STATUT DU PROJET : En production
 MISSION : Mise à jour du contenu — Fusionnée et en ligne le 2026-12-17 (accord écrit de Kinder), en attente de ton test ; « Le carnet de route » reste en attente du test de Kinder (en ligne depuis le 2026-12-13)
 REPRISE
   Fait : statuts et textes alignés sur les fiches du 2026-12-16 (Vie en jeu, Vault Read, Le Comptoir, Escape room, lien Atelier Connecté), contrôle des adresses ajouté au banc, banc vert
-  Reste : test de Kinder sur keamder.com ; captures Ultimate Frisbee, FlashCard, Escape room à refaire et Repas en famille à faire ; légende de l’image Hermès (« Chef » retiré de l’équipe, nombre d’agents à confirmer)
+  Reste : test de Kinder sur keamder.com ; captures Ultimate Frisbee, FlashCard, Escape room à refaire ; légende de l’image Hermès (« Chef » retiré de l’équipe, nombre d’agents à confirmer)
   Prochaine action : Kinder teste keamder.com (statuts et liens corrigés) et valide
   Branche : master (fusion du 2026-12-17), dépôt Kinder2149/portofolio
   Date : 2026-12-17
@@ -88,14 +88,14 @@ portofolio/
 ## 4. FONCTIONNALITÉS
 
 **✅ Stables**
-- Page en carnet de route, en sections : Pour moi (Vault Watch, FlashCard Memory, Vie en jeu, Vault Read) · Pour les associations et les miens (Ultimate Frisbee Manager, Le Comptoir, Repas en famille) · Pour jouer (ClipFactory Empire, Escape room) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Pour mon équipe d'IA (Hermès, Pilotage) · règles du jeu, débuts, contact (relevé dans `index.html` le 2026-12-16)
+- Page en carnet de route, en sections : Pour moi (Vault Watch, FlashCard Memory, Vie en jeu, Vault Read) · Pour les associations et les miens (Ultimate Frisbee Manager, Le Comptoir ; Repas en famille retiré du site le 2026-12-17, décision de Kinder) · Pour jouer (ClipFactory Empire, Escape room) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Pour mon équipe d'IA (Hermès, Pilotage) · règles du jeu, débuts, contact (relevé dans `index.html` le 2026-12-16)
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
 - Mission « Le carnet de route » : en attente du test de Kinder (voir bloc STATUT)
 
 **❌ Bugs connus**
-- Captures Ultimate Frisbee, FlashCard et Escape room à refaire ; Repas en famille sans capture (voir bloc STATUT)
+- Captures Ultimate Frisbee, FlashCard et Escape room à refaire (voir bloc STATUT)
 
 **🔒 Hors scope**
 - (non documenté)

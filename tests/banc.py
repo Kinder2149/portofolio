@@ -65,7 +65,7 @@ def controle(nom, ecrans):
 PAGES_SITE = ["accueil", "accueil-entier", "fenetre-projet", "fiche-contact"]
 TOUTES = PAGES_SITE + ["confidentialite", "conditions"]
 PROJETS = {"Vault Watch", "FlashCard Memory", "Vie en jeu", "Vault Read", "Ultimate Frisbee Manager",
-           "Le Comptoir", "Repas en famille", "ClipFactory Empire", "Escape room", "OPPI", "Subteal",
+           "Le Comptoir", "ClipFactory Empire", "Escape room", "OPPI", "Subteal",
            "Pointe de Rêve", "Le Tourbillon de la Vigne", "Hermès", "Pilotage"}
 LIENS = {
     "https://atelier-connecte.keamder.com",

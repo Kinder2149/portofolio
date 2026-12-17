@@ -124,11 +124,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     status: 'En test fermé depuis octobre 2026, en pause'
                 },
                 {
-                    title: 'Repas en famille',
-                    pitch: 'Organiser les repas d’un événement.',
-                    status: 'En ligne'
-                },
-                {
                     title: 'Pilotage',
                     image: 'projects/pilotage.png',
                     pitch: 'Un de mes outils de travail.'
