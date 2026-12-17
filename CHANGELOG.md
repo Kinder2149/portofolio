@@ -1,10 +1,18 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-17 — Retrait de Repas en famille et captures refaites (branche mission-retrait-repas-famille, non fusionnée)
+
+- Repas en famille retiré du site (décision de Kinder) ; Le Comptoir mis en page seul.
+- Captures refaites : Ultimate Frisbee Manager (tableau de bord de l’espace Ulti Coach), FlashCard Memory (écran de jeu, 4 cartes de démonstration, construit après mise à jour de Gradle dans le projet FlashCard, branche maj-gradle), Escape room (salle du manoir).
+- Légende de l’image Hermès : Technique, Recherche, Secrétaire, Notion, Instagram (sans « Chef »). Texte alternatif de la capture Ultimate Frisbee corrigé.
+- Banc d’essai réparé (erreur de syntaxe ligne 145 de tests/banc.py), vert. Vérification finale : tous les points satisfaits.
+- À refaire si Kinder le demande : capture Ultimate Frisbee (curseur visible, menu coupé à droite). Fusion en attente de l’accord écrit de Kinder.
+
 ## 2026-12-17 — Mission « Mise à jour du contenu » (fusionnée dans master avec l’accord écrit de Kinder, 2026-12-17 ; vérification finale 8 critères sur 8)
 
 - Statuts et textes alignés sur les fiches : Vie en jeu « En pause » (adresse web morte, point vert retiré), Vault Read « En test fermé sur le Play Store, en pause » (texte et technologies corrigés), Le Comptoir « En test fermé, en pause », Escape room (manoir, porte rouge, deux rôdeurs). Les deux boutons « Demander un devis » mènent à atelier-connecte.keamder.com.
 - Banc : contrôle des adresses en ligne ajouté (LinkedIn exclu, il refuse les robots), vert. Design inchangé.
-- Non fait : captures, légende de l’image Hermès (à confirmer par Kinder).
+- Non fait ici (fait ensuite, voir l’entrée au-dessus) : captures, légende de l’image Hermès.
 
 ## 2026-12-13 — Mission « Le carnet de route » : mis en ligne (accord de Kinder), en attente de son test
 

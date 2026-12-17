@@ -65,7 +65,7 @@ def controle(nom, ecrans):
 PAGES_SITE = ["accueil", "accueil-entier", "fenetre-projet", "fiche-contact"]
 TOUTES = PAGES_SITE + ["confidentialite", "conditions"]
 PROJETS = {"Vault Watch", "FlashCard Memory", "Vie en jeu", "Vault Read", "Ultimate Frisbee Manager",
-           "Le Comptoir", "Repas en famille", "ClipFactory Empire", "Escape room", "OPPI", "Subteal",
+           "Le Comptoir", "ClipFactory Empire", "Escape room", "OPPI", "Subteal",
            "Pointe de Rêve", "Le Tourbillon de la Vigne", "Hermès", "Pilotage"}
 LIENS = {
     "https://atelier-connecte.keamder.com",
@@ -142,7 +142,7 @@ _ADRESSES_VUES = {}
 def adresses(page, largeur):
     import urllib.request
     d = []
-    for url in sorted(h for h in LIENS if h.startswith("https://") and "linkedin.com" not in h)  # LinkedIn refuse les robots (999):
+    for url in sorted(h for h in LIENS if h.startswith("https://") and "linkedin.com" not in h):  # LinkedIn refuse les robots (999)
         if url not in _ADRESSES_VUES:
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (banc portfolio)"})

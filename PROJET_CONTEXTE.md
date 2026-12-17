@@ -15,10 +15,15 @@
 STATUT DU PROJET : En production
 MISSION : Mise à jour du contenu — Fusionnée et en ligne le 2026-12-17 (accord écrit de Kinder), en attente de ton test ; « Le carnet de route » reste en attente du test de Kinder (en ligne depuis le 2026-12-13)
 REPRISE
-  Fait : statuts et textes alignés sur les fiches du 2026-12-16 (Vie en jeu, Vault Read, Le Comptoir, Escape room, lien Atelier Connecté), contrôle des adresses ajouté au banc, banc vert
-  Reste : test de Kinder sur keamder.com ; captures Ultimate Frisbee, FlashCard, Escape room à refaire et Repas en famille à faire ; légende de l’image Hermès (« Chef » retiré de l’équipe, nombre d’agents à confirmer)
-  Prochaine action : Kinder teste keamder.com (statuts et liens corrigés) et valide
-  Branche : master (fusion du 2026-12-17), dépôt Kinder2149/portofolio
+  Fait : mise à jour du contenu fusionnée et en ligne (2026-12-17) ; Repas en famille retiré du site et Le Comptoir mis en page seul, banc vert, envoyé sur la branche mission-retrait-repas-famille (non fusionnée, il faut l'accord écrit de Kinder) ; capture FlashCard tentée par une sous-conversation Haiku le 2026-12-17 : ÉCHEC, aucune image (Gradle 8.14.0 trop ancien pour la version de Flutter du poste, et l'APK de septembre ne s'installe pas : stockage de l'émulateur Medium_Phone_API_36.1 plein ; fichiers du projet FlashCard remis à l'état git, reste android/build/ non suivi)
+  Reste : (1) captures Ultimate Frisbee : Chrome est déjà connecté, onglet « Ulti Coach » (lecteur, 39 exercices, 51 entraînements, 44 situations au tableau de bord) et onglet « Espace de Vcoutry » (gestionnaire, vide, pour montrer un formulaire de création sans rien enregistrer) ; la page /exercices de Ulti Coach affichait « Aucun exercice » après chargement, alors que le tableau de bord en annonce 39 : à revérifier avant de capturer ; ne montrer aucun nom réel ; (2) FlashCard : fait ; (3) Escape room : fait ; (4) légende Hermès : faite ; (5) vérification finale, accord écrit de Kinder, fusion ; (6) test de Kinder sur keamder.com
+  Fait le 2026-12-17 (suite) : capture Ultimate Frisbee refaite (tableau de bord de l'espace Ulti Coach, lecteur : 89 exercices, 61 entraînements, 86 échauffements, 44 situations ; 1280×800) et enregistrée en assets/projects/ultimate-frisbee-manager.png ; la page /exercices reste vide (« Aucun exercice ») : anomalie de l'application, non traitée ; le curseur de souris est visible sur l'image et le menu est coupé à droite : à refaire si Kinder le demande
+  Fait le 2026-12-17 (FlashCard) : Gradle mis à jour dans FlashCard_Memory (Gradle 9.5.0, AGP 9.3.1, Kotlin intégré, SDK 36 imposé aux extensions), build debug et release réussis, branche maj-gradle envoyée (non fusionnée, accord de Kinder requis) ; capture assets/projects/flashcard-memory.png refaite (écran de jeu « Carte 1 / 4 », 4 cartes de démonstration chat/maison/pomme/livre, 1080×2400) depuis l'APK de production sur l'émulateur Medium_Phone_API_36.1 (l'APK de débogage est trop lourd pour son stockage)
+  Fait le 2026-12-17 (Escape room) : capture refaite par une sous-conversation Haiku (salle du manoir, 1280×800, commit bdd6eb7 envoyé), relue et validée
+  Fait le 2026-12-17 (Hermès) : légende de l'image (texte alternatif dans index.html) sans « Chef » : Technique, Recherche, Secrétaire, Notion, Instagram (choix de Kinder : les agents qui ont une icône) ; banc d'essai réparé (erreur de syntaxe sur un commentaire, ligne 145 de tests/banc.py) et vert
+  Vérification finale (2026-12-17, session neuve) : tous les points satisfaits ; CHANGELOG et texte alternatif d'Ultimate Frisbee corrigés ensuite
+  Prochaine action : demander l'accord écrit de Kinder pour la fusion (et s'il veut refaire la capture Ultimate Frisbee : curseur visible, menu coupé), puis son test sur keamder.com
+  Branche : mission-retrait-repas-famille (non fusionnée), dépôt Kinder2149/portofolio ; master est à jour avec la mise en ligne du 2026-12-17
   Date : 2026-12-17
 SERVICES : section 2
 IDÉES PARQUÉES :
@@ -88,14 +93,14 @@ portofolio/
 ## 4. FONCTIONNALITÉS
 
 **✅ Stables**
-- Page en carnet de route, en sections : Pour moi (Vault Watch, FlashCard Memory, Vie en jeu, Vault Read) · Pour les associations et les miens (Ultimate Frisbee Manager, Le Comptoir, Repas en famille) · Pour jouer (ClipFactory Empire, Escape room) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Pour mon équipe d'IA (Hermès, Pilotage) · règles du jeu, débuts, contact (relevé dans `index.html` le 2026-12-16)
+- Page en carnet de route, en sections : Pour moi (Vault Watch, FlashCard Memory, Vie en jeu, Vault Read) · Pour les associations et les miens (Ultimate Frisbee Manager, Le Comptoir ; Repas en famille retiré du site le 2026-12-17, décision de Kinder) · Pour jouer (ClipFactory Empire, Escape room) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Pour mon équipe d'IA (Hermès, Pilotage) · règles du jeu, débuts, contact (relevé dans `index.html` le 2026-12-16)
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
 - Mission « Le carnet de route » : en attente du test de Kinder (voir bloc STATUT)
 
 **❌ Bugs connus**
-- Captures Ultimate Frisbee, FlashCard et Escape room à refaire ; Repas en famille sans capture (voir bloc STATUT)
+- Captures Ultimate Frisbee, FlashCard et Escape room à refaire (voir bloc STATUT)
 
 **🔒 Hors scope**
 - (non documenté)
