@@ -21,7 +21,8 @@ REPRISE
   Fait le 2026-12-17 (FlashCard) : Gradle mis à jour dans FlashCard_Memory (Gradle 9.5.0, AGP 9.3.1, Kotlin intégré, SDK 36 imposé aux extensions), build debug et release réussis, branche maj-gradle envoyée (non fusionnée, accord de Kinder requis) ; capture assets/projects/flashcard-memory.png refaite (écran de jeu « Carte 1 / 4 », 4 cartes de démonstration chat/maison/pomme/livre, 1080×2400) depuis l'APK de production sur l'émulateur Medium_Phone_API_36.1 (l'APK de débogage est trop lourd pour son stockage)
   Fait le 2026-12-17 (Escape room) : capture refaite par une sous-conversation Haiku (salle du manoir, 1280×800, commit bdd6eb7 envoyé), relue et validée
   Fait le 2026-12-17 (Hermès) : légende de l'image (texte alternatif dans index.html) sans « Chef » : Technique, Recherche, Secrétaire, Notion, Instagram (choix de Kinder : les agents qui ont une icône) ; banc d'essai réparé (erreur de syntaxe sur un commentaire, ligne 145 de tests/banc.py) et vert
-  Prochaine action : vérification finale par une session neuve, puis accord écrit de Kinder pour la fusion
+  Vérification finale (2026-12-17, session neuve) : tous les points satisfaits ; CHANGELOG et texte alternatif d'Ultimate Frisbee corrigés ensuite
+  Prochaine action : demander l'accord écrit de Kinder pour la fusion (et s'il veut refaire la capture Ultimate Frisbee : curseur visible, menu coupé), puis son test sur keamder.com
   Branche : mission-retrait-repas-famille (non fusionnée), dépôt Kinder2149/portofolio ; master est à jour avec la mise en ligne du 2026-12-17
   Date : 2026-12-17
 SERVICES : section 2
