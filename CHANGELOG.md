@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-17 — Relais : Repas en famille retiré (branche mission-retrait-repas-famille), captures UFM et FlashCard en cours
+
 ## 2026-12-17 — Mission « Mise à jour du contenu » (fusionnée dans master avec l’accord écrit de Kinder, 2026-12-17 ; vérification finale 8 critères sur 8)
 
 - Statuts et textes alignés sur les fiches : Vie en jeu « En pause » (adresse web morte, point vert retiré), Vault Read « En test fermé sur le Play Store, en pause » (texte et technologies corrigés), Le Comptoir « En test fermé, en pause », Escape room (manoir, porte rouge, deux rôdeurs). Les deux boutons « Demander un devis » mènent à atelier-connecte.keamder.com.

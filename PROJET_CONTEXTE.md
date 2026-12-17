@@ -15,10 +15,10 @@
 STATUT DU PROJET : En production
 MISSION : Mise à jour du contenu — Fusionnée et en ligne le 2026-12-17 (accord écrit de Kinder), en attente de ton test ; « Le carnet de route » reste en attente du test de Kinder (en ligne depuis le 2026-12-13)
 REPRISE
-  Fait : statuts et textes alignés sur les fiches du 2026-12-16 (Vie en jeu, Vault Read, Le Comptoir, Escape room, lien Atelier Connecté), contrôle des adresses ajouté au banc, banc vert
-  Reste : test de Kinder sur keamder.com ; captures Ultimate Frisbee, FlashCard, Escape room à refaire ; légende de l’image Hermès (« Chef » retiré de l’équipe, nombre d’agents à confirmer)
-  Prochaine action : Kinder teste keamder.com (statuts et liens corrigés) et valide
-  Branche : master (fusion du 2026-12-17), dépôt Kinder2149/portofolio
+  Fait : mise à jour du contenu fusionnée et en ligne (2026-12-17) ; Repas en famille retiré du site et Le Comptoir mis en page seul, banc vert, envoyé sur la branche mission-retrait-repas-famille (non fusionnée, il faut l'accord écrit de Kinder) ; capture FlashCard lancée dans une sous-conversation Haiku (résultat attendu dans C:\\Users\\vcout\\AppData\\Local\\Temp\\claude\\s\\558167645325\\scratchpad\\flashcard-capture.png, à vérifier)
+  Reste : (1) captures Ultimate Frisbee : Chrome est déjà connecté, onglet « Ulti Coach » (lecteur, 39 exercices, 51 entraînements, 44 situations au tableau de bord) et onglet « Espace de Vcoutry » (gestionnaire, vide, pour montrer un formulaire de création sans rien enregistrer) ; la page /exercices de Ulti Coach affichait « Aucun exercice » après chargement, alors que le tableau de bord en annonce 39 : à revérifier avant de capturer ; ne montrer aucun nom réel ; (2) placer la capture FlashCard après l'avoir regardée ; (3) Escape room : jeu Godot sur PC, Kinder doit dire s'il veut une sous-conversation Haiku ou le faire lui-même ; (4) légende de l'image Hermès (« Chef » retiré, liste des agents à demander à Kinder) ; (5) vérification finale, accord écrit de Kinder, fusion ; (6) test de Kinder sur keamder.com
+  Prochaine action : dans le Chrome ouvert, onglet Ulti Coach, recharger /exercices, et si la liste s'affiche prendre la capture d'écran large (1360 px) ; l'enregistrer en assets/projects/ultimate-frisbee-manager.png (format du dossier) sur la branche mission-retrait-repas-famille
+  Branche : mission-retrait-repas-famille (non fusionnée), dépôt Kinder2149/portofolio ; master est à jour avec la mise en ligne du 2026-12-17
   Date : 2026-12-17
 SERVICES : section 2
 IDÉES PARQUÉES :
