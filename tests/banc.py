@@ -142,7 +142,7 @@ _ADRESSES_VUES = {}
 def adresses(page, largeur):
     import urllib.request
     d = []
-    for url in sorted(h for h in LIENS if h.startswith("https://") and "linkedin.com" not in h)  # LinkedIn refuse les robots (999):
+    for url in sorted(h for h in LIENS if h.startswith("https://") and "linkedin.com" not in h):  # LinkedIn refuse les robots (999)
         if url not in _ADRESSES_VUES:
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (banc portfolio)"})
