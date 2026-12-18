@@ -1,0 +1,14 @@
+# Publication GitHub Pages (Jekyll) : seul le site part en ligne sur keamder.com.
+# Les documents de travail restent dans le dépôt, mais ne sont pas publiés.
+# Déjà écartés par Jekyll sans rien écrire : tout ce qui commence par « _ » ou « . »
+# (_archives, _config.yml, .claude, .gitignore).
+# Publié : index.html, confidentialite.html, conditions.html, style.css, script.js,
+# assets/, tasknowt/, CNAME.
+exclude:
+  - PROJET_CONTEXTE.md
+  - CHANGELOG.md
+  - CLAUDE.md
+  - "*.md"          # filet : aucun document Markdown n'est publié
+  - docs
+  - tests
+  - graphify-out

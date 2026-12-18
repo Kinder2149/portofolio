@@ -1,5 +1,11 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-18 — Clôture propre, étape 1 : ne publier que le site, sécurité (branche mission-cloture-propre, non fusionnée)
+
+- `_config.yml` : documents de travail (fiche, CHANGELOG, CLAUDE.md, tout .md, docs/, tests/, graphify-out) exclus de la publication ; `graphify-out/` ignoré par git. Jekyll absent du poste : exclusion prouvée sur la liste des fichiers suivis (site complet publié, les 4 adresses du critère écartées).
+- Politique de contenu (CSP) et `referrer` sur les 5 pages publiées ; banc vert, aucune violation CSP sur chaque page et les 15 fenêtres, en 1280 et 390 px.
+- `docs/CLICS_SECURITE.md` : clics de Kinder (Enforce HTTPS, SPF/DMARC, deux cas). Vérification du domaine déconseillée : elle couperait atelier-connecte.keamder.com, publié par l'autre compte GitHub.
+
 ## 2026-12-18 — Mission « Clôture propre du portfolio » : Plan prêt
 
 - Revue du site (sécurité, poids, liens, référencement) ; plan en 9 étapes et critères validés par Kinder (« Je valide ») : `docs/PLAN_CLOTURE.md`. Aucune modification du site.

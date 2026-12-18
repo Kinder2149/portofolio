@@ -12,3 +12,6 @@ Thumbs.db
 # Banc d'essai : captures et résumés générés
 tests/resultats/
 __pycache__/
+
+# Carte du code (graphify), propre au poste
+graphify-out/
