@@ -3,11 +3,11 @@
 ```
 STATUT DU PROJET : En production
 MISSION : Clôture propre du portfolio — Implémentation
-ÉTAPE : 2/9 — Alléger les images — S — En cours
+ÉTAPE : 3/9 — Ranger les images inutilisées — H — En cours
 REPRISE
-  Fait : étape 1 faite en local (f5ff8e1) ; preuve en ligne après fusion
-  Reste : étapes 2 à 9 ; clics de Kinder de l'étape 1 (docs/CLICS_SECURITE.md)
-  Prochaine action : finir l'étape 2 ; réponses de Kinder attendues (e-mails, vérification du domaine ; statut pour l'étape 7)
+  Fait : étapes 1 (f5ff8e1, preuve en ligne après fusion) et 2 (02a4107)
+  Reste : étapes 3 à 9 ; clics de Kinder de l'étape 1 (docs/CLICS_SECURITE.md)
+  Prochaine action : finir l'étape 3 ; réponses de Kinder attendues (e-mails, vérification du domaine ; statut pour l'étape 7)
   Branche : mission-cloture-propre (locale, non envoyée : le dépôt est public)
   Date : 2026-12-18
 SERVICES : section 2
@@ -16,4 +16,4 @@ IDÉES PARQUÉES :
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
 ```
 
-Envoyé le 2026-12-18 16:44
+Envoyé le 2026-12-18 16:49
