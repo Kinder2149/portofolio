@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-18 — Clôture propre, étape 2 : images allégées (branche mission-cloture-propre, non fusionnée)
+
+- 27 images affichées converties en WebP à la taille utile, chargement différé hors premier écran avec dimensions réservées ; originaux dans `_archives/images_originales/`. Premier chargement de l'accueil : 13,4 Mo avant, 1,1 Mo après (1280 et 390 px). Banc vert, captures avant/après sans différence visible.
+
 ## 2026-12-18 — Clôture propre, étape 1 : ne publier que le site, sécurité (branche mission-cloture-propre, non fusionnée)
 
 - `_config.yml` : documents de travail (fiche, CHANGELOG, CLAUDE.md, tout .md, docs/, tests/, graphify-out) exclus de la publication ; `graphify-out/` ignoré par git. Jekyll absent du poste : exclusion prouvée sur la liste des fichiers suivis (site complet publié, les 4 adresses du critère écartées).
