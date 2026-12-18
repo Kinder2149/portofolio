@@ -13,12 +13,12 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Clôture propre du portfolio — Plan prêt
-ÉTAPE : 1/9 — Sécurité : ne publier que le site — O — À faire
+MISSION : Clôture propre du portfolio — Implémentation
+ÉTAPE : 2/9 — Alléger les images — S — En cours
 REPRISE
-  Fait : état des lieux du 2026-12-18 ; plan et critères de docs/PLAN_CLOTURE.md validés par Kinder (« Je valide »)
-  Reste : les étapes 1 à 9 du plan
-  Prochaine action : lancer l'étape 1 ; y demander à Kinder s'il envoie des e-mails en @keamder.com (et à l'étape 7 son statut pour les mentions légales)
+  Fait : étape 1 faite en local (f5ff8e1) ; preuve en ligne après fusion
+  Reste : étapes 2 à 9 ; clics de Kinder de l'étape 1 (docs/CLICS_SECURITE.md)
+  Prochaine action : finir l'étape 2 ; réponses de Kinder attendues (e-mails, vérification du domaine ; statut pour l'étape 7)
   Branche : mission-cloture-propre (locale, non envoyée : le dépôt est public)
   Date : 2026-12-18
 SERVICES : section 2
