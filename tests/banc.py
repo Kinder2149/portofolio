@@ -186,6 +186,48 @@ def fenetres(page, largeur):
     return d
 
 
+@controle("e-mail cliquable en pied de page", ["accueil-entier"])
+def courriel(page, largeur):
+    lien = page.locator('.arrivee a[href="mailto:vcoutry@gmail.com"]')
+    return [] if lien.count() == 1 and lien.is_visible() else ["adresse absente du pied de page"]
+
+
+@controle("clavier : le curseur entre dans la fenêtre, y reste, et revient", ["accueil-entier"])
+def clavier(page, largeur):
+    d = []
+    dedans = "id => document.getElementById(id).contains(document.activeElement)"
+    anneau = "() => getComputedStyle(document.activeElement).outlineStyle"
+    departs = [(f'[data-projet="{nom}"] .projet-ouvrir', "project-modal", nom) for nom in sorted(PROJETS)]
+    departs.append((".perso", "profile-card", "fiche de contact"))
+    for selecteur, boite, nom in departs:
+        depart = page.locator(selecteur).first
+        for fermeture in ("Échap", "Entrée sur la croix"):
+            depart.focus()
+            page.keyboard.press("Enter")
+            if not page.evaluate(dedans, boite):
+                d.append(f"{nom} : le curseur n'entre pas")
+            if page.evaluate(anneau) == "none":
+                d.append(f"{nom} : pas d'anneau de focus dans la fenêtre")
+            for touche in ["Tab"] * 4 + ["Shift+Tab"] * 4:
+                page.keyboard.press(touche)
+                if not page.evaluate(dedans, boite):
+                    d.append(f"{nom} : le curseur sort avec {touche}")
+                    break
+            if fermeture != "Échap":
+                page.locator(f"#{boite} .close-button").focus()
+            page.keyboard.press("Escape" if fermeture == "Échap" else "Enter")
+            page.locator(f"#{boite}").wait_for(state="hidden", timeout=3000)
+            if not depart.evaluate("e => e === document.activeElement"):
+                d.append(f"{nom} : le curseur ne revient pas ({fermeture})")
+    # Ouverture à la souris sur la photo : au retour, le titre du projet.
+    page.locator('figure[data-projet="Ultimate Frisbee Manager"]').click()
+    page.keyboard.press("Escape")
+    if not page.locator('.fiche[data-projet] .projet-ouvrir').evaluate("e => e === document.activeElement"):
+        d.append("photo cliquée : le curseur ne revient pas au titre")
+    page.evaluate("() => { document.activeElement.blur(); scrollTo({top: 0, behavior: 'instant'}); }")
+    return d
+
+
 @controle("pages Confidentialité et Conditions au même habit", ["confidentialite", "conditions"])
 def pages_juridiques(page, largeur):
     return page.evaluate("""() => {

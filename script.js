@@ -135,8 +135,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const item = parNom[bloc.dataset.projet];
         const titre = bloc.querySelector('h3');
         if (titre) titre.innerHTML = `<button type="button" class="projet-ouvrir">${titre.textContent}</button>`;
-        bloc.addEventListener('click', e => { if (!e.target.closest('a')) openModal(item); });
+        bloc.addEventListener('click', e => {
+            if (e.target.closest('a')) return;
+            // Au retour, le curseur revient au titre du projet, quel que soit l'endroit touché.
+            openModal(item, document.querySelector(`[data-projet="${item.title}"] .projet-ouvrir`));
+        });
     });
+
+    // --- Fenêtres au clavier : le curseur entre, reste, puis revient d'où il vient. ---
+    const fond = document.querySelectorAll('.page, .arrivee');
+    let fenetre = null, origine = null;
+    function entrer(boite, depuis) {
+        fenetre = boite;
+        origine = depuis;
+        fond.forEach(el => el.inert = true);
+        boite.querySelector('.close-button').focus({ preventScroll: true });
+    }
+    function sortir() {
+        if (!fenetre) return;
+        fenetre = null;
+        fond.forEach(el => el.inert = false);
+        origine.focus({ preventScroll: true });
+    }
 
     // --- 3. Modal de détail ---
     const modalOverlay = document.getElementById('project-modal-overlay');
@@ -144,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalContent = document.getElementById('modal-content');
     const closeModalButton = document.getElementById('close-modal');
 
-    function openModal(item) {
+    function openModal(item, depuis) {
         const stack = item.stack
             ? `<p class="modal-stack"><strong>Technologies :</strong> ${item.stack.join(', ')}</p>`
             : '';
@@ -174,11 +194,13 @@ document.addEventListener('DOMContentLoaded', () => {
         modalOverlay.classList.add('visible');
         modal.classList.add('show');
         modal.scrollTop = 0;
+        entrer(modal, depuis);
     }
 
     function closeModal() {
         modalOverlay.classList.remove('visible');
         modal.classList.remove('show');
+        sortir();
     }
 
     closeModalButton.addEventListener('click', closeModal);
@@ -193,11 +215,13 @@ document.addEventListener('DOMContentLoaded', () => {
     function openProfileCard() {
         profileOverlay.classList.add('visible');
         profileCard.classList.add('show');
+        entrer(profileCard, profilePic);
     }
 
     function closeProfileCard() {
         profileOverlay.classList.remove('visible');
         profileCard.classList.remove('show');
+        sortir();
     }
 
     profilePic.addEventListener('click', (e) => {
@@ -209,6 +233,12 @@ document.addEventListener('DOMContentLoaded', () => {
     profileOverlay.addEventListener('click', closeProfileCard);
 
     document.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab' && fenetre) { // Tab tourne en rond dans la fenêtre
+            const cibles = [...fenetre.querySelectorAll('button, a[href]')];
+            const i = cibles.indexOf(document.activeElement), pas = e.shiftKey ? -1 : 1;
+            e.preventDefault();
+            cibles[i < 0 ? 0 : (i + pas + cibles.length) % cibles.length].focus();
+        }
         if (e.key === 'Escape') {
             if (modal.classList.contains('show')) closeModal();
             if (profileOverlay.classList.contains('visible')) closeProfileCard();

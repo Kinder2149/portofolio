@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-18 — Clôture propre, étape 4 : contact, liens, clavier (branche mission-cloture-propre, non fusionnée)
+
+- Adresse e-mail cliquable en pied de page ; fenêtres au clavier (le curseur entre, reste, Échap ferme, retour à l'élément d'origine) ; titre de fenêtre qui ne passe plus sous la croix à 390 px. Liens ouverts un à un (LinkedIn à cliquer par Kinder). Banc vert avec deux contrôles de plus, aucune violation CSP.
+
 ## 2026-12-18 — Clôture propre, étape 3 : images inutilisées rangées (branche mission-cloture-propre, non fusionnée)
 
 - 9 images publiées mais jamais affichées déplacées par `git mv` vers `_archives/images_inutilisees/` (arborescence de `assets/` conservée) : 4 à la racine de `assets/`, 5 dans `assets/projects/`. Référence morte `image: 'projects/clipfactory-empire.png'` retirée de script.js (la fenêtre ClipFactory affiche sa galerie, sans changement). Banc vert, aucune image cassée ni 404.
