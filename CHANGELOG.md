@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-18 — Mission « Clôture propre du portfolio » : Plan prêt
+
+- Revue du site (sécurité, poids, liens, référencement) ; plan en 9 étapes et critères validés par Kinder (« Je valide ») : `docs/PLAN_CLOTURE.md`. Aucune modification du site.
+
 ## 2026-12-17 — Test de Kinder : validé (« Je valide »), mission close; « Le carnet de route » validé avec elle
 
 ## 2026-12-17 — Retrait de Repas en famille et captures refaites (fusionnée dans master, 16d516f, accord écrit de Kinder)

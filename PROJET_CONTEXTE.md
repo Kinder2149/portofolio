@@ -5,7 +5,7 @@
 > Si une demande sort de ce cadre : poser UNE question avant d'agir.
 
 **Famille** : Perso
-**Dernière mise à jour** : 2026-12-17
+**Dernière mise à jour** : 2026-12-18
 
 ---
 
@@ -13,18 +13,18 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : aucune active — « Mise à jour du contenu » et « Le carnet de route » validées par Kinder après son test sur keamder.com (2026-12-17, « Je valide »), closes
+MISSION : Clôture propre du portfolio — Plan prêt
+ÉTAPE : 1/9 — Sécurité : ne publier que le site — O — À faire
 REPRISE
-  Fait : retrait de Repas en famille, trois captures refaites, légende Hermès sans « Chef », fusionnés dans master (16d516f) et en ligne ; test de Kinder validé le 2026-12-17
-  Reste : en option, refaire la capture Ultimate Frisbee (curseur visible, menu coupé à droite) ; /exercices d'Ultimate Frisbee Manager reste vide, anomalie de l'application, hors portfolio
-  Prochaine action : aucune ; attendre la prochaine mission décidée par Kinder
-  Branche : master à jour, aucune autre branche de travail
-  Date : 2026-12-17
+  Fait : état des lieux du 2026-12-18 ; plan et critères de docs/PLAN_CLOTURE.md validés par Kinder (« Je valide »)
+  Reste : les étapes 1 à 9 du plan
+  Prochaine action : lancer l'étape 1 ; y demander à Kinder s'il envoie des e-mails en @keamder.com (et à l'étape 7 son statut pour les mentions légales)
+  Branche : mission-cloture-propre (locale, non envoyée : le dépôt est public)
+  Date : 2026-12-18
 SERVICES : section 2
 IDÉES PARQUÉES :
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
-  - clavier : faire entrer le focus dans la fenêtre ouverte et le rendre à la fermeture
 ```
 *(Bloc ajouté le 2026-10-30, validé par Kinder.)*
 
@@ -151,6 +151,12 @@ Phase 2. Ni charte ni plan encore : ils se valideront sur maquettes de page enti
 ### Décision du 2026-12-13 : mission « Le carnet de route » validée (« Je valide »)
 
 La charte, le plan, les critères (dont le critère de fin) et les phrases de `docs/PLAN_CARNET.md` sont figés. Cette charte remplace celle du 2026-12-13 ci-dessus dès la mise en ligne. Fusion dans `master` seulement avec l'accord écrit de Kinder.
+
+---
+
+### Décision du 2026-12-18 : mission « Clôture propre du portfolio » validée (« Je valide »)
+
+Le plan et les critères (dont le critère de fin) de `docs/PLAN_CLOTURE.md` sont figés. Le dépôt reste public ; seul le site est publié ; pas de relais Cloudflare. Fusion dans `master` seulement avec l'accord écrit de Kinder.
 
 ---
 
