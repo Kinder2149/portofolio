@@ -191,3 +191,8 @@ h1{font-size:36px}h1 .avant{font-size:24px}
 .assos article{display:grid;grid-template-columns:200px 1fr;column-gap:32px;align-items:center}
 .assos .tel{margin:0}
 @media(max-width:760px){.assos article{grid-template-columns:1fr}.assos .tel{margin:0 auto 20px}}
+
+/* --- page introuvable --- */
+.legal-page:only-child .actions{margin:24px 0 8px}
+main:only-child>.legal-page:only-child{margin-top:64px;margin-bottom:64px}
+@media(max-width:760px){main:only-child>.legal-page:only-child{margin:32px 12px}}

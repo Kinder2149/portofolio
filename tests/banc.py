@@ -22,6 +22,7 @@ import time
 from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from xml.etree import ElementTree
 
 from playwright.sync_api import sync_playwright
 
@@ -45,6 +46,7 @@ ECRANS = [
     ("fiche-contact", "index.html", (OUVRIR_CONTACT, FICHE_CONTACT), False),
     ("confidentialite", "confidentialite.html", None, True),
     ("conditions", "conditions.html", None, True),
+    ("introuvable", "404.html", None, True),
 ]
 
 GENERIQUES = ["défilement horizontal", "image cassée", "erreur console", "erreur de page",
@@ -238,6 +240,53 @@ def pages_juridiques(page, largeur):
         if (document.body.innerText.includes('Google Fonts')) d.push('mention périmée de Google Fonts');
         return d;
     }""")
+
+
+@controle("référencement : titre, aperçu, icône, fiche d'identité", ["accueil", "confidentialite", "conditions"])
+def referencement(page, largeur):
+    return page.evaluate("""async () => {
+        const d = [], v = s => document.querySelector(s)?.getAttribute('content') || '';
+        const local = u => new URL(u).pathname;
+        const lit = async u => { const r = await new Promise(ok => { const i = new Image();
+            i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.onerror = () => ok(null); i.src = u; }); return r; };
+        const canon = document.querySelector('link[rel=canonical]')?.href || '';
+        if (!canon.startsWith('https://keamder.com/')) d.push('adresse canonique : ' + canon);
+        if (!v('meta[name=description]')) d.push('description absente');
+        const icones = [...document.querySelectorAll('link[rel=icon], link[rel=apple-touch-icon]')];
+        if (icones.length < 3) d.push('icônes déclarées : ' + icones.length);
+        for (const i of icones) if (!await lit(i.href)) d.push('icône illisible : ' + i.getAttribute('href'));
+        if (local(location.href) === '/index.html') {
+            if (document.title.length > 60) d.push('titre trop long');
+            if (v('meta[name=description]').length > 160) d.push('description trop longue');
+            for (const p of ['title', 'description', 'url', 'image'])
+                if (!v(`meta[property="og:${p}"]`)) d.push('aperçu sans ' + p);
+            const t = await lit(local(v('meta[property="og:image"]') || location.href));
+            if (!t || t[0] !== 1200 || t[1] !== 630) d.push('image de partage : ' + t);
+            try { JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent); }
+            catch (e) { d.push("fiche d'identité illisible"); }
+        }
+        return d;
+    }""")
+
+
+@controle("robots, plan du site et page introuvable", ["introuvable"])
+def fichiers_moteurs(page, largeur):
+    d = []
+    racine = page.url.rsplit("/", 1)[0] + "/"
+    robots = page.request.get(racine + "robots.txt")
+    if not robots.ok or "Sitemap: https://keamder.com/sitemap.xml" not in robots.text():
+        d.append("robots.txt absent ou sans plan du site")
+    plan = page.request.get(racine + "sitemap.xml")
+    if not plan.ok:
+        d.append("sitemap.xml absent")
+    else:
+        for adresse in [e.text for e in ElementTree.fromstring(plan.body()).iter() if e.tag.endswith("loc")]:
+            if not page.request.get(racine + adresse.removeprefix("https://keamder.com/")).ok:
+                d.append(f"plan du site : {adresse} introuvable")
+    relatifs = page.evaluate("""() => [...document.querySelectorAll('[href], [src]')]
+        .map(e => e.getAttribute('href') || e.getAttribute('src')).filter(u => !u.startsWith('/'))""")
+    d += [f"chemin relatif sur la page 404 : {u}" for u in relatifs]
+    return d
 
 
 class Serveur(SimpleHTTPRequestHandler):

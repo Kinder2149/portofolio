@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-18 — Clôture propre, étape 6 : référencement (branche mission-cloture-propre, non fusionnée)
+
+- Titre, description, adresse canonique, aperçu de partage (image 1200×630), icône d'onglet, `robots.txt`, `sitemap.xml`, fiche d'identité JSON-LD, page 404. Banc vert, aucune violation CSP. PageSpeed non mesuré (Lighthouse absent du poste).
+
 ## 2026-12-18 — Clôture propre, étape 5 : captures et lisibilité (branche mission-cloture-propre, non fusionnée)
 
 - Captures refaites avec des données de démonstration : Ultimate Frisbee Manager (tableau de bord entier, réponses du serveur simulées, aucun compte) et Pointe de Rêve (ardoise du jour, l'image d'accueil du site source étant cassée ; lien « Espace Gérant » masqué). Tampons : contraste porté à AA (opacité pleine, halo jaune atténué). Banc vert.
