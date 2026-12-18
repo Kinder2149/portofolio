@@ -52,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     role: null,
                     status: 'Sur le Play Store, avril 2025',
                     enLigne: true,
-                    image: 'projects/clipfactory-empire.png',
                     gallery: ['paper-clip-1.webp', 'paper-clip-2.webp', 'paper-clip-3.webp'],
                     link: { url: 'https://play.google.com/store/apps/details?id=com.kinder2149.paperclip2', label: 'Voir sur le Play Store' }
                 },
