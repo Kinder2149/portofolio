@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-18 — Clôture propre, étape 5 : captures et lisibilité (branche mission-cloture-propre, non fusionnée)
+
+- Captures refaites avec des données de démonstration : Ultimate Frisbee Manager (tableau de bord entier, réponses du serveur simulées, aucun compte) et Pointe de Rêve (ardoise du jour, l'image d'accueil du site source étant cassée ; lien « Espace Gérant » masqué). Tampons : contraste porté à AA (opacité pleine, halo jaune atténué). Banc vert.
+
 ## 2026-12-18 — Clôture propre, étape 4 : contact, liens, clavier (branche mission-cloture-propre, non fusionnée)
 
 - Adresse e-mail cliquable en pied de page ; fenêtres au clavier (le curseur entre, reste, Échap ferme, retour à l'élément d'origine) ; titre de fenêtre qui ne passe plus sous la croix à 390 px. Liens ouverts un à un (LinkedIn à cliquer par Kinder). Banc vert avec deux contrôles de plus, aucune violation CSP.
