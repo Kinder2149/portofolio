@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-23 — Clôture propre, clôture : erreur au chargement corrigée (branche mission-cloture-propre, non fusionnée)
+
+- Étape 7 (mentions légales) reportée par Kinder. Un défilement avant le premier tracé du sentier provoquait une erreur JavaScript intermittente, vue par le banc N3 ; reproduite puis corrigée dans script.js.
+
 ## 2026-12-18 — Clôture propre, étape 6 : référencement (branche mission-cloture-propre, non fusionnée)
 
 - Titre, description, adresse canonique, aperçu de partage (image 1200×630), icône d'onglet, `robots.txt`, `sitemap.xml`, fiche d'identité JSON-LD, page 404. Banc vert, aucune violation CSP. PageSpeed non mesuré (Lighthouse absent du poste).

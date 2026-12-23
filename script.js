@@ -334,7 +334,9 @@ function tracer(){
 }
 const calme=matchMedia('(prefers-reduced-motion: reduce)');
 function avancer(){
-  const r=document.getElementById('rev'), L=r.getTotalLength(), cible=scrollY+innerHeight*.8;
+  const r=document.getElementById('rev');
+  if(!r.getAttribute('d')) return; // défilement avant le premier tracé
+  const L=r.getTotalLength(), cible=scrollY+innerHeight*.8;
   let a=0,b=L;
   for(let i=0;i<20;i++){const m=(a+b)/2; r.getPointAtLength(m).y<cible?a=m:b=m}
   r.style.strokeDasharray=L;
