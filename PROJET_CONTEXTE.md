@@ -5,7 +5,7 @@
 > Si une demande sort de ce cadre : poser UNE question avant d'agir.
 
 **Famille** : Perso
-**Dernière mise à jour** : 2026-12-18
+**Dernière mise à jour** : 2026-12-23
 
 ---
 
@@ -14,13 +14,13 @@
 ```
 STATUT DU PROJET : En production
 MISSION : Clôture propre du portfolio — Implémentation
-ÉTAPE : 7/9 — Mentions légales — H — En attente des informations de Kinder
+ÉTAPE : 9/9 — Clôture — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23)
 REPRISE
   Fait : étapes 1 (f5ff8e1, preuve en ligne après fusion), 2 (02a4107), 3 (a0fc51d), 4 (6d5a9c8), 5 (1bb5110), 6 (d67ba1c, PageSpeed à mesurer en ligne)
   Reste : étapes 7 à 9 ; clics de Kinder de l'étape 1 (docs/CLICS_SECURITE.md)
-  Prochaine action : statut donné (micro-entreprise) ; obtenir de Kinder SIRET, adresse et téléphone, puis étape 7 et vérification finale
+  Prochaine action : statut donné (micro-entreprise) ; étape 7 reportée par Kinder le 2026-12-23, ne pas la relancer tant qu'il n'y revient pas (il faudra SIRET, adresse, téléphone) ; banc N3 puis vérification finale
   Branche : mission-cloture-propre (locale, non envoyée : le dépôt est public)
-  Date : 2026-12-18
+  Date : 2026-12-23
 SERVICES : section 2
 IDÉES PARQUÉES :
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
