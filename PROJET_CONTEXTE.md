@@ -16,10 +16,10 @@ STATUT DU PROJET : En production
 MISSION : Clôture propre du portfolio — Implémentation
 ÉTAPE : 9/9 — Clôture — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23)
 REPRISE
-  Fait : étapes 1 (f5ff8e1, preuve en ligne après fusion), 2 (02a4107), 3 (a0fc51d), 4 (6d5a9c8), 5 (1bb5110), 6 (d67ba1c, PageSpeed à mesurer en ligne)
-  Reste : étapes 7 à 9 ; clics de Kinder de l'étape 1 (docs/CLICS_SECURITE.md)
-  Prochaine action : statut donné (micro-entreprise) ; étape 7 reportée par Kinder le 2026-12-23, ne pas la relancer tant qu'il n'y revient pas (il faudra SIRET, adresse, téléphone) ; banc N3 puis vérification finale
-  Branche : mission-cloture-propre (locale, non envoyée : le dépôt est public)
+  Fait : étapes 1 à 6 ; étape 7 (mentions légales) reportée par Kinder le 2026-12-23 (« passe ») ; banc N3 vert le 2026-12-23 sur le code 626cc4b, après correction d'une erreur au défilement pendant le chargement (script.js)
+  Reste : vérification finale ; fiche et CHANGELOG ; envoi de la branche ; accord écrit de fusion ; après mise en ligne : adresses du critère 1 introuvables, PageSpeed mobile, étape 8 ; étape 7 quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; clics de Kinder (docs/CLICS_SECURITE.md) non faits au 2026-12-23 : http sans bascule https, ni SPF ni DMARC
+  Prochaine action : écrire le prompt de vérification (METHODO/modeles/PROMPT_VERIFICATION.md) et lancer l'agent verificateur sur le critère de fin de docs/PLAN_CLOTURE.md, avec tests/resultats/resume.md et ses captures ; ce qui n'est constatable qu'en ligne = « non vérifié » ; étape 7 hors périmètre
+  Branche : mission-cloture-propre (dépôt portofolio ; locale, non envoyée : le dépôt est public ; envoi prévu après la vérification finale)
   Date : 2026-12-23
 SERVICES : section 2
 IDÉES PARQUÉES :
