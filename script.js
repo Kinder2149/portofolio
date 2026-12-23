@@ -10,8 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     role: null,
                     status: 'Sur le Play Store, septembre 2026',
                     enLigne: true,
-                    image: 'projects/vault-watch.png',
-                    gallery: ['projects/vault-watch-1.png', 'projects/vault-watch-2.png', 'projects/vault-watch-3.png'],
+                    image: 'projects/vault-watch.webp',
+                    gallery: ['projects/vault-watch-1.webp', 'projects/vault-watch-2.webp', 'projects/vault-watch-3.webp'],
                     link: null
                 },
                 {
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     role: null,
                     status: 'Sur le Play Store, août 2026',
                     enLigne: true,
-                    image: 'projects/flashcard-memory.png',
+                    image: 'projects/flashcard-memory.webp',
                     link: null
                 },
                 {
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     result: null,
                     role: null,
                     status: 'En test fermé sur le Play Store depuis septembre 2026, en pause',
-                    image: 'projects/vault-read.png',
+                    image: 'projects/vault-read.webp',
                     link: null
                 },
                 {
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['Angular 17', 'Node.js / Express', 'PostgreSQL (Supabase) + Prisma', 'Cloudinary', 'Vercel'],
                     result: '~10 utilisateurs actifs réels, en production.',
                     role: 'Spécification fonctionnelle, arbitrages de stack, pilotage du développement piloté à 100% par IA, validation à chaque étape.',
-                    image: 'projects/ultimate-frisbee-manager.png',
+                    image: 'projects/ultimate-frisbee-manager.webp',
                     link: { url: 'https://ultimate-frisbee-manager.vercel.app', label: 'Voir l’application' }
                 },
                 {
@@ -52,8 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     role: null,
                     status: 'Sur le Play Store, avril 2025',
                     enLigne: true,
-                    image: 'projects/clipfactory-empire.png',
-                    gallery: ['paper-clip-1.jpg', 'paper-clip-2.jpg', 'paper-clip-3.png'],
+                    gallery: ['paper-clip-1.webp', 'paper-clip-2.webp', 'paper-clip-3.webp'],
                     link: { url: 'https://play.google.com/store/apps/details?id=com.kinder2149.paperclip2', label: 'Voir sur le Play Store' }
                 },
                 {
@@ -63,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     result: null,
                     role: null,
                     status: 'En pause',
-                    image: 'projects/escape-room.png',
+                    image: 'projects/escape-room.webp',
                     link: null
                 },
                 {
@@ -72,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['Shopify'],
                     result: null,
                     role: null,
-                    image: 'projects/oppi.png',
+                    image: 'projects/oppi.webp',
                     link: { url: 'https://oppitoys.com', label: 'Voir la boutique' }
                 },
                 {
@@ -81,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['Shopify'],
                     result: null,
                     role: null,
-                    image: 'projects/subteal.png',
+                    image: 'projects/subteal.webp',
                     link: { url: 'https://subteal.fr/', label: 'Voir la boutique' }
                 },
                 {
@@ -90,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['HTML / CSS / JS'],
                     result: null,
                     role: null,
-                    image: 'projects/restaurant-pointe-de-reve.png',
+                    image: 'projects/restaurant-pointe-de-reve.webp',
                     link: null
                 },
                 {
@@ -99,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['HTML / CSS / JS'],
                     result: null,
                     role: null,
-                    image: 'projects/tourbillon-de-la-vigne.png',
+                    image: 'projects/tourbillon-de-la-vigne.webp',
                     link: { url: 'https://atelier-connecte.github.io/tourbillion_de_la_vigne/', label: 'Voir le site' }
                 },
                 {
@@ -108,24 +107,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['Hermes Agent', 'Telegram', 'Serveur personnel'],
                     result: null,
                     role: null,
-                    image: 'projects/hermes.png',
+                    image: 'projects/hermes.webp',
                     link: null
                 },
                 {
                     title: 'Vie en jeu',
-                    image: 'projects/vie-en-jeu.png',
+                    image: 'projects/vie-en-jeu.webp',
                     pitch: 'La vie réelle transformée en jeu, avec de l’XP.',
                     status: 'En pause'
                 },
                 {
                     title: 'Le Comptoir',
-                    image: 'projects/le-comptoir.png',
+                    image: 'projects/le-comptoir.webp',
                     pitch: 'Une caisse pour les buvettes d’association.',
                     status: 'En test fermé depuis octobre 2026, en pause'
                 },
                 {
                     title: 'Pilotage',
-                    image: 'projects/pilotage.png',
+                    image: 'projects/pilotage.webp',
                     pitch: 'Un de mes outils de travail.'
                 }
     ];
@@ -136,8 +135,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const item = parNom[bloc.dataset.projet];
         const titre = bloc.querySelector('h3');
         if (titre) titre.innerHTML = `<button type="button" class="projet-ouvrir">${titre.textContent}</button>`;
-        bloc.addEventListener('click', e => { if (!e.target.closest('a')) openModal(item); });
+        bloc.addEventListener('click', e => {
+            if (e.target.closest('a')) return;
+            // Au retour, le curseur revient au titre du projet, quel que soit l'endroit touché.
+            openModal(item, document.querySelector(`[data-projet="${item.title}"] .projet-ouvrir`));
+        });
     });
+
+    // --- Fenêtres au clavier : le curseur entre, reste, puis revient d'où il vient. ---
+    const fond = document.querySelectorAll('.page, .arrivee');
+    let fenetre = null, origine = null;
+    function entrer(boite, depuis) {
+        fenetre = boite;
+        origine = depuis;
+        fond.forEach(el => el.inert = true);
+        boite.querySelector('.close-button').focus({ preventScroll: true });
+    }
+    function sortir() {
+        if (!fenetre) return;
+        fenetre = null;
+        fond.forEach(el => el.inert = false);
+        origine.focus({ preventScroll: true });
+    }
 
     // --- 3. Modal de détail ---
     const modalOverlay = document.getElementById('project-modal-overlay');
@@ -145,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalContent = document.getElementById('modal-content');
     const closeModalButton = document.getElementById('close-modal');
 
-    function openModal(item) {
+    function openModal(item, depuis) {
         const stack = item.stack
             ? `<p class="modal-stack"><strong>Technologies :</strong> ${item.stack.join(', ')}</p>`
             : '';
@@ -175,11 +194,13 @@ document.addEventListener('DOMContentLoaded', () => {
         modalOverlay.classList.add('visible');
         modal.classList.add('show');
         modal.scrollTop = 0;
+        entrer(modal, depuis);
     }
 
     function closeModal() {
         modalOverlay.classList.remove('visible');
         modal.classList.remove('show');
+        sortir();
     }
 
     closeModalButton.addEventListener('click', closeModal);
@@ -194,11 +215,13 @@ document.addEventListener('DOMContentLoaded', () => {
     function openProfileCard() {
         profileOverlay.classList.add('visible');
         profileCard.classList.add('show');
+        entrer(profileCard, profilePic);
     }
 
     function closeProfileCard() {
         profileOverlay.classList.remove('visible');
         profileCard.classList.remove('show');
+        sortir();
     }
 
     profilePic.addEventListener('click', (e) => {
@@ -210,6 +233,12 @@ document.addEventListener('DOMContentLoaded', () => {
     profileOverlay.addEventListener('click', closeProfileCard);
 
     document.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab' && fenetre) { // Tab tourne en rond dans la fenêtre
+            const cibles = [...fenetre.querySelectorAll('button, a[href]')];
+            const i = cibles.indexOf(document.activeElement), pas = e.shiftKey ? -1 : 1;
+            e.preventDefault();
+            cibles[i < 0 ? 0 : (i + pas + cibles.length) % cibles.length].focus();
+        }
         if (e.key === 'Escape') {
             if (modal.classList.contains('show')) closeModal();
             if (profileOverlay.classList.contains('visible')) closeProfileCard();
@@ -305,7 +334,9 @@ function tracer(){
 }
 const calme=matchMedia('(prefers-reduced-motion: reduce)');
 function avancer(){
-  const r=document.getElementById('rev'), L=r.getTotalLength(), cible=scrollY+innerHeight*.8;
+  const r=document.getElementById('rev');
+  if(!r.getAttribute('d')) return; // défilement avant le premier tracé
+  const L=r.getTotalLength(), cible=scrollY+innerHeight*.8;
   let a=0,b=L;
   for(let i=0;i<20;i++){const m=(a+b)/2; r.getPointAtLength(m).y<cible?a=m:b=m}
   r.style.strokeDasharray=L;

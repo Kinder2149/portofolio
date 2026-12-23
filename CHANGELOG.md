@@ -1,5 +1,41 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-23 — Clôture propre, clôture : erreur au chargement corrigée (branche mission-cloture-propre, non fusionnée)
+
+- Étape 7 (mentions légales) reportée par Kinder. Un défilement avant le premier tracé du sentier provoquait une erreur JavaScript intermittente, vue par le banc N3 ; reproduite puis corrigée dans script.js.
+- Vérification finale (session neuve) : aucun échec, aucun défaut bloquant ; critères de fin à constater en ligne après fusion. Mesuré : premier chargement 1,09 Mo (1280 px) et 1,03 Mo (390 px) ; page d'arrivée de chaque lien externe contrôlée, sauf LinkedIn (à cliquer par Kinder).
+- Retouches d'accessibilité issues de la vérification : balise `main`, lien « Voir » de ClipFactory nommé, légende du personnage sans mot isolé. Non repris : vignette Pointe de Rêve un peu pâle.
+
+## 2026-12-18 — Clôture propre, étape 6 : référencement (branche mission-cloture-propre, non fusionnée)
+
+- Titre, description, adresse canonique, aperçu de partage (image 1200×630), icône d'onglet, `robots.txt`, `sitemap.xml`, fiche d'identité JSON-LD, page 404. Banc vert, aucune violation CSP. PageSpeed non mesuré (Lighthouse absent du poste).
+
+## 2026-12-18 — Clôture propre, étape 5 : captures et lisibilité (branche mission-cloture-propre, non fusionnée)
+
+- Captures refaites avec des données de démonstration : Ultimate Frisbee Manager (tableau de bord entier, réponses du serveur simulées, aucun compte) et Pointe de Rêve (ardoise du jour, l'image d'accueil du site source étant cassée ; lien « Espace Gérant » masqué). Tampons : contraste porté à AA (opacité pleine, halo jaune atténué). Banc vert.
+
+## 2026-12-18 — Clôture propre, étape 4 : contact, liens, clavier (branche mission-cloture-propre, non fusionnée)
+
+- Adresse e-mail cliquable en pied de page ; fenêtres au clavier (le curseur entre, reste, Échap ferme, retour à l'élément d'origine) ; titre de fenêtre qui ne passe plus sous la croix à 390 px. Liens ouverts un à un (LinkedIn à cliquer par Kinder). Banc vert avec deux contrôles de plus, aucune violation CSP.
+
+## 2026-12-18 — Clôture propre, étape 3 : images inutilisées rangées (branche mission-cloture-propre, non fusionnée)
+
+- 9 images publiées mais jamais affichées déplacées par `git mv` vers `_archives/images_inutilisees/` (arborescence de `assets/` conservée) : 4 à la racine de `assets/`, 5 dans `assets/projects/`. Référence morte `image: 'projects/clipfactory-empire.png'` retirée de script.js (la fenêtre ClipFactory affiche sa galerie, sans changement). Banc vert, aucune image cassée ni 404.
+
+## 2026-12-18 — Clôture propre, étape 2 : images allégées (branche mission-cloture-propre, non fusionnée)
+
+- 27 images affichées converties en WebP à la taille utile, chargement différé hors premier écran avec dimensions réservées ; originaux dans `_archives/images_originales/`. Premier chargement de l'accueil : 13,4 Mo avant, 1,1 Mo après (1280 et 390 px). Banc vert, captures avant/après sans différence visible.
+
+## 2026-12-18 — Clôture propre, étape 1 : ne publier que le site, sécurité (branche mission-cloture-propre, non fusionnée)
+
+- `_config.yml` : documents de travail (fiche, CHANGELOG, CLAUDE.md, tout .md, docs/, tests/, graphify-out) exclus de la publication ; `graphify-out/` ignoré par git. Jekyll absent du poste : exclusion prouvée sur la liste des fichiers suivis (site complet publié, les 4 adresses du critère écartées).
+- Politique de contenu (CSP) et `referrer` sur les 5 pages publiées ; banc vert, aucune violation CSP sur chaque page et les 15 fenêtres, en 1280 et 390 px.
+- `docs/CLICS_SECURITE.md` : clics de Kinder (Enforce HTTPS, SPF/DMARC, deux cas). Vérification du domaine déconseillée : elle couperait atelier-connecte.keamder.com, publié par l'autre compte GitHub.
+
+## 2026-12-18 — Mission « Clôture propre du portfolio » : Plan prêt
+
+- Revue du site (sécurité, poids, liens, référencement) ; plan en 9 étapes et critères validés par Kinder (« Je valide ») : `docs/PLAN_CLOTURE.md`. Aucune modification du site.
+
 ## 2026-12-17 — Test de Kinder : validé (« Je valide »), mission close; « Le carnet de route » validé avec elle
 
 ## 2026-12-17 — Retrait de Repas en famille et captures refaites (fusionnée dans master, 16d516f, accord écrit de Kinder)

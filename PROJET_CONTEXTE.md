@@ -5,7 +5,7 @@
 > Si une demande sort de ce cadre : poser UNE question avant d'agir.
 
 **Famille** : Perso
-**Dernière mise à jour** : 2026-12-17
+**Dernière mise à jour** : 2026-12-23
 
 ---
 
@@ -13,18 +13,18 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : aucune active — « Mise à jour du contenu » et « Le carnet de route » validées par Kinder après son test sur keamder.com (2026-12-17, « Je valide »), closes
+MISSION : Clôture propre du portfolio — Implémentation
+ÉTAPE : 9/9 — Clôture — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23)
 REPRISE
-  Fait : retrait de Repas en famille, trois captures refaites, légende Hermès sans « Chef », fusionnés dans master (16d516f) et en ligne ; test de Kinder validé le 2026-12-17
-  Reste : en option, refaire la capture Ultimate Frisbee (curseur visible, menu coupé à droite) ; /exercices d'Ultimate Frisbee Manager reste vide, anomalie de l'application, hors portfolio
-  Prochaine action : aucune ; attendre la prochaine mission décidée par Kinder
-  Branche : master à jour, aucune autre branche de travail
-  Date : 2026-12-17
+  Fait : étapes 1 à 6 ; étape 7 (mentions légales) reportée par Kinder le 2026-12-23 (« passe ») ; vérification finale du 2026-12-23 : aucun échec, critères de fin à constater en ligne ; banc N3 vert (547924e) ; branche envoyée
+  Reste : accord écrit de fusion ; après mise en ligne : adresses du critère 1 introuvables, PageSpeed mobile, test de Kinder, étape 8 ; étape 7 quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; clics de Kinder (docs/CLICS_SECURITE.md) non faits au 2026-12-23 : http sans bascule https, ni SPF ni DMARC
+  Prochaine action : sur accord écrit de Kinder, fusionner mission-cloture-propre dans master et envoyer, puis contrôler en ligne les adresses du critère 1 et PageSpeed mobile (90 au moins)
+  Branche : mission-cloture-propre (dépôt portofolio, envoyée, non fusionnée)
+  Date : 2026-12-23
 SERVICES : section 2
 IDÉES PARQUÉES :
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
-  - clavier : faire entrer le focus dans la fenêtre ouverte et le rendre à la fermeture
 ```
 *(Bloc ajouté le 2026-10-30, validé par Kinder.)*
 
@@ -154,6 +154,12 @@ La charte, le plan, les critères (dont le critère de fin) et les phrases de `d
 
 ---
 
+### Décision du 2026-12-18 : mission « Clôture propre du portfolio » validée (« Je valide »)
+
+Le plan et les critères (dont le critère de fin) de `docs/PLAN_CLOTURE.md` sont figés. Le dépôt reste public ; seul le site est publié ; pas de relais Cloudflare. Fusion dans `master` seulement avec l'accord écrit de Kinder.
+
+---
+
 ## 7. FICHIERS DE DOCUMENTATION
 
 | Fichier | Statut | Note |
@@ -167,8 +173,8 @@ La charte, le plan, les critères (dont le critère de fin) et les phrases de `d
 ## 8. SESSION EN COURS
 
 **Graphify :** ☐ Absent → dispensable vu la taille (3 fichiers de code)
-**Objectif de la session :** chantier « Charte de design du portfolio » (2026-12-13)
-**Résultat fin de session :** étapes 1 à 7 faites, vérification finale réussie, branche envoyée ; fusion et test de Kinder à venir
+**Objectif de la session :** clôture de la mission « Clôture propre du portfolio » (2026-12-23)
+**Résultat fin de session :** étapes 1 à 6 faites, étape 7 reportée, vérification finale sans échec, branche envoyée ; fusion, contrôles en ligne et test de Kinder à venir
 
 ---
 
