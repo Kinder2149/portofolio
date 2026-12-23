@@ -3,6 +3,8 @@
 ## 2026-12-23 — Clôture propre, clôture : erreur au chargement corrigée (branche mission-cloture-propre, non fusionnée)
 
 - Étape 7 (mentions légales) reportée par Kinder. Un défilement avant le premier tracé du sentier provoquait une erreur JavaScript intermittente, vue par le banc N3 ; reproduite puis corrigée dans script.js.
+- Vérification finale (session neuve) : aucun échec, aucun défaut bloquant ; critères de fin à constater en ligne après fusion. Mesuré : premier chargement 1,09 Mo (1280 px) et 1,03 Mo (390 px) ; page d'arrivée de chaque lien externe contrôlée, sauf LinkedIn (à cliquer par Kinder).
+- Retouches d'accessibilité issues de la vérification : balise `main`, lien « Voir » de ClipFactory nommé, légende du personnage sans mot isolé. Non repris : vignette Pointe de Rêve un peu pâle.
 
 ## 2026-12-18 — Clôture propre, étape 6 : référencement (branche mission-cloture-propre, non fusionnée)
 
