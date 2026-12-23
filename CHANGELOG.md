@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-23 — « Clôture propre » mise en ligne (fusionnée dans master, ab8f0bc, accord écrit de Kinder), en attente de son test
+
+- Contrôlé sur keamder.com : documents de travail introuvables, pages du site, robots.txt et sitemap.xml affichés. PageSpeed mobile : 100 en performance, accessibilité, bonnes pratiques et SEO.
+
 ## 2026-12-23 — Clôture propre, clôture : erreur au chargement corrigée (branche mission-cloture-propre, non fusionnée)
 
 - Étape 7 (mentions légales) reportée par Kinder. Un défilement avant le premier tracé du sentier provoquait une erreur JavaScript intermittente, vue par le banc N3 ; reproduite puis corrigée dans script.js.
