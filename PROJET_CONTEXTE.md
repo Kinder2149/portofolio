@@ -16,10 +16,10 @@ STATUT DU PROJET : En production
 MISSION : Clôture propre du portfolio — Implémentation
 ÉTAPE : 9/9 — Clôture — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23)
 REPRISE
-  Fait : étapes 1 à 6 ; étape 7 (mentions légales) reportée par Kinder le 2026-12-23 (« passe ») ; banc N3 vert le 2026-12-23 sur le code 626cc4b, après correction d'une erreur au défilement pendant le chargement (script.js)
-  Reste : vérification finale ; fiche et CHANGELOG ; envoi de la branche ; accord écrit de fusion ; après mise en ligne : adresses du critère 1 introuvables, PageSpeed mobile, étape 8 ; étape 7 quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; clics de Kinder (docs/CLICS_SECURITE.md) non faits au 2026-12-23 : http sans bascule https, ni SPF ni DMARC
-  Prochaine action : écrire le prompt de vérification (METHODO/modeles/PROMPT_VERIFICATION.md) et lancer l'agent verificateur sur le critère de fin de docs/PLAN_CLOTURE.md, avec tests/resultats/resume.md et ses captures ; ce qui n'est constatable qu'en ligne = « non vérifié » ; étape 7 hors périmètre
-  Branche : mission-cloture-propre (dépôt portofolio ; locale, non envoyée : le dépôt est public ; envoi prévu après la vérification finale)
+  Fait : étapes 1 à 6 ; étape 7 (mentions légales) reportée par Kinder le 2026-12-23 (« passe ») ; vérification finale du 2026-12-23 : aucun échec, critères de fin à constater en ligne ; banc N3 vert (547924e) ; branche envoyée
+  Reste : accord écrit de fusion ; après mise en ligne : adresses du critère 1 introuvables, PageSpeed mobile, test de Kinder, étape 8 ; étape 7 quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; clics de Kinder (docs/CLICS_SECURITE.md) non faits au 2026-12-23 : http sans bascule https, ni SPF ni DMARC
+  Prochaine action : sur accord écrit de Kinder, fusionner mission-cloture-propre dans master et envoyer, puis contrôler en ligne les adresses du critère 1 et PageSpeed mobile (90 au moins)
+  Branche : mission-cloture-propre (dépôt portofolio, envoyée, non fusionnée)
   Date : 2026-12-23
 SERVICES : section 2
 IDÉES PARQUÉES :
@@ -173,8 +173,8 @@ Le plan et les critères (dont le critère de fin) de `docs/PLAN_CLOTURE.md` son
 ## 8. SESSION EN COURS
 
 **Graphify :** ☐ Absent → dispensable vu la taille (3 fichiers de code)
-**Objectif de la session :** chantier « Charte de design du portfolio » (2026-12-13)
-**Résultat fin de session :** étapes 1 à 7 faites, vérification finale réussie, branche envoyée ; fusion et test de Kinder à venir
+**Objectif de la session :** clôture de la mission « Clôture propre du portfolio » (2026-12-23)
+**Résultat fin de session :** étapes 1 à 6 faites, étape 7 reportée, vérification finale sans échec, branche envoyée ; fusion, contrôles en ligne et test de Kinder à venir
 
 ---
 
