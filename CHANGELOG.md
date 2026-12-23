@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-23 — « Clôture propre » : test sur téléphone validé par Kinder (« Je valide »)
+
+- Restent l'étape 8 (Search Console, en cours) et l'étape 7 (mentions légales, reportée par Kinder).
+
 ## 2026-12-23 — « Clôture propre » mise en ligne (fusionnée dans master, ab8f0bc, accord écrit de Kinder), en attente de son test
 
 - Contrôlé sur keamder.com : documents de travail introuvables, pages du site, robots.txt et sitemap.xml affichés. PageSpeed mobile : 100 en performance, accessibilité, bonnes pratiques et SEO.
