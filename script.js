@@ -124,27 +124,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     title: 'Moneta',
-                    carte: 'Mes comptes personnels, saisis à la main.',
                     pitch: "Une application Android de comptes personnels en saisie manuelle, qui fonctionne hors ligne. Aucune connexion à la banque.",
                     status: 'En pause',
                     image: 'projects/moneta.webp'
                 },
                 {
                     title: 'Nickel',
-                    carte: 'Le ménage, partagé à la maison.',
                     pitch: "Une application pour se répartir le ménage entre les habitants de la maison.",
                     status: 'En test fermé sur le Play Store depuis octobre 2026',
                     image: 'projects/nickel.webp'
                 },
                 {
                     title: 'Le personnage 3D',
-                    carte: 'Celui qui marche à côté de vous.',
                     pitch: "Mon personnage, en 3D : il salue, marche le long du sentier et suit la souris du regard.",
                     status: 'En ligne depuis décembre 2026'
                 },
                 {
                     title: 'Jarvis',
-                    carte: 'Trois essais, trois leçons.',
                     pitch: "Une application sur mon PC en janvier 2026, un outil pour préparer mes missions en août, puis un chat accessible depuis mon téléphone, en août aussi. Aucune version n'est restée ; Hermès a pris la suite.",
                     status: 'Archivé'
                 },
@@ -161,8 +157,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const item = parNom[bloc.dataset.projet];
         const titre = bloc.querySelector('h3');
         if (titre) titre.innerHTML = `<button type="button" class="projet-ouvrir">${titre.textContent}</button>`;
-        const carte = bloc.querySelector('[data-carte]');
-        if (carte) carte.textContent = item.carte;
         bloc.addEventListener('click', e => {
             if (e.target.closest('a')) return;
             // Au retour, le curseur revient au titre du projet, quel que soit l'endroit touché.
@@ -370,7 +364,20 @@ function avancer(){
   for(let i=0;i<20;i++){const m=(a+b)/2; r.getPointAtLength(m).y<cible?a=m:b=m}
   r.style.strokeDasharray=L;
   r.style.strokeDashoffset=calme.matches||document.documentElement.dataset.sentier?0:L-a;
+  raconter(cible);
   dispatchEvent(new Event('sentier'));
+}
+// Les bulles : chacune s'ouvre quand le bout du sentier (ses pieds) arrive à sa halte, et reste ouverte.
+// Sans compagnon (sentier entier), toutes sont ouvertes. Celle de l'accueil n'est jamais masquée.
+function raconter(cible){
+  const haut=innerWidth<=760?84:140, tout=document.documentElement.dataset.sentier;
+  document.querySelectorAll('.etape .bulle,.arrivee .bulle').forEach(b=>{
+    const halte=b.closest('.etape');
+    const y=halte ? halte.querySelector('.balise').getBoundingClientRect().bottom+haut
+                  : b.closest('.arrivee').getBoundingClientRect().top-70; // le bout du sentier, avant l'arrivée
+    if(tout||cible>=y+scrollY) b.classList.add('ouverte');
+  });
+  document.documentElement.classList.add('anime'); // après : une bulle déjà atteinte ne clignote pas
 }
 // Retracé dès que la page change de taille (polices, images, fenêtre).
 let prevu=0;

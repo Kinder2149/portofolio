@@ -316,6 +316,81 @@ def fichiers_moteurs(page, largeur):
     return d
 
 
+BULLES = [  # docs/PLAN_HISTOIRE.md, section 3 : accueil, neuf haltes, arrivée
+    "Moi, c'est Valentin. Suivez-moi, je vous raconte.",
+    "Une vidéo : on demande à une IA de fabriquer des trombones, et elle ne s'arrête plus. J'en ai fait un jeu. Pas d'IA dans mon ordinateur à l'époque : je faisais tout à la main, en cherchant à comprendre.",
+    "Je ne suis pas doué de mes mains, ni pour dessiner, ni pour bricoler. Avec l'IA, mes idées prennent forme quand même. Même moi, en 3D.",
+    "Alors j'ai fabriqué ce qui me manquait : suivre mes séries et mes lectures, réviser, tenir mes comptes, partager le ménage.",
+    "Puis pour les autres : un club, une buvette.",
+    "On m'a aussi confié des boutiques en ligne.",
+    "J'ai voulu mieux travailler avec l'IA, alors j'ai écrit ma méthode. Elle est montée à 28 fichiers. Je l'ai ramenée à 5.",
+    "Je voulais mon Jarvis. J'en ai construit trois versions. Aucune n'est restée, mais j'ai continué.",
+    "Aujourd'hui, j'ai Hermès : une équipe d'agents, sur mon propre serveur. Et Pilotage me montre où en sont mes projets, jusque sur mon téléphone.",
+    "Je trifouillais déjà : des petits sites sur Wix, pour les jeux de piste et les séjours que j'organisais.",
+    "À vous : on fait la suite ensemble ?",
+]
+# Ce qu'on lit : texte, visibilité, dans la largeur, avant le titre.
+LIRE_BULLES = """() => [...document.querySelectorAll('.bulle')].map(b => { const s = getComputedStyle(b),
+    r = b.getBoundingClientRect(), titre = b.parentElement.querySelector('h1, h2');
+    return { texte: b.textContent.replace(/\\s+/g, ' ').trim(), visible: s.opacity === '1' && s.visibility === 'visible' && r.height > 0,
+        large: r.left >= 0 && r.right <= document.documentElement.clientWidth,
+        avant: !!titre && r.bottom <= titre.getBoundingClientRect().top }; })"""
+
+
+def defauts_bulles(page, cas):
+    vu = page.evaluate(LIRE_BULLES)
+    d = [] if [v["texte"] for v in vu] == [f"« {t} »" for t in BULLES] else [f"{cas} : textes des bulles"]
+    d += [f"{cas} : bulle {i} {quoi}" for i, v in enumerate(vu)
+          for cle, quoi in (("visible", "illisible"), ("large", "hors de la largeur"), ("avant", "pas avant le titre"))
+          if not v[cle]]
+    return d
+
+
+@controle("bulles : texte et lisibilité (animations réduites, sans JavaScript, sans 3D)", ["accueil-entier"])
+def bulles(page, largeur):
+    d = defauts_bulles(page, "animations réduites")
+    reglages = dict(viewport={"width": largeur, "height": LARGEURS[largeur]}, locale="fr-FR")
+    for cas in ("sans JavaScript", "sans 3D"):
+        c = page.context.browser.new_context(**reglages, reduced_motion="no-preference",
+                                             java_script_enabled=cas != "sans JavaScript")
+        if cas == "sans 3D":  # économie de données : le compagnon ne part pas
+            c.add_init_script("Object.defineProperty(navigator, 'connection', {value: {saveData: true}})")
+        p = c.new_page()
+        p.goto(page.url, wait_until="load")
+        p.wait_for_timeout(900)
+        d += defauts_bulles(p, cas)
+        d += [f"{cas} : phrase de carte vide" for t in p.locator("[data-carte]").all_text_contents() if not t.strip()]
+        c.close()
+    return d
+
+
+@controle("bulles : ouverture à l'arrivée, restent ouvertes, rien ne bouge", ["accueil"])
+def ouverture_bulles(page, largeur):
+    c = page.context.browser.new_context(viewport={"width": largeur, "height": LARGEURS[largeur]},
+                                         locale="fr-FR", reduced_motion="no-preference")
+    p = c.new_page()
+    p.route("**/avatar.js", lambda route: route.abort())  # le sentier seul : ses pieds sont au bout des pointillés
+    p.goto(page.url, wait_until="load")
+    p.wait_for_timeout(900)
+    ouvertes = lambda: [v["visible"] for v in p.evaluate(LIRE_BULLES)]
+    places = "() => [...document.querySelectorAll('h1, h2')].map(h => h.getBoundingClientRect().top + scrollY)"
+    d = [] if ouvertes() == [True] + [False] * 10 else [f"en haut de page : {ouvertes()}"]
+    avant = p.evaluate(places)
+    for i in range(1, 11):
+        p.evaluate(f"""() => document.querySelectorAll('.bulle')[{i}].scrollIntoView({{block: 'center', behavior: 'instant'}})""")
+        p.wait_for_timeout(500)
+        if not ouvertes()[i]:
+            d.append(f"la bulle {i} ne s'ouvre pas à sa halte")
+    p.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+    p.wait_for_timeout(500)
+    if not all(ouvertes()):
+        d.append("une bulle se referme en remontant")
+    if any(abs(a - b) > 1 for a, b in zip(avant, p.evaluate(places))):
+        d.append("la page bouge à l'ouverture des bulles")
+    c.close()
+    return d
+
+
 # --- Contrôles de mission : le compagnon de route (avatar 3D) ---
 
 POIDS_MAXI = 2_000_000  # octets du premier chargement de l'accueil, texte compressé comme en ligne

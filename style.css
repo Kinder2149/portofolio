@@ -214,3 +214,34 @@ main:only-child>.legal-page:only-child{margin-top:64px;margin-bottom:64px}
 /* hors de la photo : posé sur la page, sous le texte, au-dessus des paysages */
 canvas.compagnon{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;object-fit:cover;object-position:left top}
 canvas.compagnon.sort{z-index:2}
+
+/* --- les bulles du compagnon (maquette docs/maquette_histoire.html) --- */
+.bulle{--encre:#2b3546;position:relative;width:fit-content;max-width:660px;margin:18px 0 44px;padding:20px 28px;background:var(--feuille);color:var(--encre);border:3px solid var(--encre);border-radius:26px 34px 22px 38px/34px 24px 36px 26px;box-shadow:6px 7px 0 rgba(31,38,56,.35);font-size:23px;line-height:1.45;text-align:left}
+.bulle::before{content:"";position:absolute;left:-29px;top:26px;width:32px;height:34px;background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2034'%20preserveAspectRatio='none'%3E%3Cpath%20d='M32%202Q18%2010%200%209Q17%2018%2032%2030Z'%20fill='%23fffdf7'/%3E%3Cpath%20d='M29%202Q18%2010%200%209Q17%2018%2029%2030'%20fill='none'%20stroke='%232b3546'%20stroke-width='3'%20stroke-linejoin='round'%20stroke-linecap='round'%20vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.droite .bulle{margin-left:auto}
+.droite .bulle::before{left:auto;right:-29px;transform:scaleX(-1)}
+/* accueil : contre la photo, pointée vers lui */
+.couverture .bulle{margin:0 0 28px auto}
+.couverture .bulle::before{left:auto;right:-29px;transform:scaleX(-1)}
+/* arrivée : il est resté au-dessus, à gauche */
+.arrivee{padding-top:24px}
+.arrivee .bulle{margin:0 auto 48px max(0px,calc(50% - 590px))}
+.arrivee .bulle::before{left:30px;top:-30px;transform:scaleX(-1) rotate(90deg)}
+/* masquées seulement avec JavaScript et animations permises ; la place est réservée */
+@media(prefers-reduced-motion:no-preference){
+  .anime .etape .bulle,.anime .arrivee .bulle{opacity:0;transform:scale(.6);transform-origin:-28px 48px}
+  .anime .droite .bulle{transform-origin:calc(100% + 28px) 48px}
+  .anime .arrivee .bulle{transform-origin:40px -28px}
+  .anime .bulle.ouverte.ouverte{opacity:1;transform:none;transition:opacity .2s ease-out,transform .3s cubic-bezier(.3,1.4,.5,1)}
+}
+@media(max-width:760px){
+  .bulle,.droite .bulle{margin:14px 0 30px;padding:14px 16px;font-size:18px;box-shadow:4px 5px 0 rgba(31,38,56,.35)}
+  .bulle::before,.droite .bulle::before{left:-13px;right:auto;top:14px;width:14.3px;height:24px;transform:none}
+  .couverture .bulle{margin:0 0 24px}
+  .couverture .bulle::before{left:50%;top:-16px;transform:scaleX(-1) rotate(90deg)}
+  .arrivee{padding-top:20px}
+  .arrivee .bulle{margin:0 0 40px}
+  .arrivee .bulle::before{left:6px;top:-16px;transform:scaleX(-1) rotate(90deg)}
+  .anime .droite .bulle{transform-origin:-12px 26px}
+  .anime .etape .bulle{transform-origin:-12px 26px}
+}

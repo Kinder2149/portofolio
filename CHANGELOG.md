@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Histoire du compagnon, étape 5 : une bulle de bande dessinée par zone (11), ouverte à l'arrivée à la halte et restée ouverte ; phrases de carte écrites dans index.html (lisibles sans JavaScript) ; banc N2 vert ; branche non fusionnée
+
 ## 2026-12-24 — Histoire du compagnon, étape 4 : la page dans l'ordre de l'histoire (11 zones, paysage « aube » ajouté, cartes Moneta, Nickel, personnage 3D et Jarvis en croquis) ; banc N2 vert, accueil 1,74 Mo ; branche non fusionnée
 
 ## 2026-12-24 — Histoire du compagnon, étape 3 : fiches de Moneta, Nickel, du personnage 3D et de Jarvis (script.js, tableau projets ; pas d'image pour les deux dernières), site non affiché modifié
