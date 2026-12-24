@@ -14,6 +14,7 @@ qui reçoit (page, largeur) et rend la liste des défauts (vide = vert).
 """
 import argparse
 import functools
+import gzip
 import re
 import subprocess
 import sys
@@ -289,9 +290,136 @@ def fichiers_moteurs(page, largeur):
     return d
 
 
+# --- Contrôles de mission : le compagnon de route (avatar 3D) ---
+
+POIDS_MAXI = 2_000_000  # octets du premier chargement de l'accueil, texte compressé comme en ligne
+
+
+@controle("compagnon de route : sortie, sentier, retour, fiche, image fixe, poids", ["accueil"])
+def compagnon(page, largeur):
+    # Les autres écrans sont en animations réduites et sans 3D matérielle : il faut un navigateur à part.
+    materiel = ["--enable-gpu", "--ignore-gpu-blocklist"] + (["--use-angle=d3d11"] if sys.platform == "win32" else [])
+    try:
+        navigateur = page.context.browser.browser_type.launch(channel="chrome", args=materiel)
+    except Exception as e:
+        return ["NON CONTRÔLÉ : Google Chrome ne se lance pas (" + str(e).splitlines()[0] + ")"]
+    d = []
+    mobile = largeur < 768
+    reglages = dict(viewport={"width": largeur, "height": LARGEURS[largeur]}, is_mobile=mobile,
+                    has_touch=mobile, locale="fr-FR")
+    etat = "document.querySelector('canvas').avatar.etat()"
+    image_fixe = """(() => { const i = document.querySelector('.perso img');
+        return i.complete && i.naturalWidth > 0 && getComputedStyle(i).opacity === '1'; })()"""
+    try:
+        p = navigateur.new_context(**reglages, reduced_motion="no-preference").new_page()
+        p.on("pageerror", lambda e: d.append(f"erreur de page : {e}"))
+        p.on("console", lambda m: m.type in ("error", "warning") and "GPU stall" not in m.text
+             and d.append("console : " + m.text))
+        Serveur.demandes.clear()
+        p.goto(page.url, wait_until="load")
+        for _ in range(200):  # pas de wait_for_function : la politique de contenu du site l'interdit
+            if p.evaluate("!!document.querySelector('canvas')?.avatar"):
+                break
+            p.wait_for_timeout(200)
+        else:
+            materielle = p.evaluate("""() => { const g = document.createElement('canvas')
+                .getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+                if (!g) return false; const i = g.getExtension('WEBGL_debug_renderer_info');
+                return !(i && /swiftshader|llvmpipe|software/i.test(g.getParameter(i.UNMASKED_RENDERER_WEBGL))); }""")
+            return d + ["le personnage 3D n'apparaît pas" if materielle else
+                        "NON CONTRÔLÉ : ce navigateur n'a pas de 3D matérielle, le compagnon n'a pas été essayé"]
+        p.wait_for_timeout(1500)
+        poids = 0
+        for fichier in Serveur.demandes:
+            octets = fichier.read_bytes()
+            texte = fichier.suffix in (".html", ".js", ".css", ".svg", ".ttf")
+            poids += len(gzip.compress(octets, 6)) if texte else len(octets)
+        print(f"accueil {largeur} : {poids / 1e6:.2f} Mo au premier chargement")
+        if poids >= POIDS_MAXI:
+            d.append(f"accueil trop lourd : {poids / 1e6:.2f} Mo")
+
+        def aller(y):
+            p.evaluate(f"scrollTo({{top: {y}, behavior: 'instant'}})")
+            p.wait_for_timeout(600)
+            for _ in range(60):
+                e = p.evaluate(etat)
+                if e["u"] == e["but"]:
+                    break
+                p.wait_for_timeout(100)
+            return e
+
+        fin = p.evaluate("document.documentElement.scrollHeight - innerHeight")
+        for y in (900, fin // 2, fin):
+            e = aller(y)
+            if not p.evaluate("!!document.querySelector('canvas.compagnon')"):
+                d.append(f"il ne sort pas de la photo (défilement {y})")
+                continue
+            ecart = ((e["pieds"]["x"] - e["bout"]["x"]) ** 2 + (e["pieds"]["y"] - e["bout"]["y"]) ** 2) ** 0.5
+            if ecart > 3:
+                d.append(f"pieds à {ecart:.0f} points du bout du sentier (défilement {y})")
+        aller(0)
+        p.wait_for_timeout(1500)
+        if not p.evaluate("!!document.querySelector('.perso canvas')"):
+            d.append("il ne revient pas dans la photo en haut de page")
+        p.locator(OUVRIR_CONTACT).click()
+        try:
+            p.locator(FICHE_CONTACT).wait_for(state="visible", timeout=3000)
+        except Exception:
+            d.append("la fiche de contact ne s'ouvre pas depuis la photo")
+
+        r = navigateur.new_context(**reglages, reduced_motion="reduce").new_page()
+        r.goto(page.url, wait_until="load")
+        r.wait_for_timeout(3000)
+        if r.evaluate("!!document.querySelector('canvas')") or not r.evaluate(image_fixe):
+            d.append("animations réduites : l'image fixe n'est pas seule dans la photo")
+
+        # Il est déjà sorti quand les animations sont coupées, ou quand la 3D lâche : il ne doit plus réapparaître.
+        for cas in ("animations coupées en route", "3D perdue en route"):
+            q = navigateur.new_context(**reglages, reduced_motion="no-preference").new_page()
+            q.on("pageerror", lambda e: d.append(f"{cas} : erreur de page : {e}"))
+            q.add_init_script("const W = Worker; window.Worker = class extends W { constructor(...a) { super(...a); window.ouvrier3d = this; } }")
+            q.goto(page.url, wait_until="load")
+            for _ in range(200):
+                if q.evaluate("!!document.querySelector('canvas')?.avatar"):
+                    break
+                q.wait_for_timeout(200)
+            q.evaluate("scrollTo({top: 900, behavior: 'instant'})")
+            q.wait_for_timeout(2500)
+            if not q.evaluate("!!document.querySelector('canvas.compagnon')"):
+                d.append(f"{cas} : il n'était pas sorti, cas non essayé")
+                continue
+            if cas.startswith("animations"):
+                q.emulate_media(reduced_motion="reduce")
+            else:
+                q.evaluate("window.ouvrier3d.onmessage({data: {type: 'abandon', raison: ''}})")
+            for y in (1500, 0, 1200):
+                q.evaluate(f"scrollTo({{top: {y}, behavior: 'instant'}})")
+                q.wait_for_timeout(900)
+                if q.evaluate("!!document.querySelector('canvas.compagnon')") or not q.evaluate(image_fixe):
+                    d.append(f"{cas} : l'image fixe n'est pas seule (défilement {y})")
+            if cas.startswith("animations"):
+                q.emulate_media(reduced_motion="no-preference")
+                q.wait_for_timeout(2500)
+                if not q.evaluate("!!document.querySelector('canvas.compagnon')"):
+                    d.append("animations rétablies : il ne repart pas sur le sentier")
+            q.context.close()
+    finally:
+        navigateur.close()
+    return d
+
+
 class Serveur(SimpleHTTPRequestHandler):
+    demandes = []  # fichiers servis, pour mesurer le poids d'un chargement
+
     def log_message(self, *args):
         pass
+
+    def send_head(self):
+        chemin = Path(self.translate_path(self.path))
+        chemin = chemin / "index.html" if chemin.is_dir() else chemin
+        if chemin.is_file():
+            self.demandes.append(chemin)
+        return super().send_head()
 
 
 def version_du_code(racine):

@@ -1,5 +1,20 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Le compagnon de route posé dans le portfolio (branche mission-avatar-route, non fusionnée)
+
+- Le personnage 3D remplace le dessin de l'accueil, marche au bout du sentier et suit la souris (`avatar.js`, `avatar/`, three.js 0.188.0 MIT). Report de la page d'essai validée par Kinder, avec une retouche : la marge vide de la toile est rognée au bord droit (débordement de 4 points à 768 et 1024). `tests/banc.py` contrôle le compagnon.
+- Mesuré (Chrome sans fenêtre avec 3D matérielle, serveur local) : banc vert ; C1 à C8 en 1280 et 390 points ; accueil 1,92 Mo et 1,89 Mo ; 768 et 1024 sans débordement ; redimensionnement correct ; autres pages inchangées.
+- Vérification finale (session neuve) : un défaut bloquant, corrigé : animations réduites activées pendant qu'il est sur la route, il glissait encore sur la page. Même garde quand la 3D lâche en route. Les deux cas sont au banc ; le premier passe au rouge sans la correction. Banc N3 vert ensuite.
+- Non vérifié : vrai téléphone, Safari, Firefox, PageSpeed, service de `avatar.glb.gz` par l'hébergement, sensation à la molette et au doigt. `partage.jpg` et `kinder.webp` gardent l'ancien dessin (décision de Kinder).
+
+## 2026-12-23 — « Clôture propre » : test sur téléphone validé par Kinder (« Je valide »)
+
+- Restent l'étape 8 (Search Console, en cours) et l'étape 7 (mentions légales, reportée par Kinder).
+
+## 2026-12-23 — « Clôture propre » mise en ligne (fusionnée dans master, ab8f0bc, accord écrit de Kinder), en attente de son test
+
+- Contrôlé sur keamder.com : documents de travail introuvables, pages du site, robots.txt et sitemap.xml affichés. PageSpeed mobile : 100 en performance, accessibilité, bonnes pratiques et SEO.
+
 ## 2026-12-23 — Clôture propre, clôture : erreur au chargement corrigée (branche mission-cloture-propre, non fusionnée)
 
 - Étape 7 (mentions légales) reportée par Kinder. Un défilement avant le premier tracé du sentier provoquait une erreur JavaScript intermittente, vue par le banc N3 ; reproduite puis corrigée dans script.js.

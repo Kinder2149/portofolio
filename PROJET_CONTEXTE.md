@@ -5,7 +5,7 @@
 > Si une demande sort de ce cadre : poser UNE question avant d'agir.
 
 **Famille** : Perso
-**Dernière mise à jour** : 2026-12-23
+**Dernière mise à jour** : 2026-12-24
 
 ---
 
@@ -13,14 +13,14 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Clôture propre du portfolio — Implémentation
-ÉTAPE : 9/9 — Clôture — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23)
+MISSION : Le compagnon de route (avatar 3D sur l'accueil) — En cours
+ÉTAPE : 8d (plan : V:\DEV\PROJETS\3D\avatar-kinder\PLAN.md, « Étape 8 révisée ») — Pose dans le portfolio — S — En cours
 REPRISE
-  Fait : étapes 1 à 6 ; étape 7 (mentions légales) reportée par Kinder le 2026-12-23 (« passe ») ; vérification finale du 2026-12-23 : aucun échec, critères de fin à constater en ligne ; banc N3 vert (547924e) ; branche envoyée
-  Reste : accord écrit de fusion ; après mise en ligne : adresses du critère 1 introuvables, PageSpeed mobile, test de Kinder, étape 8 ; étape 7 quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; clics de Kinder (docs/CLICS_SECURITE.md) non faits au 2026-12-23 : http sans bascule https, ni SPF ni DMARC
-  Prochaine action : sur accord écrit de Kinder, fusionner mission-cloture-propre dans master et envoyer, puis contrôler en ligne les adresses du critère 1 et PageSpeed mobile (90 au moins)
-  Branche : mission-cloture-propre (dépôt portofolio, envoyée, non fusionnée)
-  Date : 2026-12-23
+  Fait : page d'essai validée par écrit par Kinder le 2026-12-24 ; pose lancée le même jour sur son accord écrit (« Lance la pose »), exception à la règle d'une seule mission active
+  Reste : pose et contrôles C1 à C8, accord écrit de Kinder pour la fusion, mesure PageSpeed mobile en ligne (90 ou plus), test de Kinder ; puis reprendre « Clôture propre du portfolio », EN PAUSE dans l'attente de Google : étape 8, lecture du plan du site (Search Console > Sitemaps, critère « Opération effectuée » ; le 2026-12-23 : « Impossible de récupérer » ; fichier répondant en ligne le 2026-12-24 ; si rien après quelques jours, le faire renvoyer une fois) ; étape 7 (mentions légales) quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; ses clics docs/CLICS_SECURITE.md, non faits au 2026-12-23
+  Prochaine action : pose faite, banc N3 vert, défaut de la vérification finale corrigé ; demander à Kinder son accord écrit de fusion dans master, puis mesurer PageSpeed mobile en ligne et le faire tester
+  Branche : mission-avatar-route (dépôt portofolio), partie de mission-cloture-propre dont elle contient la fiche et le CHANGELOG à jour
+  Date : 2026-12-24
 SERVICES : section 2
 IDÉES PARQUÉES :
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
@@ -158,6 +158,10 @@ La charte, le plan, les critères (dont le critère de fin) et les phrases de `d
 
 Le plan et les critères (dont le critère de fin) de `docs/PLAN_CLOTURE.md` sont figés. Le dépôt reste public ; seul le site est publié ; pas de relais Cloudflare. Fusion dans `master` seulement avec l'accord écrit de Kinder.
 
+### Décision du 2026-12-24 : le compagnon de route (« Je valide », puis « Lance la pose »)
+
+Le personnage 3D remplace le dessin de la photo d'accueil, marche au bout du sentier au défilement, et sa tête suit la souris. Critères C1 à C8 : `V:\DEV\PROJETS\3D\avatar-kinder\PLAN.md`. Accueil sous 2 Mo, PageSpeed mobile à 90 ou plus. Fusion dans `master` seulement avec l'accord écrit de Kinder.
+
 ---
 
 ## 7. FICHIERS DE DOCUMENTATION
@@ -174,7 +178,7 @@ Le plan et les critères (dont le critère de fin) de `docs/PLAN_CLOTURE.md` son
 
 **Graphify :** ☐ Absent → dispensable vu la taille (3 fichiers de code)
 **Objectif de la session :** clôture de la mission « Clôture propre du portfolio » (2026-12-23)
-**Résultat fin de session :** étapes 1 à 6 faites, étape 7 reportée, vérification finale sans échec, branche envoyée ; fusion, contrôles en ligne et test de Kinder à venir
+**Résultat fin de session :** étapes 1 à 6 faites, étape 7 reportée, vérification finale sans échec, site en ligne et contrôlé ; test de Kinder validé ; étape 8 en cours
 
 ---
 
