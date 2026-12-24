@@ -13,12 +13,12 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Le compagnon de route (avatar 3D sur l'accueil) — En cours
-ÉTAPE : 8d (plan : V:\DEV\PROJETS\3D\avatar-kinder\PLAN.md, « Étape 8 révisée ») — Pose dans le portfolio — S — En cours
+MISSION : Le compagnon de route (avatar 3D sur l'accueil) — En attente de ton test
+ÉTAPE : 8d (plan : V:\DEV\PROJETS\3D\avatar-kinder\PLAN.md, « Étape 8 révisée ») — En ligne depuis le 2026-12-24, test de Kinder attendu
 REPRISE
-  Fait : page d'essai validée par écrit par Kinder le 2026-12-24 ; pose lancée le même jour sur son accord écrit (« Lance la pose »), exception à la règle d'une seule mission active
-  Reste : pose et contrôles C1 à C8, accord écrit de Kinder pour la fusion, mesure PageSpeed mobile en ligne (90 ou plus), test de Kinder ; puis reprendre « Clôture propre du portfolio », EN PAUSE dans l'attente de Google : étape 8, lecture du plan du site (Search Console > Sitemaps, critère « Opération effectuée » ; le 2026-12-23 : « Impossible de récupérer » ; fichier répondant en ligne le 2026-12-24 ; si rien après quelques jours, le faire renvoyer une fois) ; étape 7 (mentions légales) quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; ses clics docs/CLICS_SECURITE.md, non faits au 2026-12-23
-  Prochaine action : pose faite, banc N3 vert, défaut de la vérification finale corrigé ; demander à Kinder son accord écrit de fusion dans master, puis mesurer PageSpeed mobile en ligne et le faire tester
+  Fait : fusionné dans master et en ligne le 2026-12-24 (3b2ce78, accord écrit de Kinder « Mets en ligne ») ; contrôlé sur keamder.com, PageSpeed mobile 100 partout ; page d'essai validée par écrit par Kinder le 2026-12-24 ; pose lancée le même jour sur son accord écrit (« Lance la pose »), exception à la règle d'une seule mission active
+  Reste : test de Kinder sur keamder.com (PC et téléphone) et sa validation écrite ; image de partage partage.jpg (ancien dessin), à sa décision ; puis reprendre « Clôture propre du portfolio », EN PAUSE dans l'attente de Google : étape 8, lecture du plan du site (Search Console > Sitemaps, critère « Opération effectuée » ; le 2026-12-23 : « Impossible de récupérer » ; fichier répondant en ligne le 2026-12-24 ; si rien après quelques jours, le faire renvoyer une fois) ; étape 7 (mentions légales) quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; ses clics docs/CLICS_SECURITE.md, non faits au 2026-12-23
+  Prochaine action : recueillir la validation écrite de Kinder ; ensuite fusionner la fiche et le CHANGELOG avec son accord, supprimer les branches mission-avatar-route et mission-cloture-propre, clore l'étape 9 du projet avatar, reprendre « Clôture propre »
   Branche : mission-avatar-route (dépôt portofolio), partie de mission-cloture-propre dont elle contient la fiche et le CHANGELOG à jour
   Date : 2026-12-24
 SERVICES : section 2
