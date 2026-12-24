@@ -13,13 +13,7 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Retouche des textes (Kinder ne code pas) — En cours
-REPRISE
-  Fait : bulles 1 (trombone), 3 (quotidien) et 7 (Jarvis) réécrites dans index.html, tests/banc.py et docs/PLAN_HISTOIRE.md ; banc vert le 2026-12-24, bulles relues en 1280 et 390 px
-  Reste : accord écrit de Kinder sur les trois textes, dont « je faisais les allers-retours à la main » (déduit de « pas d'IA intégrée au PC, tout à la main », à confirmer), puis fusion et mise en ligne
-  Prochaine action : lire la réponse de Kinder ; accord écrit = fusionner retouche-textes dans master, envoyer, contrôler les trois bulles sur keamder.com ; correction = modifier les textes aux trois endroits et relancer le banc ; critère : keamder.com affiche les textes acceptés
-  Branche : retouche-textes (dépôt Kinder2149/portofolio), contient aussi cloture-histoire (fiche et CHANGELOG, non fusionnée)
-  Date : 2026-12-24
+MISSION : aucune
 SERVICES : section 2
 IDÉES PARQUÉES :
   - retouches visuelles sur téléphone (vues à la vérification du 2026-12-24) : pointe de la bulle d'accueil, fiche « Le personnage 3D » sans image, halte « Pour mon quotidien » très longue
