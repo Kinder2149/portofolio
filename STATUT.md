@@ -2,18 +2,21 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Clôture propre du portfolio — En attente de ton test
-ÉTAPE : 9/9 — Clôture — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23 ; étape 8 après son test)
+MISSION : L'histoire racontée par le compagnon — Plan prêt (validé par écrit par Kinder le 2026-12-24)
+ÉTAPE : 1/7 — Maquette de la halte 1 avec sa bulle — S — En attente de l'accord de Kinder
 REPRISE
-  Fait : étapes 1 à 6 en ligne le 2026-12-23 (fusion ab8f0bc, accord écrit de Kinder) ; contrôlé en ligne : documents de travail introuvables, PageSpeed mobile 100 en performance, accessibilité, bonnes pratiques et SEO ; banc N3 vert ; étape 7 (mentions légales) reportée par Kinder
-  Reste : test de Kinder sur téléphone et validation écrite ; étape 8 (Search Console) avec lui ; étape 7 quand il y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; ses clics docs/CLICS_SECURITE.md (https forcé, SPF/DMARC), non faits au 2026-12-23
-  Prochaine action : demander à Kinder le résultat de son test sur téléphone de https://keamder.com (affichage rapide, chaque bouton au bon endroit, dont LinkedIn) ; s'il valide, guider l'étape 8 : déclarer keamder.com dans Search Console et y envoyer sitemap.xml
-  Branche : mission-cloture-propre (dépôt portofolio) ; site fusionné dans master, seule la mise à jour de la fiche et du CHANGELOG reste à fusionner à la clôture, puis supprimer la branche
-  Date : 2026-12-23
+  Fait : plan, critères et neuf choix validés (docs/PLAN_HISTOIRE.md) ; maquette docs/maquette_histoire.html faite et montrée (5bbc104)
+  Reste : accord sur la maquette, puis étapes 2 à 7 du plan
+  Prochaine action : attendre l'accord écrit de Kinder sur la maquette ; s'il l'accepte, lancer les étapes 2 et suivantes, une à la fois
+  Branche : histoire-du-compagnon (dépôt Kinder2149/portofolio) ; fusion dans master sur accord écrit de Kinder
+  Date : 2026-12-24
 SERVICES : section 2
 IDÉES PARQUÉES :
+  - mission à part : mentions légales (le site propose des devis et n'en a pas) ; demander alors à Kinder SIRET, adresse, téléphone
+  - clics de sécurité de Kinder dans GitHub et Cloudflare (docs/CLICS_SECURITE.md), non faits au 2026-12-23
+  - refaire l'image de partage partage.jpg avec le personnage 3D (ancien dessin)
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
 ```
 
-Envoyé le 2026-12-23 20:50
+Envoyé le 2026-12-24 16:25
