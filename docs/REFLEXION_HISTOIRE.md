@@ -46,8 +46,8 @@ Non trouvé : la date de la vidéo et celle des premiers essais (« trois ans »
 
 ## Comportement proposé
 
-- Le personnage s'arrête à la balise tant que la halte est à l'écran ; la bulle s'ouvre à son arrivée et se referme quand il repart. Dans les deux sens de défilement.
-- Une bulle = trois phrases au plus, dessinée à la main dans le style du carnet, pointe vers lui. Une seule ouverte à la fois.
+- Le personnage s'arrête à la balise tant que la halte est à l'écran ; la bulle s'ouvre à son arrivée et reste affichée quand il repart (proposé le 2026-12-24 : la refermer laisserait un grand vide). Dans les deux sens de défilement.
+- Une bulle = trois phrases au plus, dessinée à la main dans le style du carnet, pointe vers lui.
 - Ordinateur : bulle à côté de lui. Téléphone : bulle dans la largeur du contenu, au-dessus du titre, car il marche dans la marge de gauche. Place réservée d'avance : la page ne saute pas.
 - Animations réduites ou 3D absente : toutes les bulles restent affichées. Le texte est dans la page, lisible aussi par Google et les lecteurs d'écran.
 - État du code : aujourd'hui il est toujours au bout des pointillés et ne s'arrête pas aux balises (`avatar.js`, `viser` et `pas`). Les balises et le sentier sont dans `script.js`. Aucun nouveau service.
@@ -60,4 +60,22 @@ Non trouvé : la date de la vidéo et celle des premiers essais (« trois ans »
 4. **« Trois ans »** : confirmer l'année de la vidéo et des premiers essais.
 5. **Titre d'accueil** « Avant, j'organisais des jeux de piste… » : recommandé de le garder, la halte 9 y répond.
 
-Ensuite : maquette d'une halte avec sa bulle (ordinateur et 390 px), puis figeage, plan et critères. Captures à faire : Monetico, Nickel, Jarvis, avec des données de démonstration.
+## Consignes pour écrire le plan (2026-12-24)
+
+Demande de Kinder : le plan complet d'abord ; une fois validé, une conversation mère neuve confie chaque étape à des sous-sessions. À la question « je peux écrire le plan sur cette base ? », Kinder a répondu « ok ». Base :
+- Plan dans `docs/PLAN_HISTOIRE.md`, au format de `docs/PLAN_CLOTURE.md`, avec le prompt de la mère (gabarit `V:\DEV\METHODO\modeles\PROMPT_LANCER.md`).
+- Première étape : maquette d'une halte avec sa bulle (ordinateur et 390 px), avec un arrêt pour l'accord de Kinder avant la suite. Aucune maquette n'existe encore.
+- Un seul « je valide » couvre le plan, les critères et les choix par défaut : exception à la charte pour la bulle, bulle qui reste affichée, SebARTian montré plus tard, aucune durée écrite, titre d'accueil gardé. Tant qu'il n'a pas dit « je valide », ces choix ne sont pas tranchés.
+- Le chantier ne se lance qu'après la clôture de « Clôture propre du portfolio » (R29).
+- Captures à prévoir : Monetico, Nickel, Jarvis, avec des données de démonstration.
+
+## Pistes techniques (lues dans le code, non essayées)
+
+- Arrêt du personnage : un palier dans `avancer()` (`script.js`). Le bout du tracé suit `scrollY + 0,8 écran` ; à chaque balise il reste bloqué environ 0,45 écran, puis rattrape sur environ 0,35 écran. `avatar.js` lit déjà ce bout (`strokeDashoffset`) : la 3D n'est pas à refaire.
+- Point d'arrêt des pieds : bas de la balise + hauteur du personnage (140 px, 84 px au téléphone) + environ 8 px, sinon la balise cache sa tête (toile derrière elle).
+- Bulle dans le flux de la page, entre `.repere` et `h2`, pointée vers lui ; côté inversé pour les étapes `.droite`.
+- `HALTES` (`script.js`) contient 10 paysages rangés par ordre ; la nouvelle page a 11 zones : en ajouter un, et corriger la condition des étoiles `i===7`.
+- Le tableau `projets` (`script.js`) est à compléter : Monetico, Nickel, Jarvis, personnage 3D.
+- Gestes disponibles (`avatar/scene.js`) : repos, salut, marche, victoire.
+- `tests/banc.py` : ses contrôles des paysages, des projets et du compagnon seront à adapter.
+- À tenir : accueil sous 2 Mo, PageSpeed mobile à 90 au moins, repli sans 3D ou en animations réduites, aucun appel extérieur.
