@@ -13,17 +13,10 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : L'histoire racontée par le compagnon — En attente de ton test (vérifiée, fusionnée et mise en ligne le 2026-12-24)
-ÉTAPE : 7/7 — Clôture — S — En cours
-REPRISE
-  Fait : étapes 1 à 7 ; banc N3 vert ; vérification finale réussie (aucun critère échoué) ; fusion dans master sur accord écrit de Kinder, site mis en ligne ; branche histoire-du-compagnon supprimée
-  Reste : test de Kinder sur keamder.com (ordinateur et téléphone, puis PageSpeed mobile à 90 ou plus) et sa validation écrite
-  À dire à Kinder pour son test : écran Nickel reconstitué (pas pris sur téléphone) ; captures Moneta et Nickel sans barre d'état Android ; rythme de l'arrêt (environ un demi-écran de défilement) à juger ; non bloquant, vu sur les captures : sur téléphone la pointe de la bulle d'accueil vise la ligne du nom plutôt que le personnage, la fiche « Le personnage 3D » sans image fait pâle à côté de l'Escape room, la halte « Pour mon quotidien » (six projets) est très longue sur téléphone
-  Prochaine action : attendre le test de Kinder ; retour = mode retouche, validation écrite = mission close ; critère : validation écrite de Kinder
-  Branche : master (dépôt Kinder2149/portofolio)
-  Date : 2026-12-24
+MISSION : aucune
 SERVICES : section 2
 IDÉES PARQUÉES :
+  - retouches visuelles sur téléphone (vues à la vérification du 2026-12-24) : pointe de la bulle d'accueil, fiche « Le personnage 3D » sans image, halte « Pour mon quotidien » très longue
   - mission à part : mentions légales (le site propose des devis et n'en a pas) ; demander alors à Kinder SIRET, adresse, téléphone
   - clics de sécurité de Kinder dans GitHub et Cloudflare (docs/CLICS_SECURITE.md), non faits au 2026-12-23
   - refaire l'image de partage partage.jpg avec le personnage 3D (ancien dessin)
@@ -94,19 +87,16 @@ portofolio/
 
 ## 4. FONCTIONNALITÉS
 
-**🆕 En ligne, en attente du test de Kinder (mission « L'histoire racontée par le compagnon »)**
+**✅ Stables (en ligne)**
 - La page suit l'ordre de l'histoire, en 11 zones : accueil · Tout part d'un trombone (ClipFactory Empire) · Le déclic (Escape room, Le personnage 3D) · Pour mon quotidien (Vault Watch, Vault Read, FlashCard Memory, Moneta, Nickel, Vie en jeu) · Pour mon entourage (Ultimate Frisbee Manager, Le Comptoir) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Trouver ma méthode (six règles) · À la recherche de Jarvis (trois croquis) · Mon équipe (Hermès, Pilotage) · Et avant l'IA ? (La légende du Graoully et les sites des débuts) · arrivée et contact
 - Une bulle de bande dessinée par zone, ouverte à l'arrivée du personnage et restée ouverte ; toutes lisibles sans animations, sans 3D ou sans JavaScript
 - Le personnage s'arrête à chaque halte puis rattrape le sentier, dans les deux sens
 - Nouvelles fiches : Moneta, Nickel (avec captures), Le personnage 3D, Jarvis
-
-**✅ Stables (en ligne)**
-- Page en carnet de route, en sections : Pour moi (Vault Watch, FlashCard Memory, Vie en jeu, Vault Read) · Pour les associations et les miens (Ultimate Frisbee Manager, Le Comptoir ; Repas en famille retiré du site le 2026-12-17, décision de Kinder) · Pour jouer (ClipFactory Empire, Escape room) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Pour mon équipe d'IA (Hermès, Pilotage) · règles du jeu, débuts, contact (relevé dans `index.html` le 2026-12-16)
 - Compagnon de route : le personnage 3D salue dans la photo, suit le sentier au défilement, sa tête suit la souris (en ligne et validé le 2026-12-24)
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
-- « L'histoire racontée par le compagnon » : en ligne ; test et validation de Kinder à venir
+- Aucune mission ouverte
 
 **❌ Bugs connus**
 - Animations coupées pendant le chargement de la 3D : personnage immobile au lieu de l'image fixe (mineur)
@@ -197,7 +187,7 @@ Le plan, les critères (dont le critère de fin), les textes et les neuf choix d
 
 **Graphify :** ☑ Présent, mis à jour le 2026-12-24
 **Objectif de la session :** « L'histoire racontée par le compagnon », étapes 1 à 7 et vérification finale (2026-12-24)
-**Résultat fin de session :** vérifiée, fusionnée et en ligne ; en attente du test de Kinder
+**Résultat fin de session :** vérifiée, en ligne et validée par Kinder ; mission close
 
 ---
 

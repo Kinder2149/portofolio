@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — « L'histoire racontée par le compagnon » : mission validée par Kinder (« Je valide ») et close
+
 ## 2026-12-24 — Histoire du compagnon mise en ligne (fusion dans master, accord écrit de Kinder), en attente de son test
 
 ## 2026-12-24 — Histoire du compagnon : vérification finale réussie (session neuve), résumé de la mission
