@@ -14,7 +14,7 @@
 ```
 STATUT DU PROJET : En production
 MISSION : L'histoire racontée par le compagnon — Plan prêt (validé par écrit par Kinder le 2026-12-24)
-ÉTAPE : 4/7 — La page dans l'ordre de l'histoire — S — À faire
+ÉTAPE : 4/7 — La page dans l’ordre de l’histoire — S — En cours
 REPRISE
   Fait : étapes 1 à 3 closes. Maquette docs/maquette_histoire.html acceptée par Kinder le 2026-12-24 (« J'accepte la maquette ») ; captures moneta.webp et nickel.webp (2f969b5) ; quatre fiches dans script.js (9edba1c), avec une clé `carte` (phrase de carte) pas encore affichée, à utiliser à l'étape 4 ; personnage 3D et Jarvis sans image (croquis de Jarvis à dessiner à l'étape 4). À dire à Kinder avant son test : l'écran Nickel est reconstitué (pas pris sur téléphone) et les deux captures n'ont pas de barre d'état Android
   Reste : étapes 4, 5, 6 et 7 de docs/PLAN_HISTOIRE.md, puis vérification finale, puis demander à Kinder la fusion, son test et sa validation
