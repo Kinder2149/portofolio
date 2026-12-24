@@ -77,9 +77,11 @@ portofolio/
 ├── style.css
 ├── script.js
 ├── avatar.js · avatar/                  ← personnage 3D de l'accueil (sources : V:\DEV\PROJETS\3D\avatar-kinder)
-├── confidentialite.html · conditions.html
+├── confidentialite.html · conditions.html · 404.html
+├── robots.txt · sitemap.xml · CNAME · _config.yml   ← _config.yml écarte de la publication docs/, tests/ et les .md
 ├── tasknowt/                            ← pages publiques de TaskNow't
-├── tests/banc.py                        ← banc d'essai (`python tests/banc.py`)
+├── tests/banc.py                        ← banc d'essai (`python tests/banc.py`, `--niveau N3` à la clôture)
+├── docs/                                ← plans, réflexions, maquettes (non publié)
 ├── assets/
 └── _archives/
     └── PROFIL_DEVELOPPEUR_KEAMDER.md   ← archivé : profil généré automatiquement, pas un document de projet
@@ -91,13 +93,19 @@ portofolio/
 
 ## 4. FONCTIONNALITÉS
 
-**✅ Stables**
+**🔀 En branche `histoire-du-compagnon`, PAS ENCORE EN LIGNE (mission « L'histoire racontée par le compagnon »)**
+- La page suit l'ordre de l'histoire, en 11 zones : accueil · Tout part d'un trombone (ClipFactory Empire) · Le déclic (Escape room, Le personnage 3D) · Pour mon quotidien (Vault Watch, Vault Read, FlashCard Memory, Moneta, Nickel, Vie en jeu) · Pour mon entourage (Ultimate Frisbee Manager, Le Comptoir) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Trouver ma méthode (six règles) · À la recherche de Jarvis (trois croquis) · Mon équipe (Hermès, Pilotage) · Et avant l'IA ? (La légende du Graoully et les sites des débuts) · arrivée et contact
+- Une bulle de bande dessinée par zone, ouverte à l'arrivée du personnage et restée ouverte ; toutes lisibles sans animations, sans 3D ou sans JavaScript
+- Le personnage s'arrête à chaque halte puis rattrape le sentier, dans les deux sens
+- Nouvelles fiches : Moneta, Nickel (avec captures), Le personnage 3D, Jarvis
+
+**✅ Stables (en ligne)**
 - Page en carnet de route, en sections : Pour moi (Vault Watch, FlashCard Memory, Vie en jeu, Vault Read) · Pour les associations et les miens (Ultimate Frisbee Manager, Le Comptoir ; Repas en famille retiré du site le 2026-12-17, décision de Kinder) · Pour jouer (ClipFactory Empire, Escape room) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Pour mon équipe d'IA (Hermès, Pilotage) · règles du jeu, débuts, contact (relevé dans `index.html` le 2026-12-16)
 - Compagnon de route : le personnage 3D salue dans la photo, suit le sentier au défilement, sa tête suit la souris (en ligne et validé le 2026-12-24)
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
-- Rien en cours ; « Le carnet de route » validé par Kinder le 2026-12-17
+- « L'histoire racontée par le compagnon » : codée en branche, vérification finale, fusion et test de Kinder à venir
 
 **❌ Bugs connus**
 - Animations coupées pendant le chargement de la 3D : personnage immobile au lieu de l'image fixe (mineur)

@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Histoire du compagnon, étape 7 : clôture préparée (banc N3 vert, date du plan du site, fiche à jour, prompt de vérification) ; vérification finale à lancer ; branche non fusionnée
+
 ## 2026-12-24 — Histoire du compagnon, étape 6 : le personnage s'arrête à chaque halte puis rattrape le sentier sans saut (les deux sens) ; bulle d'arrivée à côté de lui ; banc N2 vert ; branche non fusionnée
 
 ## 2026-12-24 — Histoire du compagnon, étape 5 : une bulle de bande dessinée par zone (11), ouverte à l'arrivée à la halte et restée ouverte ; phrases de carte écrites dans index.html (lisibles sans JavaScript) ; banc N2 vert ; branche non fusionnée
