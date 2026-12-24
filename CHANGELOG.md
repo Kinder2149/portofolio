@@ -1,5 +1,12 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Histoire du compagnon : vérification finale réussie (session neuve), résumé de la mission
+
+- La page suit l'ordre de l'histoire en 11 zones, avec une bulle par zone ; le personnage s'arrête à chaque halte ; fiches Moneta, Nickel, Le personnage 3D et Jarvis ajoutées, les autres fiches inchangées.
+- Verdicts : aucun critère échoué. Non vérifiés avant mise en ligne : arrêt aux haltes à la sensation, PageSpeed mobile.
+- Étape 1 : maquette de la halte 1 acceptée par Kinder le 2026-12-24 (commit b225316).
+- Branche histoire-du-compagnon envoyée, non fusionnée : accord écrit de Kinder attendu.
+
 ## 2026-12-24 — Histoire du compagnon, étape 7 : clôture préparée (banc N3 vert, date du plan du site, fiche à jour, prompt de vérification) ; vérification finale à lancer ; branche non fusionnée
 
 ## 2026-12-24 — Histoire du compagnon, étape 6 : le personnage s'arrête à chaque halte puis rattrape le sentier sans saut (les deux sens) ; bulle d'arrivée à côté de lui ; banc N2 vert ; branche non fusionnée

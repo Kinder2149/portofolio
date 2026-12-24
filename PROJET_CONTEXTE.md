@@ -13,12 +13,13 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : L'histoire racontée par le compagnon — Plan prêt (validé par écrit par Kinder le 2026-12-24)
+MISSION : L'histoire racontée par le compagnon — En chantier (vérification finale réussie le 2026-12-24, fusion à accorder par Kinder)
 ÉTAPE : 7/7 — Clôture — S — En cours
 REPRISE
-  Fait : étapes 1 à 7 faites (4 : 7fa2898 ; 5 : e2bbbe7 ; 6 : 07963c1 ; 7 : 5e08f2b et 0d6ff75), banc N3 vert sur 5e08f2b (22 contrôles, 14 écrans, accueil 1,74 Mo), prompt de vérification écrit, sitemap daté, fiche (sections 3 et 4) et CHANGELOG à jour ; rien n'est fusionné ni en ligne
-  Reste : vérification finale par une session neuve, C5, C7, C9 ; puis demander à Kinder la fusion (accord écrit), son test sur keamder.com et sa validation écrite. Avant son test, lui dire : l'écran Nickel est reconstitué (pas pris sur téléphone), les deux captures n'ont pas de barre d'état Android, et le rythme de l'arrêt aux haltes (environ un demi-écran de défilement) est à juger par lui
-  Prochaine action : lancer l'agent verificateur (sans paramètre de modèle) avec docs/PROMPT_VERIFICATION.md ; critère : un verdict écrit par critère (échec : R10) ; continuer seul, arrêts aux cas de R12 seulement
+  Fait : étapes 1 à 7 ; banc N3 vert sur 5e08f2b (22 contrôles, 14 écrans, accueil 1,74 Mo) ; vérification finale par une session neuve : aucun critère échoué ; fiches existantes inchangées et branche envoyée constatées par le lecteur ; documentation à jour ; rien n'est fusionné ni en ligne
+  Reste : accord écrit de Kinder pour la fusion, son test sur keamder.com (ordinateur et téléphone, puis PageSpeed mobile) et sa validation écrite. Non vérifié tant que le site n'est pas en ligne : arrêt aux haltes à la sensation, PageSpeed à 90 ou plus
+  À dire à Kinder pour son test : écran Nickel reconstitué (pas pris sur téléphone) ; captures Moneta et Nickel sans barre d'état Android ; rythme de l'arrêt (environ un demi-écran de défilement) à juger ; non bloquant, vu sur les captures : sur téléphone la pointe de la bulle d'accueil vise la ligne du nom plutôt que le personnage, la fiche « Le personnage 3D » sans image fait pâle à côté de l'Escape room, la halte « Pour mon quotidien » (six projets) est très longue sur téléphone
+  Prochaine action : attendre l'accord de fusion de Kinder ; ensuite fusionner dans master et passer la mission « En attente de ton test » ; critère : keamder.com affiche la page dans l'ordre de l'histoire
   Branche : histoire-du-compagnon (dépôt Kinder2149/portofolio)
   Date : 2026-12-24
 SERVICES : section 2
@@ -105,7 +106,7 @@ portofolio/
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
-- « L'histoire racontée par le compagnon » : codée en branche, vérification finale, fusion et test de Kinder à venir
+- « L'histoire racontée par le compagnon » : codée en branche et vérifiée ; fusion et test de Kinder à venir
 
 **❌ Bugs connus**
 - Animations coupées pendant le chargement de la 3D : personnage immobile au lieu de l'image fixe (mineur)
@@ -195,8 +196,8 @@ Le plan, les critères (dont le critère de fin), les textes et les neuf choix d
 ## 8. SESSION EN COURS
 
 **Graphify :** ☑ Présent, mis à jour le 2026-12-24
-**Objectif de la session :** poser le personnage 3D sur l'accueil (2026-12-24)
-**Résultat fin de session :** en ligne, vérifié et validé par Kinder ; « Clôture propre » reprend
+**Objectif de la session :** « L'histoire racontée par le compagnon », étapes 1 à 7 et vérification finale (2026-12-24)
+**Résultat fin de session :** codée et vérifiée en branche, aucun critère échoué ; en attente de l'accord de fusion de Kinder
 
 ---
 
