@@ -3,11 +3,11 @@
 ```
 STATUT DU PROJET : En production
 MISSION : L'histoire racontée par le compagnon — Plan prêt (validé par écrit par Kinder le 2026-12-24)
-ÉTAPE : 1/7 — Maquette de la halte 1 avec sa bulle — S — En attente de l'accord de Kinder
+ÉTAPE : 2/7 — Captures de Moneta et de Nickel — S — En cours
 REPRISE
-  Fait : plan, critères et neuf choix validés (docs/PLAN_HISTOIRE.md) ; maquette docs/maquette_histoire.html faite et montrée (5bbc104)
-  Reste : accord sur la maquette, puis étapes 2 à 7 du plan
-  Prochaine action : attendre l'accord écrit de Kinder sur la maquette ; s'il l'accepte, lancer les étapes 2 et suivantes, une à la fois
+  Fait : étape 1 close, maquette docs/maquette_histoire.html acceptée par Kinder le 2026-12-24 (« J'accepte la maquette »)
+  Reste : étapes 2 à 7 du plan
+  Prochaine action : étapes 2 puis 3, une à la fois ; arrêts seulement aux cas de R12 ; fusion sur accord écrit de Kinder
   Branche : histoire-du-compagnon (dépôt Kinder2149/portofolio) ; fusion dans master sur accord écrit de Kinder
   Date : 2026-12-24
 SERVICES : section 2
@@ -19,4 +19,4 @@ IDÉES PARQUÉES :
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
 ```
 
-Envoyé le 2026-12-24 16:25
+Envoyé le 2026-12-24 16:31
