@@ -13,16 +13,17 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Le compagnon de route (avatar 3D sur l'accueil) — En cours
-ÉTAPE : 8d (plan : V:\DEV\PROJETS\3D\avatar-kinder\PLAN.md, « Étape 8 révisée ») — Pose dans le portfolio — S — En cours
+MISSION : Clôture propre du portfolio — En cours (test sur téléphone validé par écrit par Kinder le 2026-12-23)
+ÉTAPE : 8/9 — Déclaration à Google (Search Console), avec Kinder — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23)
 REPRISE
-  Fait : page d'essai validée par écrit par Kinder le 2026-12-24 ; pose lancée le même jour sur son accord écrit (« Lance la pose »), exception à la règle d'une seule mission active
-  Reste : pose et contrôles C1 à C8, accord écrit de Kinder pour la fusion, mesure PageSpeed mobile en ligne (90 ou plus), test de Kinder ; puis reprendre « Clôture propre du portfolio », EN PAUSE dans l'attente de Google : étape 8, lecture du plan du site (Search Console > Sitemaps, critère « Opération effectuée » ; le 2026-12-23 : « Impossible de récupérer » ; fichier répondant en ligne le 2026-12-24 ; si rien après quelques jours, le faire renvoyer une fois) ; étape 7 (mentions légales) quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; ses clics docs/CLICS_SECURITE.md, non faits au 2026-12-23
-  Prochaine action : pose faite, banc N3 vert, défaut de la vérification finale corrigé ; demander à Kinder son accord écrit de fusion dans master, puis mesurer PageSpeed mobile en ligne et le faire tester
-  Branche : mission-avatar-route (dépôt portofolio), partie de mission-cloture-propre dont elle contient la fiche et le CHANGELOG à jour
+  Fait : « Le compagnon de route » (avatar 3D) close le 2026-12-24, validée par écrit par Kinder ; étapes 1 à 6 en ligne le 2026-12-23 (fusion ab8f0bc, accord écrit de Kinder) ; contrôlé en ligne : documents de travail introuvables, PageSpeed mobile 100 en performance, accessibilité, bonnes pratiques et SEO ; banc N3 vert ; étape 7 (mentions légales) reportée par Kinder ; test sur téléphone validé par écrit par Kinder le 2026-12-23 (« Je valide »)
+  Reste : étape 8, seule la lecture du plan du site par Google manque (domaine validé et plan envoyé par Kinder le 2026-12-23 ; état affiché : « Impossible de récupérer », 0 page ; fichier contrôlé en ligne le même jour : lisible, valide, 5 pages qui répondent) ; étape 7 quand il y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; ses clics docs/CLICS_SECURITE.md (https forcé, SPF/DMARC), non faits au 2026-12-23
+  Prochaine action : demander à Kinder l'état affiché dans Search Console > Sitemaps (page à sa connexion ; fichier répondant en ligne le 2026-12-24) ; critère : « Opération effectuée » ; ensuite, demander son accord écrit pour fusionner la fiche et le CHANGELOG, et clore. Si toujours « Impossible de récupérer » après quelques jours : contrôler le fichier, puis le faire renvoyer une fois
+  Branche : aucune ouverte pour cette mission (tout est dans master depuis le 2026-12-24) ; en créer une au prochain changement
   Date : 2026-12-24
 SERVICES : section 2
 IDÉES PARQUÉES :
+  - refaire l'image de partage partage.jpg avec le personnage 3D (ancien dessin)
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
 ```
@@ -73,6 +74,7 @@ portofolio/
 ├── index.html
 ├── style.css
 ├── script.js
+├── avatar.js · avatar/                  ← personnage 3D de l'accueil (sources : V:\DEV\PROJETS\3D\avatar-kinder)
 ├── confidentialite.html · conditions.html
 ├── tasknowt/                            ← pages publiques de TaskNow't
 ├── tests/banc.py                        ← banc d'essai (`python tests/banc.py`)
@@ -89,12 +91,14 @@ portofolio/
 
 **✅ Stables**
 - Page en carnet de route, en sections : Pour moi (Vault Watch, FlashCard Memory, Vie en jeu, Vault Read) · Pour les associations et les miens (Ultimate Frisbee Manager, Le Comptoir ; Repas en famille retiré du site le 2026-12-17, décision de Kinder) · Pour jouer (ClipFactory Empire, Escape room) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Pour mon équipe d'IA (Hermès, Pilotage) · règles du jeu, débuts, contact (relevé dans `index.html` le 2026-12-16)
+- Compagnon de route : le personnage 3D salue dans la photo, suit le sentier au défilement, sa tête suit la souris (en ligne et validé le 2026-12-24)
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
 - Rien en cours ; « Le carnet de route » validé par Kinder le 2026-12-17
 
 **❌ Bugs connus**
+- Animations coupées pendant le chargement de la 3D : personnage immobile au lieu de l'image fixe (mineur)
 - Aucun bloquant ; capture Ultimate Frisbee à refaire en option (voir bloc STATUT)
 
 **🔒 Hors scope**
@@ -176,9 +180,9 @@ Le personnage 3D remplace le dessin de la photo d'accueil, marche au bout du sen
 
 ## 8. SESSION EN COURS
 
-**Graphify :** ☐ Absent → dispensable vu la taille (3 fichiers de code)
-**Objectif de la session :** clôture de la mission « Clôture propre du portfolio » (2026-12-23)
-**Résultat fin de session :** étapes 1 à 6 faites, étape 7 reportée, vérification finale sans échec, site en ligne et contrôlé ; test de Kinder validé ; étape 8 en cours
+**Graphify :** ☑ Présent, mis à jour le 2026-12-24
+**Objectif de la session :** poser le personnage 3D sur l'accueil (2026-12-24)
+**Résultat fin de session :** en ligne, vérifié et validé par Kinder ; « Clôture propre » reprend
 
 ---
 

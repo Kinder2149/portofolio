@@ -1,5 +1,13 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — « Le compagnon de route » : mission validée par Kinder (« Je valide ») et close
+
+- « Clôture propre » reprend : lecture du plan du site par Google, mentions légales, réglages de sécurité.
+
+## 2026-12-24 — Le compagnon de route mis en ligne (fusionné dans master, 3b2ce78, accord écrit de Kinder), en attente de son test
+
+- Contrôlé sur keamder.com : salut, route, victoire, aucune erreur ; fichiers 3D servis à l'identique ; documents de travail introuvables. PageSpeed mobile : 100 en performance, accessibilité, bonnes pratiques et SEO (la machine de Google n'a peut-être pas chargé la 3D : non établi).
+
 ## 2026-12-24 — Le compagnon de route posé dans le portfolio (branche mission-avatar-route, non fusionnée)
 
 - Le personnage 3D remplace le dessin de l'accueil, marche au bout du sentier et suit la souris (`avatar.js`, `avatar/`, three.js 0.188.0 MIT). Report de la page d'essai validée par Kinder, avec une retouche : la marge vide de la toile est rognée au bord droit (débordement de 4 points à 768 et 1024). `tests/banc.py` contrôle le compagnon.
