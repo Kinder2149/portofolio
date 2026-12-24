@@ -24,7 +24,7 @@ La page raconte son histoire dans l'ordre. Le personnage descend le sentier, s'a
 | # | Titre | Bulle | Projets, dans l'ordre |
 |---|---|---|---|
 | 0 | (accueil inchangé) | « Moi, c'est Valentin. Suivez-moi, je vous raconte. » | aucun |
-| 1 | Tout part d'un trombone | « Une vidéo : on demande à une IA de fabriquer des trombones, et elle ne s'arrête plus. J'ai voulu en faire un jeu, sans savoir coder : c'est l'IA qui écrivait le code. Elle n'était pas encore dans mon ordinateur, alors je faisais les allers-retours à la main, en cherchant à comprendre. » | ClipFactory Empire |
+| 1 | Tout part d'un trombone | « Une vidéo sur les risques de l'IA : on lui demande de fabriquer des trombones, et elle finit par y sacrifier le monde entier. J'ai voulu en faire un jeu, sans savoir coder : c'est l'IA qui écrivait le code. Elle n'était pas encore dans mon ordinateur, alors je faisais les allers-retours à la main, en cherchant à comprendre. » | ClipFactory Empire |
 | 2 | Le déclic | « Je ne suis pas doué de mes mains, ni pour dessiner, ni pour bricoler. Avec l'IA, mes idées prennent forme quand même. Même moi, en 3D. » | Escape room, Le personnage 3D |
 | 3 | Pour mon quotidien | « Alors j'ai imaginé ce qui me manquait, et l'IA l'a codé : suivre mes séries et mes lectures, réviser, tenir mes comptes, partager le ménage. » | Vault Watch, Vault Read, FlashCard Memory, Moneta, Nickel, Vie en jeu |
 | 4 | Pour mon entourage | « Puis pour les autres : un club, une buvette. » | Ultimate Frisbee Manager, Le Comptoir |

@@ -318,7 +318,7 @@ def fichiers_moteurs(page, largeur):
 
 BULLES = [  # docs/PLAN_HISTOIRE.md, section 3 : accueil, neuf haltes, arrivée
     "Moi, c'est Valentin. Suivez-moi, je vous raconte.",
-    "Une vidéo : on demande à une IA de fabriquer des trombones, et elle ne s'arrête plus. J'ai voulu en faire un jeu, sans savoir coder : c'est l'IA qui écrivait le code. Elle n'était pas encore dans mon ordinateur, alors je faisais les allers-retours à la main, en cherchant à comprendre.",
+    "Une vidéo sur les risques de l'IA : on lui demande de fabriquer des trombones, et elle finit par y sacrifier le monde entier. J'ai voulu en faire un jeu, sans savoir coder : c'est l'IA qui écrivait le code. Elle n'était pas encore dans mon ordinateur, alors je faisais les allers-retours à la main, en cherchant à comprendre.",
     "Je ne suis pas doué de mes mains, ni pour dessiner, ni pour bricoler. Avec l'IA, mes idées prennent forme quand même. Même moi, en 3D.",
     "Alors j'ai imaginé ce qui me manquait, et l'IA l'a codé : suivre mes séries et mes lectures, réviser, tenir mes comptes, partager le ménage.",
     "Puis pour les autres : un club, une buvette.",
