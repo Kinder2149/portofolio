@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Histoire du compagnon, étape 2 : captures de Moneta et de Nickel (assets/projects/, 720 x 1600, données inventées), site non modifié
+
 ## 2026-12-24 — Histoire du compagnon, étape 1 : maquette de la halte 1 avec sa bulle (docs/maquette_histoire.html), site non modifié, en attente de l'accord de Kinder
 
 ## 2026-12-24 — « Clôture propre du portfolio » close par Kinder
