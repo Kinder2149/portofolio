@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Retouche : la bulle du trombone dit le vrai sujet de la vidéo (branche retouche-trombone, non fusionnée)
+
+- Contexte donné par Kinder : une vidéo sur les risques de l'IA, avec l'exemple de la machine à trombones (principe du jeu https://www.decisionproblem.com/paperclips/). Texte en attente de son accord.
+
 ## 2026-12-24 — Retouche : trois bulles ne laissent plus croire que Kinder code (mise en ligne, accord écrit de Kinder)
 
 - Demande de Kinder : « je ne sais pas coder ». Bulles 1 (trombone), 3 (quotidien) et 7 (Jarvis) réécrites : l'IA code, il imagine et dirige. Textes acceptés par Kinder (« Oui, mets en ligne »).

@@ -13,7 +13,13 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : aucune
+MISSION : Retouche de la bulle du trombone — En cours
+REPRISE
+  Fait : bulle 1 réécrite d'après le contexte de Kinder (vidéo sur les risques de l'IA, exemple de la machine à trombones) dans index.html, tests/banc.py et docs/PLAN_HISTOIRE.md ; banc vert le 2026-12-24
+  Reste : accord écrit de Kinder sur le texte, puis fusion et mise en ligne
+  Prochaine action : lire la réponse de Kinder ; accord écrit = fusionner retouche-trombone dans master, envoyer, contrôler la bulle sur keamder.com, remettre « MISSION : aucune » ; critère : keamder.com affiche le texte accepté
+  Branche : retouche-trombone (dépôt Kinder2149/portofolio)
+  Date : 2026-12-24
 SERVICES : section 2
 IDÉES PARQUÉES :
   - retouches visuelles sur téléphone (vues à la vérification du 2026-12-24) : pointe de la bulle d'accueil, fiche « Le personnage 3D » sans image, halte « Pour mon quotidien » très longue
