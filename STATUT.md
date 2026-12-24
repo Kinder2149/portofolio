@@ -3,10 +3,10 @@
 ```
 STATUT DU PROJET : En production
 MISSION : L'histoire racontée par le compagnon — Plan prêt (validé par écrit par Kinder le 2026-12-24)
-ÉTAPE : 2/7 — Captures de Moneta et de Nickel — S — En cours
+ÉTAPE : 3/7 — Fiches de Moneta, Nickel, personnage 3D et Jarvis — H — En cours
 REPRISE
   Fait : étape 1 close, maquette docs/maquette_histoire.html acceptée par Kinder le 2026-12-24 (« J'accepte la maquette »)
-  Reste : étapes 2 à 7 du plan
+  Reste : étapes 3 à 7 du plan (étape 2 close, captures 2f969b5)
   Prochaine action : étapes 2 puis 3, une à la fois ; arrêts seulement aux cas de R12 ; fusion sur accord écrit de Kinder
   Branche : histoire-du-compagnon (dépôt Kinder2149/portofolio) ; fusion dans master sur accord écrit de Kinder
   Date : 2026-12-24
@@ -19,4 +19,4 @@ IDÉES PARQUÉES :
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
 ```
 
-Envoyé le 2026-12-24 16:31
+Envoyé le 2026-12-24 16:34
