@@ -24,13 +24,13 @@ La page raconte son histoire dans l'ordre. Le personnage descend le sentier, s'a
 | # | Titre | Bulle | Projets, dans l'ordre |
 |---|---|---|---|
 | 0 | (accueil inchangé) | « Moi, c'est Valentin. Suivez-moi, je vous raconte. » | aucun |
-| 1 | Tout part d'un trombone | « Une vidéo : on demande à une IA de fabriquer des trombones, et elle ne s'arrête plus. J'en ai fait un jeu. Pas d'IA dans mon ordinateur à l'époque : je faisais tout à la main, en cherchant à comprendre. » | ClipFactory Empire |
+| 1 | Tout part d'un trombone | « Une vidéo : on demande à une IA de fabriquer des trombones, et elle ne s'arrête plus. J'ai voulu en faire un jeu, sans savoir coder : c'est l'IA qui écrivait le code. Elle n'était pas encore dans mon ordinateur, alors je faisais les allers-retours à la main, en cherchant à comprendre. » | ClipFactory Empire |
 | 2 | Le déclic | « Je ne suis pas doué de mes mains, ni pour dessiner, ni pour bricoler. Avec l'IA, mes idées prennent forme quand même. Même moi, en 3D. » | Escape room, Le personnage 3D |
-| 3 | Pour mon quotidien | « Alors j'ai fabriqué ce qui me manquait : suivre mes séries et mes lectures, réviser, tenir mes comptes, partager le ménage. » | Vault Watch, Vault Read, FlashCard Memory, Moneta, Nickel, Vie en jeu |
+| 3 | Pour mon quotidien | « Alors j'ai imaginé ce qui me manquait, et l'IA l'a codé : suivre mes séries et mes lectures, réviser, tenir mes comptes, partager le ménage. » | Vault Watch, Vault Read, FlashCard Memory, Moneta, Nickel, Vie en jeu |
 | 4 | Pour mon entourage | « Puis pour les autres : un club, une buvette. » | Ultimate Frisbee Manager, Le Comptoir |
 | 5 | Pour des clients | « On m'a aussi confié des boutiques en ligne. » | OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne |
 | 6 | Trouver ma méthode | « J'ai voulu mieux travailler avec l'IA, alors j'ai écrit ma méthode. Elle est montée à 28 fichiers. Je l'ai ramenée à 5. » | Les six règles du jeu, inchangées |
-| 7 | À la recherche de Jarvis | « Je voulais mon Jarvis. J'en ai construit trois versions. Aucune n'est restée, mais j'ai continué. » | Jarvis (trois croquis) |
+| 7 | À la recherche de Jarvis | « Je voulais mon Jarvis. J'en ai fait construire trois versions par l'IA. Aucune n'est restée, mais j'ai continué. » | Jarvis (trois croquis) |
 | 8 | Mon équipe | « Aujourd'hui, j'ai Hermès : une équipe d'agents, sur mon propre serveur. Et Pilotage me montre où en sont mes projets, jusque sur mon téléphone. » | Hermès, Pilotage |
 | 9 | Et avant l'IA ? | « Je trifouillais déjà : des petits sites sur Wix, pour les jeux de piste et les séjours que j'organisais. » | La légende du Graoully, puis les quatre sites des débuts |
 | 10 | (arrivée inchangée) | « À vous : on fait la suite ensemble ? » | contact |

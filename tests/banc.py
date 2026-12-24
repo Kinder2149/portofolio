@@ -318,13 +318,13 @@ def fichiers_moteurs(page, largeur):
 
 BULLES = [  # docs/PLAN_HISTOIRE.md, section 3 : accueil, neuf haltes, arrivée
     "Moi, c'est Valentin. Suivez-moi, je vous raconte.",
-    "Une vidéo : on demande à une IA de fabriquer des trombones, et elle ne s'arrête plus. J'en ai fait un jeu. Pas d'IA dans mon ordinateur à l'époque : je faisais tout à la main, en cherchant à comprendre.",
+    "Une vidéo : on demande à une IA de fabriquer des trombones, et elle ne s'arrête plus. J'ai voulu en faire un jeu, sans savoir coder : c'est l'IA qui écrivait le code. Elle n'était pas encore dans mon ordinateur, alors je faisais les allers-retours à la main, en cherchant à comprendre.",
     "Je ne suis pas doué de mes mains, ni pour dessiner, ni pour bricoler. Avec l'IA, mes idées prennent forme quand même. Même moi, en 3D.",
-    "Alors j'ai fabriqué ce qui me manquait : suivre mes séries et mes lectures, réviser, tenir mes comptes, partager le ménage.",
+    "Alors j'ai imaginé ce qui me manquait, et l'IA l'a codé : suivre mes séries et mes lectures, réviser, tenir mes comptes, partager le ménage.",
     "Puis pour les autres : un club, une buvette.",
     "On m'a aussi confié des boutiques en ligne.",
     "J'ai voulu mieux travailler avec l'IA, alors j'ai écrit ma méthode. Elle est montée à 28 fichiers. Je l'ai ramenée à 5.",
-    "Je voulais mon Jarvis. J'en ai construit trois versions. Aucune n'est restée, mais j'ai continué.",
+    "Je voulais mon Jarvis. J'en ai fait construire trois versions par l'IA. Aucune n'est restée, mais j'ai continué.",
     "Aujourd'hui, j'ai Hermès : une équipe d'agents, sur mon propre serveur. Et Pilotage me montre où en sont mes projets, jusque sur mon téléphone.",
     "Je trifouillais déjà : des petits sites sur Wix, pour les jeux de piste et les séjours que j'organisais.",
     "À vous : on fait la suite ensemble ?",

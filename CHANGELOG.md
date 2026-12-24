@@ -1,5 +1,9 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Retouche : trois bulles ne laissent plus croire que Kinder code (branche retouche-textes, non fusionnée)
+
+- Demande de Kinder : « je ne sais pas coder ». Bulles 1 (trombone), 3 (quotidien) et 7 (Jarvis) réécrites : l'IA code, il imagine et dirige. Textes en attente de son accord.
+
 ## 2026-12-24 — « L'histoire racontée par le compagnon » : mission validée par Kinder (« Je valide ») et close
 
 ## 2026-12-24 — Histoire du compagnon mise en ligne (fusion dans master, accord écrit de Kinder), en attente de son test
