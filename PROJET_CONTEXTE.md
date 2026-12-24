@@ -16,9 +16,9 @@ STATUT DU PROJET : En production
 MISSION : Clôture propre du portfolio — En cours (test sur téléphone validé par écrit par Kinder le 2026-12-23)
 ÉTAPE : 8/9 — Déclaration à Google (Search Console), avec Kinder — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23)
 REPRISE
-  Fait : étapes 1 à 6 en ligne et test sur téléphone validé par Kinder ; domaine validé et plan du site envoyé à Google (2026-12-23), contrôlé en ligne le 2026-12-24 (répond, 5 pages) ; mission suivante « L'histoire racontée par le compagnon » : plan complet écrit et présenté à Kinder le 2026-12-24 (docs/PLAN_HISTOIRE.md), non validé
-  Reste : « je valide » de Kinder sur docs/PLAN_HISTOIRE.md ; étape 8, lecture du plan du site par Google, puis clôture de la mission en cours sur accord écrit de Kinder ; étape 7 (mentions légales) : décider si elle sort de la mission pour permettre sa clôture (SIRET, adresse, téléphone à lui demander seulement quand il y revient) ; ses clics docs/CLICS_SECURITE.md, non faits au 2026-12-23 ; puis conversation mère neuve avec le prompt du plan (§ 6)
-  Prochaine action : recueillir la réponse de Kinder sur docs/PLAN_HISTOIRE.md ; s'il dit « je valide », inscrire ses choix (§ 2) en section 6 et marquer le plan validé, sans lancer le chantier ; sinon corriger le plan et le lui représenter. Dans le même message, lui demander l'état affiché dans Search Console > Sitemaps (attendu : « Opération effectuée » ; si toujours « Impossible de récupérer » après quelques jours, le faire renvoyer une fois) ; critère : sa réponse est écrite dans la fiche
+  Fait : étapes 1 à 6 en ligne et test sur téléphone validé par Kinder ; domaine validé et plan du site envoyé à Google (2026-12-23), contrôlé en ligne le 2026-12-24 (répond, 5 pages) ; mission suivante « L'histoire racontée par le compagnon » : plan, critères et choix validés par Kinder le 2026-12-24 (« Je valide »), docs/PLAN_HISTOIRE.md, chantier non lancé
+  Reste : étape 8, lecture du plan du site par Google ; étape 7 (mentions légales) : Kinder n'a pas encore dit si elle sort de la mission pour en permettre la clôture (recommandé : mission à part ; SIRET, adresse, téléphone à lui demander seulement quand il y revient) ; ses clics docs/CLICS_SECURITE.md, non faits au 2026-12-23 ; puis clôture sur accord écrit de Kinder, passage du STATUT à la mission suivante en « Plan prêt », et conversation mère neuve avec le prompt du plan (§ 6)
+  Prochaine action : demander à Kinder l'état affiché dans Search Console > Sitemaps (attendu : « Opération effectuée » ; si toujours « Impossible de récupérer » après quelques jours, le faire renvoyer une fois) et si les mentions légales sortent de la mission ; critère : ses deux réponses sont écrites dans la fiche
   Branche : histoire-du-compagnon (dépôt Kinder2149/portofolio), documents seulement ; fusion dans master sur accord écrit de Kinder
   Date : 2026-12-24
 SERVICES : section 2
@@ -165,6 +165,10 @@ Le plan et les critères (dont le critère de fin) de `docs/PLAN_CLOTURE.md` son
 ### Décision du 2026-12-24 : le compagnon de route (« Je valide », puis « Lance la pose »)
 
 Le personnage 3D remplace le dessin de la photo d'accueil, marche au bout du sentier au défilement, et sa tête suit la souris. Critères C1 à C8 : `V:\DEV\PROJETS\3D\avatar-kinder\PLAN.md`. Accueil sous 2 Mo, PageSpeed mobile à 90 ou plus. Fusion dans `master` seulement avec l'accord écrit de Kinder.
+
+### Décision du 2026-12-24 : mission « L'histoire racontée par le compagnon » validée (« Je valide »)
+
+Le plan, les critères (dont le critère de fin), les textes et les neuf choix de `docs/PLAN_HISTOIRE.md` sont figés. L'ordre de l'histoire remplacera, à la mise en ligne, le rangement par destinataire du 2026-12-13. Exception à la charte du carnet : la bulle du personnage, et elle seule, peut apparaître au défilement. Le chantier ne démarre qu'après la clôture de « Clôture propre du portfolio ». Fusion dans `master` seulement avec l'accord écrit de Kinder.
 
 ---
 

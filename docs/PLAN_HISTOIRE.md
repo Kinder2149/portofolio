@@ -1,6 +1,6 @@
 # Mission « L'histoire racontée par le compagnon » — plan proposé le 2026-12-24
 
-Statut : **proposé, en attente du « je valide » de Kinder.** Rien n'est figé avant.
+Statut : **validé par Kinder le 2026-12-24** (« Je valide »). Le chantier attend la clôture de « Clôture propre du portfolio » (§ 5).
 Récit, faits vérifiés et pistes techniques : `docs/REFLEXION_HISTOIRE.md`. Charte : `docs/PLAN_CARNET.md`.
 
 ## 1. Ce que Kinder verra
@@ -73,7 +73,7 @@ Dépendances : 1 avant tout le reste ; 2 et 3 avant 4 ; 4 avant 5 ; 5 avant 6.
 
 La mission « Clôture propre du portfolio » doit être close (R29). Il lui manque la lecture du plan du site par Google, et une décision de Kinder sur les mentions légales, qu'il a reportées : tant qu'elles restent une étape de cette mission, elle ne peut pas se fermer.
 
-Au « je valide », la conversation de réflexion inscrit les décisions en section 6 de la fiche et prépare le statut « Plan prêt » pour la suite de « Clôture propre ».
+Décisions inscrites en section 6 de la fiche le 2026-12-24. À la clôture de « Clôture propre », le bloc STATUT passe à cette mission, « Plan prêt ».
 
 ## 6. Prompt de la conversation mère
 
