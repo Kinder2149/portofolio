@@ -161,6 +161,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const item = parNom[bloc.dataset.projet];
         const titre = bloc.querySelector('h3');
         if (titre) titre.innerHTML = `<button type="button" class="projet-ouvrir">${titre.textContent}</button>`;
+        const carte = bloc.querySelector('[data-carte]');
+        if (carte) carte.textContent = item.carte;
         bloc.addEventListener('click', e => {
             if (e.target.closest('a')) return;
             // Au retour, le curseur revient au titre du projet, quel que soit l'endroit touché.
@@ -285,6 +287,7 @@ const HALTES=[
  ['#e2906a','#f0b794','#2a1208','#4f1705','#4f1705','mesa'], // terre cuite
  ['#1b2440','#3d4d78',L,'#ffd978','#cfd9f5','sapins'],   // nuit
  ['#33446b','#1b2440',L,'#ffd978','#cfd9f5','collines'], // fin de nuit
+ ['#cbb6e6','#f5c9c0',D,'#3a2168','#3a2168','eau'],      // aube
  ['#f3d288','#f9e5b4',D,'#7a3a0c','#7a3a0c','collines'], // sable des débuts
  ['#f69a4a','#ffc46b','#2a1710','#2a1710','#2a1710','soleil'] // lever de soleil
 ];

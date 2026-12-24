@@ -151,6 +151,12 @@ h1{font-size:36px}h1 .avant{font-size:24px}
 .assos .tel{width:200px;margin:0 auto 20px}
 .assos .fiche{align-self:center}
 
+/* Jarvis : trois croquis du carnet */
+.jarvis{margin-top:36px}
+.croquis{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
+.croquis svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.croquis{grid-template-columns:1fr;max-width:240px;margin:28px auto 0}}
+
 /* --- projets cliquables --- */
 [data-projet]{cursor:pointer}
 .projet-ouvrir{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer}

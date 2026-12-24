@@ -69,7 +69,20 @@ PAGES_SITE = ["accueil", "accueil-entier", "fenetre-projet", "fiche-contact"]
 TOUTES = PAGES_SITE + ["confidentialite", "conditions"]
 PROJETS = {"Vault Watch", "FlashCard Memory", "Vie en jeu", "Vault Read", "Ultimate Frisbee Manager",
            "Le Comptoir", "ClipFactory Empire", "Escape room", "OPPI", "Subteal",
-           "Pointe de Rêve", "Le Tourbillon de la Vigne", "Hermès", "Pilotage"}
+           "Pointe de Rêve", "Le Tourbillon de la Vigne", "Hermès", "Pilotage",
+           "Moneta", "Nickel", "Le personnage 3D", "Jarvis"}
+# L'histoire (docs/PLAN_HISTOIRE.md, section 3) : titre de chaque halte et ses projets, dans l'ordre.
+HISTOIRE = [
+    ("Tout part d'un trombone", ["ClipFactory Empire"]),
+    ("Le déclic", ["Escape room", "Le personnage 3D"]),
+    ("Pour mon quotidien", ["Vault Watch", "Vault Read", "FlashCard Memory", "Moneta", "Nickel", "Vie en jeu"]),
+    ("Pour mon entourage", ["Ultimate Frisbee Manager", "Le Comptoir"]),
+    ("Pour des clients", ["OPPI", "Subteal", "Pointe de Rêve", "Le Tourbillon de la Vigne"]),
+    ("Trouver ma méthode", []),
+    ("À la recherche de Jarvis", ["Jarvis"]),
+    ("Mon équipe", ["Hermès", "Pilotage"]),
+    ("Et avant l'IA ?", []),
+]
 LIENS = {
     "https://atelier-connecte.keamder.com",
     "https://www.linkedin.com/in/valentin-coutry-ab1ba41a9/",
@@ -113,13 +126,26 @@ def couverture(page, largeur):
 def paysages(page, largeur):
     return page.evaluate("""() => {
         const d = [], haltes = [...document.querySelectorAll('.couverture, .etape, .arrivee')];
-        if (haltes.length !== 10) d.push(haltes.length + ' haltes');
+        if (haltes.length !== 11) d.push(haltes.length + ' haltes');
         haltes.forEach((h, i) => { if (!h.querySelector(':scope > .fond svg')) d.push('sans paysage : halte ' + i); });
+        const nuit = haltes.flatMap((h, i) => h.querySelector(':scope > .fond circle[fill="#fff6e8"]') ? [i] : []);
+        if (nuit.join() !== '6,7') d.push('étoiles sur les haltes : ' + nuit.join());
         const r = document.getElementById('rev');
         if (!r || !r.getAttribute('d')) d.push('sentier non tracé');
         else if (parseFloat(r.style.strokeDashoffset) !== 0) d.push('sentier non tracé en entier');
         return d;
     }""")
+
+
+@controle("histoire : les haltes dans l'ordre, avec leurs projets", ["accueil-entier"])
+def histoire(page, largeur):
+    vu = page.evaluate("""() => [...document.querySelectorAll('.etape')].map(e => [e.querySelector('h2').textContent,
+        [...new Set([...e.querySelectorAll('[data-projet]')].map(b => b.dataset.projet))]])""")
+    d = [f"halte {i} : {v}" for i, (v, attendu) in enumerate(zip(vu, HISTOIRE), 1) if (v[0], v[1]) != attendu]
+    if len(vu) != len(HISTOIRE):
+        d.append(f"{len(vu)} haltes")
+    d += ["phrase de carte vide" for t in page.locator("[data-carte]").all_text_contents() if not t.strip()]
+    return d
 
 
 @controle("liens et projets", ["accueil-entier"])
@@ -225,7 +251,7 @@ def clavier(page, largeur):
     # Ouverture à la souris sur la photo : au retour, le titre du projet.
     page.locator('figure[data-projet="Ultimate Frisbee Manager"]').click()
     page.keyboard.press("Escape")
-    if not page.locator('.fiche[data-projet] .projet-ouvrir').evaluate("e => e === document.activeElement"):
+    if not page.locator('.fiche[data-projet="Ultimate Frisbee Manager"] .projet-ouvrir').evaluate("e => e === document.activeElement"):
         d.append("photo cliquée : le curseur ne revient pas au titre")
     page.evaluate("() => { document.activeElement.blur(); scrollTo({top: 0, behavior: 'instant'}); }")
     return d

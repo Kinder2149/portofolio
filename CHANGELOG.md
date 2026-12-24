@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Histoire du compagnon, étape 4 : la page dans l'ordre de l'histoire (11 zones, paysage « aube » ajouté, cartes Moneta, Nickel, personnage 3D et Jarvis en croquis) ; banc N2 vert, accueil 1,74 Mo ; branche non fusionnée
+
 ## 2026-12-24 — Histoire du compagnon, étape 3 : fiches de Moneta, Nickel, du personnage 3D et de Jarvis (script.js, tableau projets ; pas d'image pour les deux dernières), site non affiché modifié
 
 ## 2026-12-24 — Histoire du compagnon, étape 2 : captures de Moneta et de Nickel (assets/projects/, 720 x 1600, données inventées), site non modifié
