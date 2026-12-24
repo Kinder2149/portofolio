@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Histoire du compagnon, étape 1 : maquette de la halte 1 avec sa bulle (docs/maquette_histoire.html), site non modifié, en attente de l'accord de Kinder
+
 ## 2026-12-24 — « Clôture propre du portfolio » close par Kinder
 
 - Étape 8 : Search Console affiche « Opération effectuée » pour le plan du site, 5 pages découvertes (capture de Kinder).
