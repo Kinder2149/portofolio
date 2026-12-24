@@ -39,9 +39,10 @@ function demarrer() {
   toile.setAttribute('aria-hidden', 'true');
   const ouvrier = new Worker(new URL('./avatar/scene.js', import.meta.url), { type: 'module' });
   const attentes = new Map();
-  let numero = 0;
+  let numero = 0, arrete = false;     // arrete : la 3D a lâché, l'image fixe a repris la place pour de bon
 
   const abandon = raison => {
+    arrete = true;
     ouvrier.terminate();
     bouton.classList.remove('vivant');
     toile.remove();
@@ -171,7 +172,7 @@ function demarrer() {
   let boucle = 0, avantMs = 0;
   function pas(ms) {
     boucle = 0;
-    if (!route) return;
+    if (!route || arrete || calme.matches) return;
     const dt = Math.min(0.05, avantMs ? (ms - avantMs) / 1000 : 1 / 60);
     avantMs = ms;
     let ecart = but - u;
@@ -199,7 +200,7 @@ function demarrer() {
     voir();
     if (u !== but) boucle = requestAnimationFrame(pas); else avantMs = 0;
   }
-  const bouger = () => { if (!boucle) boucle = requestAnimationFrame(pas); };
+  const bouger = () => { if (!boucle && !arrete && !calme.matches) boucle = requestAnimationFrame(pas); };
 
   // --- on ne dessine que ce qui se voit ---
   let ecran = true, photoVue = true, enVeille = false, sommeil = 0, etatMarche = '';
@@ -220,6 +221,7 @@ function demarrer() {
   function replacer() { mesurer(); viser(); if (route) bouger(); }
 
   function pret() {
+    if (arrete) return;
     // Onglet ouvert en arrière-plan : la 3D peut être prête avant que le sentier soit tracé.
     if (!trace.getAttribute('d')) return addEventListener('sentier', pret, { once: true });
     pret3d = true;
@@ -233,6 +235,7 @@ function demarrer() {
     new IntersectionObserver(e => { photoVue = e[e.length - 1].isIntersecting; voir(); }).observe(bouton);
     document.addEventListener('visibilitychange', voir);
     calme.addEventListener('change', () => {
+      if (arrete) return;
       if (calme.matches) { u = but = 0; if (route) q = poser(); }
       bouton.classList.toggle('vivant', !calme.matches);
       voir();

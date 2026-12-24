@@ -372,6 +372,37 @@ def compagnon(page, largeur):
         r.wait_for_timeout(3000)
         if r.evaluate("!!document.querySelector('canvas')") or not r.evaluate(image_fixe):
             d.append("animations réduites : l'image fixe n'est pas seule dans la photo")
+
+        # Il est déjà sorti quand les animations sont coupées, ou quand la 3D lâche : il ne doit plus réapparaître.
+        for cas in ("animations coupées en route", "3D perdue en route"):
+            q = navigateur.new_context(**reglages, reduced_motion="no-preference").new_page()
+            q.on("pageerror", lambda e: d.append(f"{cas} : erreur de page : {e}"))
+            q.add_init_script("const W = Worker; window.Worker = class extends W { constructor(...a) { super(...a); window.ouvrier3d = this; } }")
+            q.goto(page.url, wait_until="load")
+            for _ in range(200):
+                if q.evaluate("!!document.querySelector('canvas')?.avatar"):
+                    break
+                q.wait_for_timeout(200)
+            q.evaluate("scrollTo({top: 900, behavior: 'instant'})")
+            q.wait_for_timeout(2500)
+            if not q.evaluate("!!document.querySelector('canvas.compagnon')"):
+                d.append(f"{cas} : il n'était pas sorti, cas non essayé")
+                continue
+            if cas.startswith("animations"):
+                q.emulate_media(reduced_motion="reduce")
+            else:
+                q.evaluate("window.ouvrier3d.onmessage({data: {type: 'abandon', raison: ''}})")
+            for y in (1500, 0, 1200):
+                q.evaluate(f"scrollTo({{top: {y}, behavior: 'instant'}})")
+                q.wait_for_timeout(900)
+                if q.evaluate("!!document.querySelector('canvas.compagnon')") or not q.evaluate(image_fixe):
+                    d.append(f"{cas} : l'image fixe n'est pas seule (défilement {y})")
+            if cas.startswith("animations"):
+                q.emulate_media(reduced_motion="no-preference")
+                q.wait_for_timeout(2500)
+                if not q.evaluate("!!document.querySelector('canvas.compagnon')"):
+                    d.append("animations rétablies : il ne repart pas sur le sentier")
+            q.context.close()
     finally:
         navigateur.close()
     return d

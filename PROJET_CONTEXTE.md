@@ -18,7 +18,7 @@ MISSION : Le compagnon de route (avatar 3D sur l'accueil) — En cours
 REPRISE
   Fait : page d'essai validée par écrit par Kinder le 2026-12-24 ; pose lancée le même jour sur son accord écrit (« Lance la pose »), exception à la règle d'une seule mission active
   Reste : pose et contrôles C1 à C8, accord écrit de Kinder pour la fusion, mesure PageSpeed mobile en ligne (90 ou plus), test de Kinder ; puis reprendre « Clôture propre du portfolio », EN PAUSE dans l'attente de Google : étape 8, lecture du plan du site (Search Console > Sitemaps, critère « Opération effectuée » ; le 2026-12-23 : « Impossible de récupérer » ; fichier répondant en ligne le 2026-12-24 ; si rien après quelques jours, le faire renvoyer une fois) ; étape 7 (mentions légales) quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; ses clics docs/CLICS_SECURITE.md, non faits au 2026-12-23
-  Prochaine action : lire l'entrée du CHANGELOG sur la pose ; si elle existe et que le banc est vert, montrer le résultat à Kinder et demander son accord écrit de fusion ; sinon relancer la pose d'après V:\DEV\PROJETS\3D\avatar-kinder\etape8_site\REPRISE_etape8b.md
+  Prochaine action : pose faite, banc N3 vert, défaut de la vérification finale corrigé ; demander à Kinder son accord écrit de fusion dans master, puis mesurer PageSpeed mobile en ligne et le faire tester
   Branche : mission-avatar-route (dépôt portofolio), partie de mission-cloture-propre dont elle contient la fiche et le CHANGELOG à jour
   Date : 2026-12-24
 SERVICES : section 2
