@@ -1,5 +1,11 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — « Clôture propre du portfolio » close par Kinder
+
+- Étape 8 : Search Console affiche « Opération effectuée » pour le plan du site, 5 pages découvertes (capture de Kinder).
+- Étape 7 (mentions légales) sortie en mission à part, décision de Kinder. Ses clics de sécurité restent à faire (docs/CLICS_SECURITE.md).
+- Mission suivante « L'histoire racontée par le compagnon » : plan validé par Kinder (« Je valide »), chantier lancé.
+
 ## 2026-12-24 — « Le compagnon de route » : mission validée par Kinder (« Je valide ») et close
 
 - « Clôture propre » reprend : lecture du plan du site par Google, mentions légales, réglages de sécurité.

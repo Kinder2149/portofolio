@@ -1,6 +1,6 @@
 # Mission « L'histoire racontée par le compagnon » — plan proposé le 2026-12-24
 
-Statut : **validé par Kinder le 2026-12-24** (« Je valide »). Le chantier attend la clôture de « Clôture propre du portfolio » (§ 5).
+Statut : **validé par Kinder le 2026-12-24** (« Je valide »). Plan prêt : « Clôture propre du portfolio » est close depuis le 2026-12-24.
 Récit, faits vérifiés et pistes techniques : `docs/REFLEXION_HISTOIRE.md`. Charte : `docs/PLAN_CARNET.md`.
 
 ## 1. Ce que Kinder verra

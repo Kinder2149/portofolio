@@ -13,16 +13,18 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Clôture propre du portfolio — En cours (test sur téléphone validé par écrit par Kinder le 2026-12-23)
-ÉTAPE : 8/9 — Déclaration à Google (Search Console), avec Kinder — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23)
+MISSION : L'histoire racontée par le compagnon — Plan prêt (validé par écrit par Kinder le 2026-12-24)
+ÉTAPE : 1/7 — Maquette de la halte 1 avec sa bulle — S — À faire
 REPRISE
-  Fait : étapes 1 à 6 en ligne et test sur téléphone validé par Kinder ; domaine validé et plan du site envoyé à Google (2026-12-23), contrôlé en ligne le 2026-12-24 (répond, 5 pages) ; mission suivante « L'histoire racontée par le compagnon » : plan, critères et choix validés par Kinder le 2026-12-24 (« Je valide »), docs/PLAN_HISTOIRE.md, chantier non lancé
-  Reste : étape 8, lecture du plan du site par Google ; étape 7 (mentions légales) : Kinder n'a pas encore dit si elle sort de la mission pour en permettre la clôture (recommandé : mission à part ; SIRET, adresse, téléphone à lui demander seulement quand il y revient) ; ses clics docs/CLICS_SECURITE.md, non faits au 2026-12-23 ; puis clôture sur accord écrit de Kinder, passage du STATUT à la mission suivante en « Plan prêt », et conversation mère neuve avec le prompt du plan (§ 6)
-  Prochaine action : demander à Kinder l'état affiché dans Search Console > Sitemaps (attendu : « Opération effectuée » ; si toujours « Impossible de récupérer » après quelques jours, le faire renvoyer une fois) et si les mentions légales sortent de la mission ; critère : ses deux réponses sont écrites dans la fiche
-  Branche : histoire-du-compagnon (dépôt Kinder2149/portofolio), documents seulement ; fusion dans master sur accord écrit de Kinder
+  Fait : plan, critères et neuf choix validés (docs/PLAN_HISTOIRE.md) ; « Clôture propre du portfolio » close par Kinder le 2026-12-24 (plan du site lu par Google, « Opération effectuée », 5 pages ; mentions légales sorties en mission à part)
+  Reste : étapes 1 à 7 du plan
+  Prochaine action : étape 1, faire faire docs/maquette_histoire.html par executant-sonnet selon le critère du plan, puis s'arrêter et montrer la maquette à Kinder ; critère : il donne son accord écrit
+  Branche : histoire-du-compagnon (dépôt Kinder2149/portofolio) ; fusion dans master sur accord écrit de Kinder
   Date : 2026-12-24
 SERVICES : section 2
 IDÉES PARQUÉES :
+  - mission à part : mentions légales (le site propose des devis et n'en a pas) ; demander alors à Kinder SIRET, adresse, téléphone
+  - clics de sécurité de Kinder dans GitHub et Cloudflare (docs/CLICS_SECURITE.md), non faits au 2026-12-23
   - refaire l'image de partage partage.jpg avec le personnage 3D (ancien dessin)
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
