@@ -1,6 +1,6 @@
 # Réflexion « L'histoire racontée par le compagnon » (ouverte le 2026-12-24)
 
-**Phase 2, réflexion. Rien n'est figé : textes et ordre ci-dessous sont une proposition, à valider par Kinder.**
+**Phase 2, réflexion. Rien n'est figé. Le principe de l'ordre de l'histoire est tranché (point 1) ; les textes et le détail des haltes restent une proposition, à valider par Kinder.**
 Mission à venir : elle ne démarre qu'après la clôture de « Clôture propre du portfolio » (R29).
 
 ## Demande de Kinder (2026-12-24)
@@ -54,7 +54,7 @@ Non trouvé : la date de la vidéo et celle des premiers essais (« trois ans »
 
 ## À trancher par Kinder
 
-1. **Ordre de la page** : passer du rangement par destinataire (direction retenue le 2026-12-13) à l'ordre de l'histoire. Recommandé : oui, sinon les bulles racontent une histoire que la page ne suit pas.
+1. **Ordre de la page** : TRANCHÉ par Kinder le 2026-12-24 (« Oui, ordre de l'histoire »). La page suit l'histoire ; cela remplacera, au figeage, le rangement par destinataire retenu le 2026-12-13.
 2. **Bulles qui apparaissent** : la charte interdit les blocs qui apparaissent au défilement. Recommandé : exception pour la seule bulle du personnage.
 3. **SebARTian** : le montrer alors qu'il n'est pas livré ? La sélection validée le 2026-12-13 disait non. Recommandé : attendre la livraison et l'accord de l'artiste.
 4. **« Trois ans »** : confirmer l'année de la vidéo et des premiers essais.
