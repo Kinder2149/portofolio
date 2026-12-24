@@ -1,5 +1,34 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Histoire du compagnon mise en ligne (fusion dans master, accord écrit de Kinder), en attente de son test
+
+## 2026-12-24 — Histoire du compagnon : vérification finale réussie (session neuve), résumé de la mission
+
+- La page suit l'ordre de l'histoire en 11 zones, avec une bulle par zone ; le personnage s'arrête à chaque halte ; fiches Moneta, Nickel, Le personnage 3D et Jarvis ajoutées, les autres fiches inchangées.
+- Verdicts : aucun critère échoué. Non vérifiés avant mise en ligne : arrêt aux haltes à la sensation, PageSpeed mobile.
+- Étape 1 : maquette de la halte 1 acceptée par Kinder le 2026-12-24 (commit b225316).
+- Branche histoire-du-compagnon envoyée, non fusionnée : accord écrit de Kinder attendu.
+
+## 2026-12-24 — Histoire du compagnon, étape 7 : clôture préparée (banc N3 vert, date du plan du site, fiche à jour, prompt de vérification) ; vérification finale à lancer ; branche non fusionnée
+
+## 2026-12-24 — Histoire du compagnon, étape 6 : le personnage s'arrête à chaque halte puis rattrape le sentier sans saut (les deux sens) ; bulle d'arrivée à côté de lui ; banc N2 vert ; branche non fusionnée
+
+## 2026-12-24 — Histoire du compagnon, étape 5 : une bulle de bande dessinée par zone (11), ouverte à l'arrivée à la halte et restée ouverte ; phrases de carte écrites dans index.html (lisibles sans JavaScript) ; banc N2 vert ; branche non fusionnée
+
+## 2026-12-24 — Histoire du compagnon, étape 4 : la page dans l'ordre de l'histoire (11 zones, paysage « aube » ajouté, cartes Moneta, Nickel, personnage 3D et Jarvis en croquis) ; banc N2 vert, accueil 1,74 Mo ; branche non fusionnée
+
+## 2026-12-24 — Histoire du compagnon, étape 3 : fiches de Moneta, Nickel, du personnage 3D et de Jarvis (script.js, tableau projets ; pas d'image pour les deux dernières), site non affiché modifié
+
+## 2026-12-24 — Histoire du compagnon, étape 2 : captures de Moneta et de Nickel (assets/projects/, 720 x 1600, données inventées), site non modifié
+
+## 2026-12-24 — Histoire du compagnon, étape 1 : maquette de la halte 1 avec sa bulle (docs/maquette_histoire.html), site non modifié, en attente de l'accord de Kinder
+
+## 2026-12-24 — « Clôture propre du portfolio » close par Kinder
+
+- Étape 8 : Search Console affiche « Opération effectuée » pour le plan du site, 5 pages découvertes (capture de Kinder).
+- Étape 7 (mentions légales) sortie en mission à part, décision de Kinder. Ses clics de sécurité restent à faire (docs/CLICS_SECURITE.md).
+- Mission suivante « L'histoire racontée par le compagnon » : plan validé par Kinder (« Je valide »), chantier lancé.
+
 ## 2026-12-24 — « Le compagnon de route » : mission validée par Kinder (« Je valide ») et close
 
 - « Clôture propre » reprend : lecture du plan du site par Google, mentions légales, réglages de sécurité.

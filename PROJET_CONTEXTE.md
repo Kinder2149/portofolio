@@ -13,16 +13,19 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Clôture propre du portfolio — En cours (test sur téléphone validé par écrit par Kinder le 2026-12-23)
-ÉTAPE : 8/9 — Déclaration à Google (Search Console), avec Kinder — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23)
+MISSION : L'histoire racontée par le compagnon — En attente de ton test (vérifiée, fusionnée et mise en ligne le 2026-12-24)
+ÉTAPE : 7/7 — Clôture — S — En cours
 REPRISE
-  Fait : « Le compagnon de route » (avatar 3D) close le 2026-12-24, validée par écrit par Kinder ; étapes 1 à 6 en ligne le 2026-12-23 (fusion ab8f0bc, accord écrit de Kinder) ; contrôlé en ligne : documents de travail introuvables, PageSpeed mobile 100 en performance, accessibilité, bonnes pratiques et SEO ; banc N3 vert ; étape 7 (mentions légales) reportée par Kinder ; test sur téléphone validé par écrit par Kinder le 2026-12-23 (« Je valide »)
-  Reste : étape 8, seule la lecture du plan du site par Google manque (domaine validé et plan envoyé par Kinder le 2026-12-23 ; état affiché : « Impossible de récupérer », 0 page ; fichier contrôlé en ligne le même jour : lisible, valide, 5 pages qui répondent) ; étape 7 quand il y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; ses clics docs/CLICS_SECURITE.md (https forcé, SPF/DMARC), non faits au 2026-12-23
-  Prochaine action : demander à Kinder l'état affiché dans Search Console > Sitemaps (page à sa connexion ; fichier répondant en ligne le 2026-12-24) ; critère : « Opération effectuée » ; ensuite, demander son accord écrit pour fusionner la fiche et le CHANGELOG, et clore. Si toujours « Impossible de récupérer » après quelques jours : contrôler le fichier, puis le faire renvoyer une fois
-  Branche : aucune ouverte pour cette mission (tout est dans master depuis le 2026-12-24) ; en créer une au prochain changement
+  Fait : étapes 1 à 7 ; banc N3 vert ; vérification finale réussie (aucun critère échoué) ; fusion dans master sur accord écrit de Kinder, site mis en ligne ; branche histoire-du-compagnon supprimée
+  Reste : test de Kinder sur keamder.com (ordinateur et téléphone, puis PageSpeed mobile à 90 ou plus) et sa validation écrite
+  À dire à Kinder pour son test : écran Nickel reconstitué (pas pris sur téléphone) ; captures Moneta et Nickel sans barre d'état Android ; rythme de l'arrêt (environ un demi-écran de défilement) à juger ; non bloquant, vu sur les captures : sur téléphone la pointe de la bulle d'accueil vise la ligne du nom plutôt que le personnage, la fiche « Le personnage 3D » sans image fait pâle à côté de l'Escape room, la halte « Pour mon quotidien » (six projets) est très longue sur téléphone
+  Prochaine action : attendre le test de Kinder ; retour = mode retouche, validation écrite = mission close ; critère : validation écrite de Kinder
+  Branche : master (dépôt Kinder2149/portofolio)
   Date : 2026-12-24
 SERVICES : section 2
 IDÉES PARQUÉES :
+  - mission à part : mentions légales (le site propose des devis et n'en a pas) ; demander alors à Kinder SIRET, adresse, téléphone
+  - clics de sécurité de Kinder dans GitHub et Cloudflare (docs/CLICS_SECURITE.md), non faits au 2026-12-23
   - refaire l'image de partage partage.jpg avec le personnage 3D (ancien dessin)
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
@@ -75,9 +78,11 @@ portofolio/
 ├── style.css
 ├── script.js
 ├── avatar.js · avatar/                  ← personnage 3D de l'accueil (sources : V:\DEV\PROJETS\3D\avatar-kinder)
-├── confidentialite.html · conditions.html
+├── confidentialite.html · conditions.html · 404.html
+├── robots.txt · sitemap.xml · CNAME · _config.yml   ← _config.yml écarte de la publication docs/, tests/ et les .md
 ├── tasknowt/                            ← pages publiques de TaskNow't
-├── tests/banc.py                        ← banc d'essai (`python tests/banc.py`)
+├── tests/banc.py                        ← banc d'essai (`python tests/banc.py`, `--niveau N3` à la clôture)
+├── docs/                                ← plans, réflexions, maquettes (non publié)
 ├── assets/
 └── _archives/
     └── PROFIL_DEVELOPPEUR_KEAMDER.md   ← archivé : profil généré automatiquement, pas un document de projet
@@ -89,13 +94,19 @@ portofolio/
 
 ## 4. FONCTIONNALITÉS
 
-**✅ Stables**
+**🆕 En ligne, en attente du test de Kinder (mission « L'histoire racontée par le compagnon »)**
+- La page suit l'ordre de l'histoire, en 11 zones : accueil · Tout part d'un trombone (ClipFactory Empire) · Le déclic (Escape room, Le personnage 3D) · Pour mon quotidien (Vault Watch, Vault Read, FlashCard Memory, Moneta, Nickel, Vie en jeu) · Pour mon entourage (Ultimate Frisbee Manager, Le Comptoir) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Trouver ma méthode (six règles) · À la recherche de Jarvis (trois croquis) · Mon équipe (Hermès, Pilotage) · Et avant l'IA ? (La légende du Graoully et les sites des débuts) · arrivée et contact
+- Une bulle de bande dessinée par zone, ouverte à l'arrivée du personnage et restée ouverte ; toutes lisibles sans animations, sans 3D ou sans JavaScript
+- Le personnage s'arrête à chaque halte puis rattrape le sentier, dans les deux sens
+- Nouvelles fiches : Moneta, Nickel (avec captures), Le personnage 3D, Jarvis
+
+**✅ Stables (en ligne)**
 - Page en carnet de route, en sections : Pour moi (Vault Watch, FlashCard Memory, Vie en jeu, Vault Read) · Pour les associations et les miens (Ultimate Frisbee Manager, Le Comptoir ; Repas en famille retiré du site le 2026-12-17, décision de Kinder) · Pour jouer (ClipFactory Empire, Escape room) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Pour mon équipe d'IA (Hermès, Pilotage) · règles du jeu, débuts, contact (relevé dans `index.html` le 2026-12-16)
 - Compagnon de route : le personnage 3D salue dans la photo, suit le sentier au défilement, sa tête suit la souris (en ligne et validé le 2026-12-24)
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
-- Rien en cours ; « Le carnet de route » validé par Kinder le 2026-12-17
+- « L'histoire racontée par le compagnon » : en ligne ; test et validation de Kinder à venir
 
 **❌ Bugs connus**
 - Animations coupées pendant le chargement de la 3D : personnage immobile au lieu de l'image fixe (mineur)
@@ -166,6 +177,10 @@ Le plan et les critères (dont le critère de fin) de `docs/PLAN_CLOTURE.md` son
 
 Le personnage 3D remplace le dessin de la photo d'accueil, marche au bout du sentier au défilement, et sa tête suit la souris. Critères C1 à C8 : `V:\DEV\PROJETS\3D\avatar-kinder\PLAN.md`. Accueil sous 2 Mo, PageSpeed mobile à 90 ou plus. Fusion dans `master` seulement avec l'accord écrit de Kinder.
 
+### Décision du 2026-12-24 : mission « L'histoire racontée par le compagnon » validée (« Je valide »)
+
+Le plan, les critères (dont le critère de fin), les textes et les neuf choix de `docs/PLAN_HISTOIRE.md` sont figés. L'ordre de l'histoire remplacera, à la mise en ligne, le rangement par destinataire du 2026-12-13. Exception à la charte du carnet : la bulle du personnage, et elle seule, peut apparaître au défilement. Le chantier ne démarre qu'après la clôture de « Clôture propre du portfolio ». Fusion dans `master` seulement avec l'accord écrit de Kinder.
+
 ---
 
 ## 7. FICHIERS DE DOCUMENTATION
@@ -181,8 +196,8 @@ Le personnage 3D remplace le dessin de la photo d'accueil, marche au bout du sen
 ## 8. SESSION EN COURS
 
 **Graphify :** ☑ Présent, mis à jour le 2026-12-24
-**Objectif de la session :** poser le personnage 3D sur l'accueil (2026-12-24)
-**Résultat fin de session :** en ligne, vérifié et validé par Kinder ; « Clôture propre » reprend
+**Objectif de la session :** « L'histoire racontée par le compagnon », étapes 1 à 7 et vérification finale (2026-12-24)
+**Résultat fin de session :** vérifiée, fusionnée et en ligne ; en attente du test de Kinder
 
 ---
 

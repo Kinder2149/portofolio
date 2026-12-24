@@ -123,6 +123,28 @@ document.addEventListener('DOMContentLoaded', () => {
                     status: 'En test fermé depuis octobre 2026, en pause'
                 },
                 {
+                    title: 'Moneta',
+                    pitch: "Une application Android de comptes personnels en saisie manuelle, qui fonctionne hors ligne. Aucune connexion à la banque.",
+                    status: 'En pause',
+                    image: 'projects/moneta.webp'
+                },
+                {
+                    title: 'Nickel',
+                    pitch: "Une application pour se répartir le ménage entre les habitants de la maison.",
+                    status: 'En test fermé sur le Play Store depuis octobre 2026',
+                    image: 'projects/nickel.webp'
+                },
+                {
+                    title: 'Le personnage 3D',
+                    pitch: "Mon personnage, en 3D : il salue, marche le long du sentier et suit la souris du regard.",
+                    status: 'En ligne depuis décembre 2026'
+                },
+                {
+                    title: 'Jarvis',
+                    pitch: "Une application sur mon PC en janvier 2026, un outil pour préparer mes missions en août, puis un chat accessible depuis mon téléphone, en août aussi. Aucune version n'est restée ; Hermès a pris la suite.",
+                    status: 'Archivé'
+                },
+                {
                     title: 'Pilotage',
                     image: 'projects/pilotage.webp',
                     pitch: 'Un de mes outils de travail.'
@@ -259,6 +281,7 @@ const HALTES=[
  ['#e2906a','#f0b794','#2a1208','#4f1705','#4f1705','mesa'], // terre cuite
  ['#1b2440','#3d4d78',L,'#ffd978','#cfd9f5','sapins'],   // nuit
  ['#33446b','#1b2440',L,'#ffd978','#cfd9f5','collines'], // fin de nuit
+ ['#cbb6e6','#f5c9c0',D,'#3a2168','#3a2168','eau'],      // aube
  ['#f3d288','#f9e5b4',D,'#7a3a0c','#7a3a0c','collines'], // sable des débuts
  ['#f69a4a','#ffc46b','#2a1710','#2a1710','#2a1710','soleil'] // lever de soleil
 ];
@@ -324,6 +347,9 @@ function tracer(){
     if(n) d+=`C${p.x} ${fin+130},${n.x} ${n.y-130},${n.x} ${n.y}`;
   });
   const bas=document.querySelector('.arrivee').offsetTop;
+  // Où ses pieds s'arrêtent à chaque halte : sous la balise, pour qu'elle ne cache pas sa tête.
+  arrets=[...document.querySelectorAll('.balise')].map(b=>b.getBoundingClientRect().bottom+scrollY+(tel?84:140)+8);
+  terme=pts[pts.length-1].fin;
   svg.setAttribute('height',bas);
   svg.querySelector('#sentier').setAttribute('d',d);
   const g=svg.querySelector('#teintes'); g.setAttribute('y2',bas);
@@ -333,15 +359,41 @@ function tracer(){
   avancer();
 }
 const calme=matchMedia('(prefers-reduced-motion: reduce)');
+// Le palier : à chaque halte le bout du sentier attend pendant qu'on défile (on lit la bulle), puis il rattrape.
+// Une seule courbe sans trou, lue dans les deux sens. La durée se resserre si la halte suivante est proche.
+let arrets=[], terme=0;
+function retenu(cible){
+  for(let i=arrets.length-1;i>=0;i--){
+    const a=arrets[i]; if(cible<=a) continue;
+    const place=Math.min(.8*innerHeight,(arrets[i+1]??terme)-a), pause=place*.45/.8;
+    if(cible>=a+place) return cible;
+    return cible<=a+pause ? a : a+(cible-a-pause)*place/(place-pause);
+  }
+  return cible;
+}
 function avancer(){
   const r=document.getElementById('rev');
   if(!r.getAttribute('d')) return; // défilement avant le premier tracé
   const L=r.getTotalLength(), cible=scrollY+innerHeight*.8;
   let a=0,b=L;
-  for(let i=0;i<20;i++){const m=(a+b)/2; r.getPointAtLength(m).y<cible?a=m:b=m}
+  const bout=retenu(cible);
+  for(let i=0;i<20;i++){const m=(a+b)/2; r.getPointAtLength(m).y<bout?a=m:b=m}
   r.style.strokeDasharray=L;
   r.style.strokeDashoffset=calme.matches||document.documentElement.dataset.sentier?0:L-a;
+  raconter(cible);
   dispatchEvent(new Event('sentier'));
+}
+// Les bulles : chacune s'ouvre quand le bout du sentier (ses pieds) arrive à sa halte, et reste ouverte.
+// Sans compagnon (sentier entier), toutes sont ouvertes. Celle de l'accueil n'est jamais masquée.
+function raconter(cible){
+  const haut=innerWidth<=760?84:140, tout=document.documentElement.dataset.sentier;
+  document.querySelectorAll('.etape .bulle,.arrivee .bulle').forEach(b=>{
+    const halte=b.closest('.etape');
+    const y=halte ? halte.querySelector('.balise').getBoundingClientRect().bottom+haut
+                  : b.closest('.arrivee').getBoundingClientRect().top-70; // le bout du sentier, avant l'arrivée
+    if(tout||cible>=y+scrollY) b.classList.add('ouverte');
+  });
+  document.documentElement.classList.add('anime'); // après : une bulle déjà atteinte ne clignote pas
 }
 // Retracé dès que la page change de taille (polices, images, fenêtre).
 let prevu=0;

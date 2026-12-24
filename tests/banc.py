@@ -69,7 +69,20 @@ PAGES_SITE = ["accueil", "accueil-entier", "fenetre-projet", "fiche-contact"]
 TOUTES = PAGES_SITE + ["confidentialite", "conditions"]
 PROJETS = {"Vault Watch", "FlashCard Memory", "Vie en jeu", "Vault Read", "Ultimate Frisbee Manager",
            "Le Comptoir", "ClipFactory Empire", "Escape room", "OPPI", "Subteal",
-           "Pointe de Rêve", "Le Tourbillon de la Vigne", "Hermès", "Pilotage"}
+           "Pointe de Rêve", "Le Tourbillon de la Vigne", "Hermès", "Pilotage",
+           "Moneta", "Nickel", "Le personnage 3D", "Jarvis"}
+# L'histoire (docs/PLAN_HISTOIRE.md, section 3) : titre de chaque halte et ses projets, dans l'ordre.
+HISTOIRE = [
+    ("Tout part d'un trombone", ["ClipFactory Empire"]),
+    ("Le déclic", ["Escape room", "Le personnage 3D"]),
+    ("Pour mon quotidien", ["Vault Watch", "Vault Read", "FlashCard Memory", "Moneta", "Nickel", "Vie en jeu"]),
+    ("Pour mon entourage", ["Ultimate Frisbee Manager", "Le Comptoir"]),
+    ("Pour des clients", ["OPPI", "Subteal", "Pointe de Rêve", "Le Tourbillon de la Vigne"]),
+    ("Trouver ma méthode", []),
+    ("À la recherche de Jarvis", ["Jarvis"]),
+    ("Mon équipe", ["Hermès", "Pilotage"]),
+    ("Et avant l'IA ?", []),
+]
 LIENS = {
     "https://atelier-connecte.keamder.com",
     "https://www.linkedin.com/in/valentin-coutry-ab1ba41a9/",
@@ -113,13 +126,26 @@ def couverture(page, largeur):
 def paysages(page, largeur):
     return page.evaluate("""() => {
         const d = [], haltes = [...document.querySelectorAll('.couverture, .etape, .arrivee')];
-        if (haltes.length !== 10) d.push(haltes.length + ' haltes');
+        if (haltes.length !== 11) d.push(haltes.length + ' haltes');
         haltes.forEach((h, i) => { if (!h.querySelector(':scope > .fond svg')) d.push('sans paysage : halte ' + i); });
+        const nuit = haltes.flatMap((h, i) => h.querySelector(':scope > .fond circle[fill="#fff6e8"]') ? [i] : []);
+        if (nuit.join() !== '6,7') d.push('étoiles sur les haltes : ' + nuit.join());
         const r = document.getElementById('rev');
         if (!r || !r.getAttribute('d')) d.push('sentier non tracé');
         else if (parseFloat(r.style.strokeDashoffset) !== 0) d.push('sentier non tracé en entier');
         return d;
     }""")
+
+
+@controle("histoire : les haltes dans l'ordre, avec leurs projets", ["accueil-entier"])
+def histoire(page, largeur):
+    vu = page.evaluate("""() => [...document.querySelectorAll('.etape')].map(e => [e.querySelector('h2').textContent,
+        [...new Set([...e.querySelectorAll('[data-projet]')].map(b => b.dataset.projet))]])""")
+    d = [f"halte {i} : {v}" for i, (v, attendu) in enumerate(zip(vu, HISTOIRE), 1) if (v[0], v[1]) != attendu]
+    if len(vu) != len(HISTOIRE):
+        d.append(f"{len(vu)} haltes")
+    d += ["phrase de carte vide" for t in page.locator("[data-carte]").all_text_contents() if not t.strip()]
+    return d
 
 
 @controle("liens et projets", ["accueil-entier"])
@@ -225,7 +251,7 @@ def clavier(page, largeur):
     # Ouverture à la souris sur la photo : au retour, le titre du projet.
     page.locator('figure[data-projet="Ultimate Frisbee Manager"]').click()
     page.keyboard.press("Escape")
-    if not page.locator('.fiche[data-projet] .projet-ouvrir').evaluate("e => e === document.activeElement"):
+    if not page.locator('.fiche[data-projet="Ultimate Frisbee Manager"] .projet-ouvrir').evaluate("e => e === document.activeElement"):
         d.append("photo cliquée : le curseur ne revient pas au titre")
     page.evaluate("() => { document.activeElement.blur(); scrollTo({top: 0, behavior: 'instant'}); }")
     return d
@@ -287,6 +313,123 @@ def fichiers_moteurs(page, largeur):
     relatifs = page.evaluate("""() => [...document.querySelectorAll('[href], [src]')]
         .map(e => e.getAttribute('href') || e.getAttribute('src')).filter(u => !u.startsWith('/'))""")
     d += [f"chemin relatif sur la page 404 : {u}" for u in relatifs]
+    return d
+
+
+BULLES = [  # docs/PLAN_HISTOIRE.md, section 3 : accueil, neuf haltes, arrivée
+    "Moi, c'est Valentin. Suivez-moi, je vous raconte.",
+    "Une vidéo : on demande à une IA de fabriquer des trombones, et elle ne s'arrête plus. J'en ai fait un jeu. Pas d'IA dans mon ordinateur à l'époque : je faisais tout à la main, en cherchant à comprendre.",
+    "Je ne suis pas doué de mes mains, ni pour dessiner, ni pour bricoler. Avec l'IA, mes idées prennent forme quand même. Même moi, en 3D.",
+    "Alors j'ai fabriqué ce qui me manquait : suivre mes séries et mes lectures, réviser, tenir mes comptes, partager le ménage.",
+    "Puis pour les autres : un club, une buvette.",
+    "On m'a aussi confié des boutiques en ligne.",
+    "J'ai voulu mieux travailler avec l'IA, alors j'ai écrit ma méthode. Elle est montée à 28 fichiers. Je l'ai ramenée à 5.",
+    "Je voulais mon Jarvis. J'en ai construit trois versions. Aucune n'est restée, mais j'ai continué.",
+    "Aujourd'hui, j'ai Hermès : une équipe d'agents, sur mon propre serveur. Et Pilotage me montre où en sont mes projets, jusque sur mon téléphone.",
+    "Je trifouillais déjà : des petits sites sur Wix, pour les jeux de piste et les séjours que j'organisais.",
+    "À vous : on fait la suite ensemble ?",
+]
+# Ce qu'on lit : texte, visibilité, dans la largeur, avant le titre.
+LIRE_BULLES = """() => [...document.querySelectorAll('.bulle')].map(b => { const s = getComputedStyle(b),
+    r = b.getBoundingClientRect(), titre = b.parentElement.querySelector('h1, h2');
+    return { texte: b.textContent.replace(/\\s+/g, ' ').trim(), visible: s.opacity === '1' && s.visibility === 'visible' && r.height > 0,
+        large: r.left >= 0 && r.right <= document.documentElement.clientWidth,
+        avant: !!titre && r.bottom <= titre.getBoundingClientRect().top }; })"""
+
+
+def defauts_bulles(page, cas):
+    vu = page.evaluate(LIRE_BULLES)
+    d = [] if [v["texte"] for v in vu] == [f"« {t} »" for t in BULLES] else [f"{cas} : textes des bulles"]
+    d += [f"{cas} : bulle {i} {quoi}" for i, v in enumerate(vu)
+          for cle, quoi in (("visible", "illisible"), ("large", "hors de la largeur"), ("avant", "pas avant le titre"))
+          if not v[cle]]
+    return d
+
+
+@controle("bulles : texte et lisibilité (animations réduites, sans JavaScript, sans 3D)", ["accueil-entier"])
+def bulles(page, largeur):
+    d = defauts_bulles(page, "animations réduites")
+    reglages = dict(viewport={"width": largeur, "height": LARGEURS[largeur]}, locale="fr-FR")
+    for cas in ("sans JavaScript", "sans 3D"):
+        c = page.context.browser.new_context(**reglages, reduced_motion="no-preference",
+                                             java_script_enabled=cas != "sans JavaScript")
+        if cas == "sans 3D":  # économie de données : le compagnon ne part pas
+            c.add_init_script("Object.defineProperty(navigator, 'connection', {value: {saveData: true}})")
+        p = c.new_page()
+        p.goto(page.url, wait_until="load")
+        p.wait_for_timeout(900)
+        d += defauts_bulles(p, cas)
+        d += [f"{cas} : phrase de carte vide" for t in p.locator("[data-carte]").all_text_contents() if not t.strip()]
+        c.close()
+    return d
+
+
+@controle("bulles : ouverture à l'arrivée, restent ouvertes, rien ne bouge", ["accueil"])
+def ouverture_bulles(page, largeur):
+    c = page.context.browser.new_context(viewport={"width": largeur, "height": LARGEURS[largeur]},
+                                         locale="fr-FR", reduced_motion="no-preference")
+    p = c.new_page()
+    p.route("**/avatar.js", lambda route: route.abort())  # le sentier seul : ses pieds sont au bout des pointillés
+    p.goto(page.url, wait_until="load")
+    p.wait_for_timeout(900)
+    ouvertes = lambda: [v["visible"] for v in p.evaluate(LIRE_BULLES)]
+    places = "() => [...document.querySelectorAll('h1, h2')].map(h => h.getBoundingClientRect().top + scrollY)"
+    d = [] if ouvertes() == [True] + [False] * 10 else [f"en haut de page : {ouvertes()}"]
+    avant = p.evaluate(places)
+    for i in range(1, 11):
+        p.evaluate(f"""() => document.querySelectorAll('.bulle')[{i}].scrollIntoView({{block: 'center', behavior: 'instant'}})""")
+        p.wait_for_timeout(500)
+        if not ouvertes()[i]:
+            d.append(f"la bulle {i} ne s'ouvre pas à sa halte")
+    p.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+    p.wait_for_timeout(500)
+    if not all(ouvertes()):
+        d.append("une bulle se referme en remontant")
+    if any(abs(a - b) > 1 for a, b in zip(avant, p.evaluate(places))):
+        d.append("la page bouge à l'ouverture des bulles")
+    c.close()
+    return d
+
+
+@controle("haltes : le bout du sentier attend, puis rattrape sans saut, à l'aller et au retour", ["accueil"])
+def arrets(page, largeur):
+    c = page.context.browser.new_context(viewport={"width": largeur, "height": LARGEURS[largeur]},
+                                         locale="fr-FR", reduced_motion="no-preference")
+    p = c.new_page()
+    p.route("**/avatar.js", lambda route: route.abort())  # le sentier seul : ses pieds sont au bout des pointillés
+    p.goto(page.url, wait_until="load")
+    p.wait_for_timeout(900)
+    d = p.evaluate("""() => {
+        const d = [], r = document.getElementById('rev'), H = innerHeight, haut = innerWidth <= 760 ? 84 : 140;
+        const bout = y => { scrollTo({top: y, behavior: 'instant'}); dispatchEvent(new Event('scroll'));
+            return r.getPointAtLength(r.getTotalLength() - parseFloat(r.style.strokeDashoffset)).y; };
+        const fin = document.documentElement.scrollHeight - H, balises = [...document.querySelectorAll('.balise')];
+        balises.forEach((b, i) => {
+            const bas = b.getBoundingClientRect().bottom + scrollY, a = bas + haut + 8;
+            const debut = bout(a - .8 * H + 2), apres = bout(a - .8 * H + 60);
+            if (Math.abs(debut - a) > 3 || Math.abs(apres - a) > 3)
+                d.push(`halte ${i + 1} : pas d'arrêt (${Math.round(debut - a)}, ${Math.round(apres - a)})`);
+        });
+        const aller = [], pas = 20;
+        for (let y = 0; y < fin; y += pas) aller.push(bout(y));
+        aller.push(bout(fin));
+        if (aller.some((v, i) => i && (v < aller[i - 1] - 1 || v - aller[i - 1] > 3 * pas))) d.push('saut ou recul du bout du sentier');
+        for (let i = aller.length - 2; i >= 0; i--)
+            if (Math.abs(bout(i * pas) - aller[i]) > 1) { d.push('retour différent'); break; }
+        if (r.getTotalLength() - (bout(fin), r.getTotalLength() - parseFloat(r.style.strokeDashoffset)) > 1)
+            d.push("il n'atteint pas l'arrivée");
+        // à l'arrivée, la bulle est à sa droite, à sa hauteur
+        const pied = r.getPointAtLength(r.getTotalLength()), b = document.querySelector('.arrivee .bulle');
+        const x = b.offsetLeft, y = b.getBoundingClientRect().top + scrollY;
+        if (x < pied.x + 25 || x > pied.x + 100 || y > pied.y - haut / 2 || y + b.offsetHeight < pied.y - haut)
+            d.push(`arrivée : bulle pas à côté de lui (${Math.round(x - pied.x)}, ${Math.round(y - pied.y)})`);
+        // elle ne recouvre rien de la dernière halte
+        if ([...document.querySelectorAll('.souvenir *:not(.fond, .fond *)')].some(e => {
+                const q = e.getBoundingClientRect(); return q.height && q.bottom + scrollY > y; }))
+            d.push('arrivée : la bulle recouvre la dernière halte');
+        return d;
+    }""")
+    c.close()
     return d
 
 
