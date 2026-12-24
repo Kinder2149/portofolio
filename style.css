@@ -223,15 +223,14 @@ canvas.compagnon.sort{z-index:2}
 /* accueil : contre la photo, pointée vers lui */
 .couverture .bulle{margin:0 0 28px auto}
 .couverture .bulle::before{left:auto;right:-29px;transform:scaleX(-1)}
-/* arrivée : il est resté au-dessus, à gauche */
-.arrivee{padding-top:24px}
-.arrivee .bulle{margin:0 auto 48px max(0px,calc(50% - 590px))}
-.arrivee .bulle::before{left:30px;top:-30px;transform:scaleX(-1) rotate(90deg)}
+/* arrivée : il s'arrête juste au-dessus, dans la marge ; la bulle remonte à côté de lui */
+.etape.souvenir{padding-bottom:230px}
+.arrivee .bulle{position:absolute;top:-215px;left:calc(50% - 496px);margin:0}
+@media(min-width:761px) and (max-width:1180px){.arrivee .bulle{left:114px}}
 /* masquées seulement avec JavaScript et animations permises ; la place est réservée */
 @media(prefers-reduced-motion:no-preference){
   .anime .etape .bulle,.anime .arrivee .bulle{opacity:0;transform:scale(.6);transform-origin:-28px 48px}
   .anime .droite .bulle{transform-origin:calc(100% + 28px) 48px}
-  .anime .arrivee .bulle{transform-origin:40px -28px}
   .anime .bulle.ouverte.ouverte{opacity:1;transform:none;transition:opacity .2s ease-out,transform .3s cubic-bezier(.3,1.4,.5,1)}
 }
 @media(max-width:760px){
@@ -239,9 +238,8 @@ canvas.compagnon.sort{z-index:2}
   .bulle::before,.droite .bulle::before{left:-13px;right:auto;top:14px;width:14.3px;height:24px;transform:none}
   .couverture .bulle{margin:0 0 24px}
   .couverture .bulle::before{left:50%;top:-16px;transform:scaleX(-1) rotate(90deg)}
-  .arrivee{padding-top:20px}
-  .arrivee .bulle{margin:0 0 40px}
-  .arrivee .bulle::before{left:6px;top:-16px;transform:scaleX(-1) rotate(90deg)}
+  .etape.souvenir{padding-bottom:170px}
+  .arrivee .bulle{top:-150px;left:60px;max-width:calc(100% - 72px);margin:0}
   .anime .droite .bulle{transform-origin:-12px 26px}
-  .anime .etape .bulle{transform-origin:-12px 26px}
+  .anime .etape .bulle,.anime .arrivee .bulle{transform-origin:-12px 26px}
 }

@@ -391,6 +391,48 @@ def ouverture_bulles(page, largeur):
     return d
 
 
+@controle("haltes : le bout du sentier attend, puis rattrape sans saut, à l'aller et au retour", ["accueil"])
+def arrets(page, largeur):
+    c = page.context.browser.new_context(viewport={"width": largeur, "height": LARGEURS[largeur]},
+                                         locale="fr-FR", reduced_motion="no-preference")
+    p = c.new_page()
+    p.route("**/avatar.js", lambda route: route.abort())  # le sentier seul : ses pieds sont au bout des pointillés
+    p.goto(page.url, wait_until="load")
+    p.wait_for_timeout(900)
+    d = p.evaluate("""() => {
+        const d = [], r = document.getElementById('rev'), H = innerHeight, haut = innerWidth <= 760 ? 84 : 140;
+        const bout = y => { scrollTo({top: y, behavior: 'instant'}); dispatchEvent(new Event('scroll'));
+            return r.getPointAtLength(r.getTotalLength() - parseFloat(r.style.strokeDashoffset)).y; };
+        const fin = document.documentElement.scrollHeight - H, balises = [...document.querySelectorAll('.balise')];
+        balises.forEach((b, i) => {
+            const bas = b.getBoundingClientRect().bottom + scrollY, a = bas + haut + 8;
+            const debut = bout(a - .8 * H + 2), apres = bout(a - .8 * H + 60);
+            if (Math.abs(debut - a) > 3 || Math.abs(apres - a) > 3)
+                d.push(`halte ${i + 1} : pas d'arrêt (${Math.round(debut - a)}, ${Math.round(apres - a)})`);
+        });
+        const aller = [], pas = 20;
+        for (let y = 0; y < fin; y += pas) aller.push(bout(y));
+        aller.push(bout(fin));
+        if (aller.some((v, i) => i && (v < aller[i - 1] - 1 || v - aller[i - 1] > 3 * pas))) d.push('saut ou recul du bout du sentier');
+        for (let i = aller.length - 2; i >= 0; i--)
+            if (Math.abs(bout(i * pas) - aller[i]) > 1) { d.push('retour différent'); break; }
+        if (r.getTotalLength() - (bout(fin), r.getTotalLength() - parseFloat(r.style.strokeDashoffset)) > 1)
+            d.push("il n'atteint pas l'arrivée");
+        // à l'arrivée, la bulle est à sa droite, à sa hauteur
+        const pied = r.getPointAtLength(r.getTotalLength()), b = document.querySelector('.arrivee .bulle');
+        const x = b.offsetLeft, y = b.getBoundingClientRect().top + scrollY;
+        if (x < pied.x + 25 || x > pied.x + 100 || y > pied.y - haut / 2 || y + b.offsetHeight < pied.y - haut)
+            d.push(`arrivée : bulle pas à côté de lui (${Math.round(x - pied.x)}, ${Math.round(y - pied.y)})`);
+        // elle ne recouvre rien de la dernière halte
+        if ([...document.querySelectorAll('.souvenir *:not(.fond, .fond *)')].some(e => {
+                const q = e.getBoundingClientRect(); return q.height && q.bottom + scrollY > y; }))
+            d.push('arrivée : la bulle recouvre la dernière halte');
+        return d;
+    }""")
+    c.close()
+    return d
+
+
 # --- Contrôles de mission : le compagnon de route (avatar 3D) ---
 
 POIDS_MAXI = 2_000_000  # octets du premier chargement de l'accueil, texte compressé comme en ligne

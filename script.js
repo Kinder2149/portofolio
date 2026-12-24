@@ -347,6 +347,9 @@ function tracer(){
     if(n) d+=`C${p.x} ${fin+130},${n.x} ${n.y-130},${n.x} ${n.y}`;
   });
   const bas=document.querySelector('.arrivee').offsetTop;
+  // Où ses pieds s'arrêtent à chaque halte : sous la balise, pour qu'elle ne cache pas sa tête.
+  arrets=[...document.querySelectorAll('.balise')].map(b=>b.getBoundingClientRect().bottom+scrollY+(tel?84:140)+8);
+  terme=pts[pts.length-1].fin;
   svg.setAttribute('height',bas);
   svg.querySelector('#sentier').setAttribute('d',d);
   const g=svg.querySelector('#teintes'); g.setAttribute('y2',bas);
@@ -356,12 +359,25 @@ function tracer(){
   avancer();
 }
 const calme=matchMedia('(prefers-reduced-motion: reduce)');
+// Le palier : à chaque halte le bout du sentier attend pendant qu'on défile (on lit la bulle), puis il rattrape.
+// Une seule courbe sans trou, lue dans les deux sens. La durée se resserre si la halte suivante est proche.
+let arrets=[], terme=0;
+function retenu(cible){
+  for(let i=arrets.length-1;i>=0;i--){
+    const a=arrets[i]; if(cible<=a) continue;
+    const place=Math.min(.8*innerHeight,(arrets[i+1]??terme)-a), pause=place*.45/.8;
+    if(cible>=a+place) return cible;
+    return cible<=a+pause ? a : a+(cible-a-pause)*place/(place-pause);
+  }
+  return cible;
+}
 function avancer(){
   const r=document.getElementById('rev');
   if(!r.getAttribute('d')) return; // défilement avant le premier tracé
   const L=r.getTotalLength(), cible=scrollY+innerHeight*.8;
   let a=0,b=L;
-  for(let i=0;i<20;i++){const m=(a+b)/2; r.getPointAtLength(m).y<cible?a=m:b=m}
+  const bout=retenu(cible);
+  for(let i=0;i<20;i++){const m=(a+b)/2; r.getPointAtLength(m).y<bout?a=m:b=m}
   r.style.strokeDasharray=L;
   r.style.strokeDashoffset=calme.matches||document.documentElement.dataset.sentier?0:L-a;
   raconter(cible);
