@@ -196,3 +196,15 @@ h1{font-size:36px}h1 .avant{font-size:24px}
 .legal-page:only-child .actions{margin:24px 0 8px}
 main:only-child>.legal-page:only-child{margin-top:64px;margin-bottom:64px}
 @media(max-width:760px){main:only-child>.legal-page:only-child{margin:32px 12px}}
+
+/* --- avatar 3D : image fixe, puis la 3D prend sa place --- */
+.perso{position:relative;aspect-ratio:1}
+.perso::before{content:"";position:absolute;left:.7%;top:.7%;width:98.6%;aspect-ratio:1;border-radius:50%;background:var(--ardoise)}
+.perso img,.perso canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.perso canvas{opacity:0}
+.perso.vivant canvas{opacity:1}
+.perso.vivant img{opacity:0}
+.perso canvas{pointer-events:none}
+/* hors de la photo : posé sur la page, sous le texte, au-dessus des paysages */
+canvas.compagnon{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;object-fit:cover;object-position:left top}
+canvas.compagnon.sort{z-index:2}

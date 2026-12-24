@@ -340,7 +340,8 @@ function avancer(){
   let a=0,b=L;
   for(let i=0;i<20;i++){const m=(a+b)/2; r.getPointAtLength(m).y<cible?a=m:b=m}
   r.style.strokeDasharray=L;
-  r.style.strokeDashoffset=calme.matches?0:L-a;
+  r.style.strokeDashoffset=calme.matches||document.documentElement.dataset.sentier?0:L-a;
+  dispatchEvent(new Event('sentier'));
 }
 // Retracé dès que la page change de taille (polices, images, fenêtre).
 let prevu=0;
