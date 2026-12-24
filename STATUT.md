@@ -3,11 +3,11 @@
 ```
 STATUT DU PROJET : En production
 MISSION : L'histoire racontée par le compagnon — Plan prêt (validé par écrit par Kinder le 2026-12-24)
-ÉTAPE : 4/7 — La page dans l'ordre de l'histoire — S — À faire
+ÉTAPE : 5/7 — Les bulles des 11 zones — S — En cours
 REPRISE
-  Fait : étapes 1 à 3 closes. Maquette docs/maquette_histoire.html acceptée par Kinder le 2026-12-24 (« J'accepte la maquette ») ; captures moneta.webp et nickel.webp (2f969b5) ; quatre fiches dans script.js (9edba1c), avec une clé `carte` (phrase de carte) pas encore affichée, à utiliser à l'étape 4 ; personnage 3D et Jarvis sans image (croquis de Jarvis à dessiner à l'étape 4). À dire à Kinder avant son test : l'écran Nickel est reconstitué (pas pris sur téléphone) et les deux captures n'ont pas de barre d'état Android
-  Reste : étapes 4, 5, 6 et 7 de docs/PLAN_HISTOIRE.md, puis vérification finale, puis demander à Kinder la fusion, son test et sa validation
-  Prochaine action : lancer l'étape 4 chez executant-sonnet (mission R14, sans paramètre de modèle, en sous-conversation comme Kinder l'a demandé ; contexte : docs/PLAN_HISTOIRE.md, docs/REFLEXION_HISTOIRE.md, V:\DEV\CLAUDE_CONFIG\skills\conception\SKILL.md, docs/PLAN_CARNET.md ; même chose pour 5 et 6) ; critère : celui de la ligne 4 du plan ; continuer seul, arrêts aux cas de R12 seulement, fusion dans master sur accord écrit
+  Fait : étapes 1 à 4 closes (4 : 7fa2898 ; phrases de carte posées par script.js, donc vides sans JavaScript). Maquette docs/maquette_histoire.html acceptée par Kinder le 2026-12-24 (« J'accepte la maquette ») ; captures moneta.webp et nickel.webp (2f969b5) ; quatre fiches dans script.js (9edba1c), avec une clé `carte` (phrase de carte) pas encore affichée, à utiliser à l'étape 4 ; personnage 3D et Jarvis sans image (croquis de Jarvis à dessiner à l'étape 4). À dire à Kinder avant son test : l'écran Nickel est reconstitué (pas pris sur téléphone) et les deux captures n'ont pas de barre d'état Android
+  Reste : étapes 5, 6 et 7 de docs/PLAN_HISTOIRE.md, puis vérification finale, puis demander à Kinder la fusion, son test et sa validation
+  Prochaine action : clore l’étape 5 (lancée chez executant-sonnet (mission R14, sans paramètre de modèle, en sous-conversation comme Kinder l'a demandé ; contexte : docs/PLAN_HISTOIRE.md, docs/REFLEXION_HISTOIRE.md, V:\DEV\CLAUDE_CONFIG\skills\conception\SKILL.md, docs/PLAN_CARNET.md ; puis même chose pour 6) ; critère : lignes 5 et 6 du plan ; continuer seul, arrêts aux cas de R12 seulement, fusion dans master sur accord écrit
   Branche : histoire-du-compagnon (dépôt Kinder2149/portofolio)
   Date : 2026-12-24
 SERVICES : section 2
@@ -19,4 +19,4 @@ IDÉES PARQUÉES :
   - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
 ```
 
-Envoyé le 2026-12-24 16:35
+Envoyé le 2026-12-24 16:42
