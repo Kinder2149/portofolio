@@ -5,7 +5,7 @@
 > Si une demande sort de ce cadre : poser UNE question avant d'agir.
 
 **Famille** : Perso
-**Dernière mise à jour** : 2026-12-23
+**Dernière mise à jour** : 2026-12-24
 
 ---
 
@@ -13,14 +13,14 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Clôture propre du portfolio — En cours (test sur téléphone validé par écrit par Kinder le 2026-12-23)
-ÉTAPE : 8/9 — Déclaration à Google (Search Console), avec Kinder — S — En cours (étape 7, mentions légales, reportée par Kinder le 2026-12-23)
+MISSION : Le compagnon de route (avatar 3D sur l'accueil) — En cours
+ÉTAPE : 8d (plan : V:\DEV\PROJETS\3D\avatar-kinder\PLAN.md, « Étape 8 révisée ») — Pose dans le portfolio — S — En cours
 REPRISE
-  Fait : étapes 1 à 6 en ligne le 2026-12-23 (fusion ab8f0bc, accord écrit de Kinder) ; contrôlé en ligne : documents de travail introuvables, PageSpeed mobile 100 en performance, accessibilité, bonnes pratiques et SEO ; banc N3 vert ; étape 7 (mentions légales) reportée par Kinder ; test sur téléphone validé par écrit par Kinder le 2026-12-23 (« Je valide »)
-  Reste : étape 8, seule la lecture du plan du site par Google manque (domaine validé et plan envoyé par Kinder le 2026-12-23 ; état affiché : « Impossible de récupérer », 0 page ; fichier contrôlé en ligne le même jour : lisible, valide, 5 pages qui répondent) ; étape 7 quand il y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; ses clics docs/CLICS_SECURITE.md (https forcé, SPF/DMARC), non faits au 2026-12-23
-  Prochaine action : demander à Kinder l'état affiché dans Search Console > Sitemaps (à regarder à partir du 2026-12-24) ; critère : « Opération effectuée » ; ensuite, demander son accord écrit pour fusionner la fiche et le CHANGELOG, et clore. Si toujours « Impossible de récupérer » après quelques jours : contrôler le fichier, puis le faire renvoyer une fois
-  Branche : mission-cloture-propre (dépôt portofolio) ; site fusionné dans master, seule la mise à jour de la fiche et du CHANGELOG reste à fusionner à la clôture, puis supprimer la branche
-  Date : 2026-12-23
+  Fait : page d'essai validée par écrit par Kinder le 2026-12-24 ; pose lancée le même jour sur son accord écrit (« Lance la pose »), exception à la règle d'une seule mission active
+  Reste : pose et contrôles C1 à C8, accord écrit de Kinder pour la fusion, mesure PageSpeed mobile en ligne (90 ou plus), test de Kinder ; puis reprendre « Clôture propre du portfolio », EN PAUSE dans l'attente de Google : étape 8, lecture du plan du site (Search Console > Sitemaps, critère « Opération effectuée » ; le 2026-12-23 : « Impossible de récupérer » ; fichier répondant en ligne le 2026-12-24 ; si rien après quelques jours, le faire renvoyer une fois) ; étape 7 (mentions légales) quand Kinder y revient (SIRET, adresse, téléphone à lui demander alors, pas avant) ; ses clics docs/CLICS_SECURITE.md, non faits au 2026-12-23
+  Prochaine action : lire l'entrée du CHANGELOG sur la pose ; si elle existe et que le banc est vert, montrer le résultat à Kinder et demander son accord écrit de fusion ; sinon relancer la pose d'après V:\DEV\PROJETS\3D\avatar-kinder\etape8_site\REPRISE_etape8b.md
+  Branche : mission-avatar-route (dépôt portofolio), partie de mission-cloture-propre dont elle contient la fiche et le CHANGELOG à jour
+  Date : 2026-12-24
 SERVICES : section 2
 IDÉES PARQUÉES :
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
@@ -157,6 +157,10 @@ La charte, le plan, les critères (dont le critère de fin) et les phrases de `d
 ### Décision du 2026-12-18 : mission « Clôture propre du portfolio » validée (« Je valide »)
 
 Le plan et les critères (dont le critère de fin) de `docs/PLAN_CLOTURE.md` sont figés. Le dépôt reste public ; seul le site est publié ; pas de relais Cloudflare. Fusion dans `master` seulement avec l'accord écrit de Kinder.
+
+### Décision du 2026-12-24 : le compagnon de route (« Je valide », puis « Lance la pose »)
+
+Le personnage 3D remplace le dessin de la photo d'accueil, marche au bout du sentier au défilement, et sa tête suit la souris. Critères C1 à C8 : `V:\DEV\PROJETS\3D\avatar-kinder\PLAN.md`. Accueil sous 2 Mo, PageSpeed mobile à 90 ou plus. Fusion dans `master` seulement avec l'accord écrit de Kinder.
 
 ---
 
