@@ -123,6 +123,32 @@ document.addEventListener('DOMContentLoaded', () => {
                     status: 'En test fermé depuis octobre 2026, en pause'
                 },
                 {
+                    title: 'Moneta',
+                    carte: 'Mes comptes personnels, saisis à la main.',
+                    pitch: "Une application Android de comptes personnels en saisie manuelle, qui fonctionne hors ligne. Aucune connexion à la banque.",
+                    status: 'En pause',
+                    image: 'projects/moneta.webp'
+                },
+                {
+                    title: 'Nickel',
+                    carte: 'Le ménage, partagé à la maison.',
+                    pitch: "Une application pour se répartir le ménage entre les habitants de la maison.",
+                    status: 'En test fermé sur le Play Store depuis octobre 2026',
+                    image: 'projects/nickel.webp'
+                },
+                {
+                    title: 'Le personnage 3D',
+                    carte: 'Celui qui marche à côté de vous.',
+                    pitch: "Mon personnage, en 3D : il salue, marche le long du sentier et suit la souris du regard.",
+                    status: 'En ligne depuis décembre 2026'
+                },
+                {
+                    title: 'Jarvis',
+                    carte: 'Trois essais, trois leçons.',
+                    pitch: "Une application sur mon PC en janvier 2026, un outil pour préparer mes missions en août, puis un chat accessible depuis mon téléphone, en août aussi. Aucune version n'est restée ; Hermès a pris la suite.",
+                    status: 'Archivé'
+                },
+                {
                     title: 'Pilotage',
                     image: 'projects/pilotage.webp',
                     pitch: 'Un de mes outils de travail.'
