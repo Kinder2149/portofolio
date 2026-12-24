@@ -14,11 +14,11 @@
 ```
 STATUT DU PROJET : En production
 MISSION : L'histoire racontée par le compagnon — Plan prêt (validé par écrit par Kinder le 2026-12-24)
-ÉTAPE : 1/7 — Maquette de la halte 1 avec sa bulle — S — À faire
+ÉTAPE : 1/7 — Maquette de la halte 1 avec sa bulle — S — En attente de l'accord de Kinder
 REPRISE
-  Fait : plan, critères et neuf choix validés (docs/PLAN_HISTOIRE.md) ; « Clôture propre du portfolio » close par Kinder le 2026-12-24 (plan du site lu par Google, « Opération effectuée », 5 pages ; mentions légales sorties en mission à part)
-  Reste : étapes 1 à 7 du plan
-  Prochaine action : étape 1, faire faire docs/maquette_histoire.html par executant-sonnet selon le critère du plan, puis s'arrêter et montrer la maquette à Kinder ; critère : il donne son accord écrit
+  Fait : plan, critères et neuf choix validés (docs/PLAN_HISTOIRE.md) ; maquette docs/maquette_histoire.html faite et montrée (5bbc104)
+  Reste : accord sur la maquette, puis étapes 2 à 7 du plan
+  Prochaine action : attendre l'accord écrit de Kinder sur la maquette ; s'il l'accepte, lancer les étapes 2 et suivantes, une à la fois
   Branche : histoire-du-compagnon (dépôt Kinder2149/portofolio) ; fusion dans master sur accord écrit de Kinder
   Date : 2026-12-24
 SERVICES : section 2
