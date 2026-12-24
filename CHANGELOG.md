@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-24 — Histoire du compagnon mise en ligne (fusion dans master, accord écrit de Kinder), en attente de son test
+
 ## 2026-12-24 — Histoire du compagnon : vérification finale réussie (session neuve), résumé de la mission
 
 - La page suit l'ordre de l'histoire en 11 zones, avec une bulle par zone ; le personnage s'arrête à chaque halte ; fiches Moneta, Nickel, Le personnage 3D et Jarvis ajoutées, les autres fiches inchangées.

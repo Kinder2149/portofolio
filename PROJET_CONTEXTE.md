@@ -13,14 +13,14 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : L'histoire racontée par le compagnon — En chantier (vérification finale réussie le 2026-12-24, fusion à accorder par Kinder)
+MISSION : L'histoire racontée par le compagnon — En attente de ton test (vérifiée, fusionnée et mise en ligne le 2026-12-24)
 ÉTAPE : 7/7 — Clôture — S — En cours
 REPRISE
-  Fait : étapes 1 à 7 ; banc N3 vert sur 5e08f2b (22 contrôles, 14 écrans, accueil 1,74 Mo) ; vérification finale par une session neuve : aucun critère échoué ; fiches existantes inchangées et branche envoyée constatées par le lecteur ; documentation à jour ; rien n'est fusionné ni en ligne
-  Reste : accord écrit de Kinder pour la fusion, son test sur keamder.com (ordinateur et téléphone, puis PageSpeed mobile) et sa validation écrite. Non vérifié tant que le site n'est pas en ligne : arrêt aux haltes à la sensation, PageSpeed à 90 ou plus
+  Fait : étapes 1 à 7 ; banc N3 vert ; vérification finale réussie (aucun critère échoué) ; fusion dans master sur accord écrit de Kinder, site mis en ligne ; branche histoire-du-compagnon supprimée
+  Reste : test de Kinder sur keamder.com (ordinateur et téléphone, puis PageSpeed mobile à 90 ou plus) et sa validation écrite
   À dire à Kinder pour son test : écran Nickel reconstitué (pas pris sur téléphone) ; captures Moneta et Nickel sans barre d'état Android ; rythme de l'arrêt (environ un demi-écran de défilement) à juger ; non bloquant, vu sur les captures : sur téléphone la pointe de la bulle d'accueil vise la ligne du nom plutôt que le personnage, la fiche « Le personnage 3D » sans image fait pâle à côté de l'Escape room, la halte « Pour mon quotidien » (six projets) est très longue sur téléphone
-  Prochaine action : attendre l'accord de fusion de Kinder ; ensuite fusionner dans master et passer la mission « En attente de ton test » ; critère : keamder.com affiche la page dans l'ordre de l'histoire
-  Branche : histoire-du-compagnon (dépôt Kinder2149/portofolio)
+  Prochaine action : attendre le test de Kinder ; retour = mode retouche, validation écrite = mission close ; critère : validation écrite de Kinder
+  Branche : master (dépôt Kinder2149/portofolio)
   Date : 2026-12-24
 SERVICES : section 2
 IDÉES PARQUÉES :
@@ -94,7 +94,7 @@ portofolio/
 
 ## 4. FONCTIONNALITÉS
 
-**🔀 En branche `histoire-du-compagnon`, PAS ENCORE EN LIGNE (mission « L'histoire racontée par le compagnon »)**
+**🆕 En ligne, en attente du test de Kinder (mission « L'histoire racontée par le compagnon »)**
 - La page suit l'ordre de l'histoire, en 11 zones : accueil · Tout part d'un trombone (ClipFactory Empire) · Le déclic (Escape room, Le personnage 3D) · Pour mon quotidien (Vault Watch, Vault Read, FlashCard Memory, Moneta, Nickel, Vie en jeu) · Pour mon entourage (Ultimate Frisbee Manager, Le Comptoir) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Trouver ma méthode (six règles) · À la recherche de Jarvis (trois croquis) · Mon équipe (Hermès, Pilotage) · Et avant l'IA ? (La légende du Graoully et les sites des débuts) · arrivée et contact
 - Une bulle de bande dessinée par zone, ouverte à l'arrivée du personnage et restée ouverte ; toutes lisibles sans animations, sans 3D ou sans JavaScript
 - Le personnage s'arrête à chaque halte puis rattrape le sentier, dans les deux sens
@@ -106,7 +106,7 @@ portofolio/
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
-- « L'histoire racontée par le compagnon » : codée en branche et vérifiée ; fusion et test de Kinder à venir
+- « L'histoire racontée par le compagnon » : en ligne ; test et validation de Kinder à venir
 
 **❌ Bugs connus**
 - Animations coupées pendant le chargement de la 3D : personnage immobile au lieu de l'image fixe (mineur)
@@ -197,7 +197,7 @@ Le plan, les critères (dont le critère de fin), les textes et les neuf choix d
 
 **Graphify :** ☑ Présent, mis à jour le 2026-12-24
 **Objectif de la session :** « L'histoire racontée par le compagnon », étapes 1 à 7 et vérification finale (2026-12-24)
-**Résultat fin de session :** codée et vérifiée en branche, aucun critère échoué ; en attente de l'accord de fusion de Kinder
+**Résultat fin de session :** vérifiée, fusionnée et en ligne ; en attente du test de Kinder
 
 ---
 
