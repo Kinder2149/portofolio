@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-30 — Finitions, étape 6 : clôture préparée (banc N3 vert, code 185bcc2, accueil 1,78 Mo, plan du site daté du 2026-12-30, prompt de vérification réécrit, graphe mis à jour) ; vérification finale à lancer ; branche finitions-portfolio non fusionnée
+
 ## 2026-12-30 — Finitions, étape 5 : mentions légales sorties de la mission (choix 2 du plan, informations de Kinder non données), notées en idée parquée
 
 ## 2026-12-30 — Finitions, étape 4 : l'image de partage montre le personnage 3D à la place de l'ancien dessin (1200 × 630, textes agrandis, contrôlée aussi à 300 px de large) ; banc N1 ; branche finitions-portfolio non fusionnée
