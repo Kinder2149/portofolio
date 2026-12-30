@@ -13,13 +13,13 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Finitions du portfolio et mentions légales — En attente de ton test (finitions et retouche mises en ligne le 2026-12-30)
-ÉTAPE : 6/6 — Clôture — H — Faite
+MISSION : Aucune — dernière close : Finitions du portfolio et retouche « Jeux mobiles » (validée par Kinder le 2026-12-30)
+ÉTAPE : —
 REPRISE
-  Fait : finitions puis retouche « La 3D » et « Jeux mobiles » (docs/RETOUCHE_JEUX.md) en ligne (accords écrits de Kinder), contrôlées sur keamder.com ; PageSpeed mobile mesuré par Kinder le 2026-12-30 avant la retouche : 100 partout (critère constaté, non remesuré depuis)
-  Reste : son test (téléphone, lien en messagerie ou https://keamder.com/?v=2) et sa validation écrite, qui ferme la mission (✅) et supprime la branche finitions-portfolio ; clics docs/CLICS_SECURITE.md § 2 et § 4 cas A, non bloquants ; l'image d'OPPI montre un bandeau de cookies ; légende de l'image de partage petite (réserve)
-  Prochaine action : attendre le test et la validation écrite de Kinder
-  Branche : finitions-portfolio (dépôt Kinder2149/portofolio), alignée avec master
+  Fait : mission close ✅ ; site en ligne avec la retouche, test et validation écrite de Kinder
+  Reste : clics docs/CLICS_SECURITE.md § 2 et § 4 cas A, non bloquants ; l'image d'OPPI montre un bandeau de cookies ; légende de l'image de partage petite (réserve)
+  Prochaine action : aucune mission ouverte ; choisir dans les idées parquées
+  Branche : master (dépôt Kinder2149/portofolio) ; finitions-portfolio supprimée après fusion
   Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :
@@ -91,16 +91,16 @@ portofolio/
 ## 4. FONCTIONNALITÉS
 
 **✅ Stables (en ligne)**
-- La page suit l'ordre de l'histoire, en 11 zones : accueil · Tout part d'un trombone (ClipFactory Empire) · Le déclic (Escape room, Le personnage 3D) · Pour mon quotidien (Vault Watch, Vault Read, FlashCard Memory, Moneta, Nickel, Vie en jeu) · Pour mon entourage (Ultimate Frisbee Manager, Le Comptoir) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Trouver ma méthode (six règles) · À la recherche de Jarvis (trois croquis) · Mon équipe (Hermès, Pilotage) · Et avant l'IA ? (La légende du Graoully et les sites des débuts) · arrivée et contact
+- La page suit l'ordre de l'histoire, en 12 zones : accueil · Tout part d'un trombone (ClipFactory Empire) · La 3D (Escape room, Le personnage 3D) · Jeux mobiles (ClipFactory Empire, Pixelium, Mello) · Pour mon quotidien (Vault Watch, Vault Read, FlashCard Memory, Moneta, Nickel, Vie en jeu) · Pour mon entourage (Ultimate Frisbee Manager, Le Comptoir) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Trouver ma méthode (six règles) · À la recherche de Jarvis (trois croquis) · Mon équipe (Hermès, Pilotage) · Et avant l'IA ? (La légende du Graoully et les sites des débuts) · arrivée et contact
 - Une bulle de bande dessinée par zone, ouverte à l'arrivée du personnage et restée ouverte ; toutes lisibles sans animations, sans 3D ou sans JavaScript
 - Le personnage s'arrête à chaque halte puis rattrape le sentier, dans les deux sens
-- Finitions du 2026-12-30 (en ligne, en attente du test de Kinder) : Pixelium dans « Le déclic », « Pour mon quotidien » compact sur téléphone, image de partage avec le personnage 3D
+- Finitions du 2026-12-30 (en ligne, validées) : halte « Jeux mobiles » avec Mello, « Pour mon quotidien » compact sur téléphone, image de partage avec le personnage 3D
 - Nouvelles fiches : Moneta, Nickel (avec captures), Le personnage 3D, Jarvis
 - Compagnon de route : le personnage 3D salue dans la photo, suit le sentier au défilement, sa tête suit la souris (en ligne et validé le 2026-12-24)
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
-- Finitions du portfolio : en ligne, en attente du test de Kinder
+- (aucune mission ouverte)
 
 **❌ Bugs connus**
 - Animations coupées pendant le chargement de la 3D : personnage immobile au lieu de l'image fixe (mineur)
