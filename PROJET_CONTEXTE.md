@@ -13,7 +13,13 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : aucune
+MISSION : Finitions du portfolio et mentions légales — Plan proposé, à valider par Kinder
+REPRISE
+  Fait : plan complet écrit et présenté à Kinder le 2026-12-30 (docs/PLAN_FINITIONS.md), non validé ; il reprend les idées parquées ci-dessous et ajoute Pixelium
+  Reste : « je valide » de Kinder, puis conversation mère sur Sonnet
+  Prochaine action : lire la réponse de Kinder ; s'il dit « je valide », inscrire la décision en section 6, passer la mission à « Plan prêt », retirer les idées parquées reprises, puis lancer la conversation mère avec le prompt du § 5 ; sinon corriger le plan ; critère : la mission est « Plan prêt » et la mère est lancée
+  Branche : finitions-portfolio (dépôt Kinder2149/portofolio), documents seulement
+  Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :
   - retouches visuelles sur téléphone (vues à la vérification du 2026-12-24) : pointe de la bulle d'accueil, fiche « Le personnage 3D » sans image, halte « Pour mon quotidien » très longue
