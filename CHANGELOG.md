@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-30 — Finitions, étape 2 : Pixelium rejoint « Le déclic » après Escape room (carte et fiche, capture de son accueil) ; rendu de l'étape 1 contrôlé à l'écran ; banc N2 ; branche finitions-portfolio non fusionnée
+
 ## 2026-12-30 — Finitions, étape 1 : la fiche « Le personnage 3D » montre son image (carte et détail) ; Ultimate Frisbee Manager et OPPI affichent « En ligne » dans leur détail ; contrôle N1 par analyse (syntaxe et recherche), capture non faite ; branche finitions-portfolio non fusionnée
 
 ## 2026-12-24 — Retouche : la bulle du trombone dit le vrai sujet de la vidéo (mise en ligne, accord écrit de Kinder)

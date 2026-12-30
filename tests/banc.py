@@ -70,11 +70,11 @@ TOUTES = PAGES_SITE + ["confidentialite", "conditions"]
 PROJETS = {"Vault Watch", "FlashCard Memory", "Vie en jeu", "Vault Read", "Ultimate Frisbee Manager",
            "Le Comptoir", "ClipFactory Empire", "Escape room", "OPPI", "Subteal",
            "Pointe de Rêve", "Le Tourbillon de la Vigne", "Hermès", "Pilotage",
-           "Moneta", "Nickel", "Le personnage 3D", "Jarvis"}
+           "Moneta", "Nickel", "Le personnage 3D", "Jarvis", "Pixelium"}
 # L'histoire (docs/PLAN_HISTOIRE.md, section 3) : titre de chaque halte et ses projets, dans l'ordre.
 HISTOIRE = [
     ("Tout part d'un trombone", ["ClipFactory Empire"]),
-    ("Le déclic", ["Escape room", "Le personnage 3D"]),
+    ("Le déclic", ["Escape room", "Pixelium", "Le personnage 3D"]),
     ("Pour mon quotidien", ["Vault Watch", "Vault Read", "FlashCard Memory", "Moneta", "Nickel", "Vie en jeu"]),
     ("Pour mon entourage", ["Ultimate Frisbee Manager", "Le Comptoir"]),
     ("Pour des clients", ["OPPI", "Subteal", "Pointe de Rêve", "Le Tourbillon de la Vigne"]),
@@ -145,6 +145,25 @@ def histoire(page, largeur):
     if len(vu) != len(HISTOIRE):
         d.append(f"{len(vu)} haltes")
     d += ["phrase de carte vide" for t in page.locator("[data-carte]").all_text_contents() if not t.strip()]
+    return d
+
+
+@controle("Pixelium : textes exacts de la carte et de la fiche", ["accueil-entier"])
+def pixelium(page, largeur):
+    etat = "En test fermé sur le Play Store depuis décembre 2026"
+    carte = page.locator('[data-projet="Pixelium"]')
+    vu = carte.locator("p").all_text_contents()
+    d = [] if vu == ["Les jeux classiques de Windows, réunis sur mon téléphone.", etat] else [f"carte : {vu}"]
+    carte.locator(".projet-ouvrir").click()
+    detail = page.locator(".modal-description").text_content()
+    if detail != ("Une application Android qui réunit des jeux classiques : solitaire, démineur, FreeCell, "
+                  "Spider, dame de pique. Elle fonctionne sans connexion."):
+        d.append(f"détail : {detail}")
+    if etat not in page.locator(".modal-meta").text_content():
+        d.append("état absent de la fiche")
+    page.locator("#close-modal").click()
+    page.locator("#project-modal").wait_for(state="hidden")
+    page.evaluate("() => { document.activeElement.blur(); scrollTo({top: 0, behavior: 'instant'}); }")
     return d
 
 

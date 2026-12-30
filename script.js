@@ -67,6 +67,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     link: null
                 },
                 {
+                    title: 'Pixelium',
+                    pitch: "Une application Android qui réunit des jeux classiques : solitaire, démineur, FreeCell, Spider, dame de pique. Elle fonctionne sans connexion.",
+                    status: 'En test fermé sur le Play Store depuis décembre 2026',
+                    image: 'projects/pixelium.webp'
+                },
+                {
                     title: 'OPPI',
                     pitch: "Site e-commerce livré pour une entreprise cliente, via une mission encadrée par une agence intermédiaire.",
                     stack: ['Shopify'],
