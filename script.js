@@ -41,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['Angular 17', 'Node.js / Express', 'PostgreSQL (Supabase) + Prisma', 'Cloudinary', 'Vercel'],
                     result: '~10 utilisateurs actifs réels, en production.',
                     role: 'Spécification fonctionnelle, arbitrages de stack, pilotage du développement piloté à 100% par IA, validation à chaque étape.',
+                    status: 'En ligne',
                     image: 'projects/ultimate-frisbee-manager.webp',
                     link: { url: 'https://ultimate-frisbee-manager.vercel.app', label: 'Voir l’application' }
                 },
@@ -71,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     stack: ['Shopify'],
                     result: null,
                     role: null,
+                    status: 'En ligne',
                     image: 'projects/oppi.webp',
                     link: { url: 'https://oppitoys.com', label: 'Voir la boutique' }
                 },
@@ -137,7 +139,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 {
                     title: 'Le personnage 3D',
                     pitch: "Mon personnage, en 3D : il salue, marche le long du sentier et suit la souris du regard.",
-                    status: 'En ligne depuis décembre 2026'
+                    status: 'En ligne depuis décembre 2026',
+                    image: 'avatar-repos.webp'
                 },
                 {
                     title: 'Jarvis',
