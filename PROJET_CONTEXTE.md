@@ -13,21 +13,17 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Finitions du portfolio et mentions légales — Plan proposé, à valider par Kinder
+MISSION : Finitions du portfolio et mentions légales — Plan prêt (validé par écrit par Kinder le 2026-12-30)
+ÉTAPE : 1/6 — Fiches : image du personnage 3D et états « En ligne » — H — À faire
 REPRISE
-  Fait : plan complet écrit et présenté à Kinder le 2026-12-30 (docs/PLAN_FINITIONS.md), non validé ; il reprend les idées parquées ci-dessous et ajoute Pixelium
-  Reste : « je valide » de Kinder, puis conversation mère sur Sonnet
-  Prochaine action : lire la réponse de Kinder ; s'il dit « je valide », inscrire la décision en section 6, passer la mission à « Plan prêt », retirer les idées parquées reprises, puis lancer la conversation mère avec le prompt du § 5 ; sinon corriger le plan ; critère : la mission est « Plan prêt » et la mère est lancée
-  Branche : finitions-portfolio (dépôt Kinder2149/portofolio), documents seulement
+  Fait : plan, critères et six choix validés (docs/PLAN_FINITIONS.md)
+  Reste : étapes 1 à 6 du plan ; informations de Kinder pour l'étape 5 (statut, nom, SIRET, adresse, téléphone), non reçues : sans elles, l'étape sort de la mission (choix 2) ; clics de Kinder docs/CLICS_SECURITE.md § 2 et § 4 cas A, non faits au 2026-12-30, non bloquants
+  Prochaine action : demander à Kinder les informations de l'étape 5 sans attendre, puis lancer l'étape 1 chez executant-haiku ; critère : celui de la ligne 1 du plan
+  Branche : finitions-portfolio (dépôt Kinder2149/portofolio) ; fusion dans master sur accord écrit de Kinder
   Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :
-  - retouches visuelles sur téléphone (vues à la vérification du 2026-12-24) : pointe de la bulle d'accueil, fiche « Le personnage 3D » sans image, halte « Pour mon quotidien » très longue
-  - mission à part : mentions légales (le site propose des devis et n'en a pas) ; demander alors à Kinder SIRET, adresse, téléphone
-  - clics de sécurité de Kinder dans GitHub et Cloudflare (docs/CLICS_SECURITE.md), non faits au 2026-12-23
-  - refaire l'image de partage partage.jpg avec le personnage 3D (ancien dessin)
   - mettre le portfolio à jour avec les projets passés en production (rattrapage)
-  - statut « En ligne » absent sur Ultimate Frisbee Manager et OPPI
 ```
 *(Bloc ajouté le 2026-10-30, validé par Kinder.)*
 
@@ -176,6 +172,10 @@ Le personnage 3D remplace le dessin de la photo d'accueil, marche au bout du sen
 ### Décision du 2026-12-24 : mission « L'histoire racontée par le compagnon » validée (« Je valide »)
 
 Le plan, les critères (dont le critère de fin), les textes et les neuf choix de `docs/PLAN_HISTOIRE.md` sont figés. L'ordre de l'histoire remplacera, à la mise en ligne, le rangement par destinataire du 2026-12-13. Exception à la charte du carnet : la bulle du personnage, et elle seule, peut apparaître au défilement. Le chantier ne démarre qu'après la clôture de « Clôture propre du portfolio ». Fusion dans `master` seulement avec l'accord écrit de Kinder.
+
+### Décision du 2026-12-30 : mission « Finitions du portfolio et mentions légales » validée (« Je valide »)
+
+Le plan, les critères (dont le critère de fin), les textes de Pixelium et les six choix de `docs/PLAN_FINITIONS.md` sont figés. Fusion dans `master` seulement avec l'accord écrit de Kinder.
 
 ---
 

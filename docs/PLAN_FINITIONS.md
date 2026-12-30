@@ -1,6 +1,6 @@
 # Mission « Finitions du portfolio et mentions légales » — plan proposé le 2026-12-30
 
-Statut : **proposé, en attente du « je valide » de Kinder.** Rien n'est figé avant.
+Statut : **validé par Kinder le 2026-12-30** (« Je valide »). Plan prêt.
 Charte : `docs/PLAN_CARNET.md`. Page actuelle : `docs/PLAN_HISTOIRE.md`.
 
 ## 1. État constaté le 2026-12-30
