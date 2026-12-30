@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-30 — Retouche « La 3D » et « Jeux mobiles » : « Le déclic » devient « La 3D » (Escape room, Le personnage 3D) ; nouvelle halte « Jeux mobiles » (ClipFactory Empire, Pixelium, Mello) avec son paysage ; 12 zones ; arrivée désormais à droite à l'ordinateur ; banc N1 vert, accueil 1,74 Mo ; branche non fusionnée, accord écrit de Kinder attendu
+
 ## 2026-12-30 — Finitions du portfolio mises en ligne (fusion dans master, accord écrit de Kinder), en attente de son test
 
 ## 2026-12-30 — Finitions du portfolio : vérification finale sans échec (session neuve), résumé de la mission

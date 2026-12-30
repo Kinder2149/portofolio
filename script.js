@@ -73,6 +73,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     image: 'projects/pixelium.webp'
                 },
                 {
+                    title: 'Mello',
+                    pitch: "Un jeu de lettres sur Android, dans un univers de bord de mer. Pas de publicité, juste le plaisir des mots.",
+                    status: 'Arrive bientôt',
+                    image: 'projects/mello.webp'
+                },
+                {
                     title: 'OPPI',
                     pitch: "Site e-commerce livré pour une entreprise cliente, via une mission encadrée par une agence intermédiaire.",
                     stack: ['Shopify'],
@@ -168,8 +174,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (titre) titre.innerHTML = `<button type="button" class="projet-ouvrir">${titre.textContent}</button>`;
         bloc.addEventListener('click', e => {
             if (e.target.closest('a')) return;
-            // Au retour, le curseur revient au titre du projet, quel que soit l'endroit touché.
-            openModal(item, document.querySelector(`[data-projet="${item.title}"] .projet-ouvrir`));
+            // Au retour, le curseur revient au titre du projet dans la halte touchée (un projet peut être dans deux).
+            openModal(item, bloc.closest('.etape').querySelector(`[data-projet="${item.title}"] .projet-ouvrir`));
         });
     });
 
@@ -285,6 +291,7 @@ const HALTES=[
  ['#f8d5ac','#f8d5ac',D,'#8a2a14','#8a2a14','plat'],     // petit matin
  ['#a8321f','#e0714a',L,'#ffd978','#ffd978','crete'],    // braise du Graoully
  ['#8fcde3','#c4e6ef',D,'#0b4560','#0b4560','eau'],      // lac
+ ['#f2a7b8','#f8cdd6',D,'#5c1030','#5c1030','blocs'],    // salle de jeux
  ['#b3d36b','#d6e8a4',D,'#24501a','#24501a','collines'], // prairie
  ['#46286a','#ee8434',L,'#ffb35c','#ffb35c','camp'],     // veillée
  ['#e2906a','#f0b794','#2a1208','#4f1705','#4f1705','mesa'], // terre cuite
@@ -314,6 +321,9 @@ function relief(type,W,H,c,loin){
   } else if(type==='sapins'){ for(let x=10,i=0;x<W;x+=44,i++) s+=sapin(x+12,H*(.5+.3*((i*7)%5)/5),loin);
     for(let x=-10,i=0;x<W;x+=58,i++) s+=sapin(x,H*(.38+.34*((i*3)%4)/4),c);
     s+=path(`M0 ${H}V${H*.86}H${W}V${H}Z`,c);
+  } else if(type==='blocs'){ // gros pixels empilés
+    const q=Math.round(H*.18), marches=(haut,dec,col)=>{let d=`M0 ${H}`;for(let x=0,i=dec;x<W;x+=q*2,i++) d+=`V${H-q*haut[i%haut.length]}H${x+q*2}`;return path(d+`V${H}Z`,col)};
+    s=marches([3,4,5,4,2,3],0,loin)+marches([1,2,1,3,2,1,1],2,c);
   } else if(type==='soleil'){ const x=W*.72;
     s=`<circle cx="${x}" cy="${H*.72}" r="${H*.62}" fill="#ffd45c"/>`+path(`M0 ${H}V${H*.8}L${W*.18} ${H*.3}L${W*.34} ${H*.72}L${W*.5} ${H*.45}L${W*.68} ${H*.82}L${W*.86} ${H*.5}L${W} ${H*.76}V${H}Z`,'#d9642f')+path(vague(H*.88,H*.16,0),c);
   }
@@ -333,7 +343,7 @@ function paysage(){
     const r=el.getBoundingClientRect(), haut=i?H:0, h=Math.ceil(r.height)+haut+1;
     const f=document.createElement('div'); f.className='fond';
     f.style.cssText=`left:${-r.left}px;top:${-haut}px;width:${W}px;height:${h}px`;
-    f.innerHTML=`<svg width="${W}" height="${h}">${i?relief(type,W,H,c,loin):''}<rect y="${haut?H-1:0}" width="${W}" height="${h}" fill="${c}"/>${courbes(W,haut,h-haut,txt)}${type==='sapins'||i===7?etoiles(W,h-H-60,H+20):''}</svg>`;
+    f.innerHTML=`<svg width="${W}" height="${h}">${i?relief(type,W,H,c,loin):''}<rect y="${haut?H-1:0}" width="${W}" height="${h}" fill="${c}"/>${courbes(W,haut,h-haut,txt)}${type==='sapins'||i===8?etoiles(W,h-H-60,H+20):''}</svg>`;
     el.prepend(f);
     return {haut:r.top+scrollY-haut/2,col:sentier};
   });

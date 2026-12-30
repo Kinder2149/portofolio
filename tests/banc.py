@@ -70,11 +70,13 @@ TOUTES = PAGES_SITE + ["confidentialite", "conditions"]
 PROJETS = {"Vault Watch", "FlashCard Memory", "Vie en jeu", "Vault Read", "Ultimate Frisbee Manager",
            "Le Comptoir", "ClipFactory Empire", "Escape room", "OPPI", "Subteal",
            "Pointe de Rêve", "Le Tourbillon de la Vigne", "Hermès", "Pilotage",
-           "Moneta", "Nickel", "Le personnage 3D", "Jarvis", "Pixelium"}
+           "Moneta", "Nickel", "Le personnage 3D", "Jarvis", "Pixelium", "Mello"}
+DOUBLES = ["ClipFactory Empire"]  # montrés dans deux haltes, même fiche
 # L'histoire (docs/PLAN_HISTOIRE.md, section 3) : titre de chaque halte et ses projets, dans l'ordre.
 HISTOIRE = [
     ("Tout part d'un trombone", ["ClipFactory Empire"]),
-    ("Le déclic", ["Escape room", "Pixelium", "Le personnage 3D"]),
+    ("La 3D", ["Escape room", "Le personnage 3D"]),
+    ("Jeux mobiles", ["ClipFactory Empire", "Pixelium", "Mello"]),
     ("Pour mon quotidien", ["Vault Watch", "Vault Read", "FlashCard Memory", "Moneta", "Nickel", "Vie en jeu"]),
     ("Pour mon entourage", ["Ultimate Frisbee Manager", "Le Comptoir"]),
     ("Pour des clients", ["OPPI", "Subteal", "Pointe de Rêve", "Le Tourbillon de la Vigne"]),
@@ -126,10 +128,10 @@ def couverture(page, largeur):
 def paysages(page, largeur):
     return page.evaluate("""() => {
         const d = [], haltes = [...document.querySelectorAll('.couverture, .etape, .arrivee')];
-        if (haltes.length !== 11) d.push(haltes.length + ' haltes');
+        if (haltes.length !== 12) d.push(haltes.length + ' haltes');
         haltes.forEach((h, i) => { if (!h.querySelector(':scope > .fond svg')) d.push('sans paysage : halte ' + i); });
         const nuit = haltes.flatMap((h, i) => h.querySelector(':scope > .fond circle[fill="#fff6e8"]') ? [i] : []);
-        if (nuit.join() !== '6,7') d.push('étoiles sur les haltes : ' + nuit.join());
+        if (nuit.join() !== '7,8') d.push('étoiles sur les haltes : ' + nuit.join());
         const r = document.getElementById('rev');
         if (!r || !r.getAttribute('d')) d.push('sentier non tracé');
         else if (parseFloat(r.style.strokeDashoffset) !== 0) d.push('sentier non tracé en entier');
@@ -152,7 +154,7 @@ def histoire(page, largeur):
 def confort_telephone(page, largeur):
     if largeur > 760:
         return []
-    halte = page.locator(".etape").nth(2)
+    halte = page.locator(".etape").nth(3)
     hauteur = halte.bounding_box()["height"]
     print(f"quotidien {largeur} : {hauteur:.0f} px")
     d = [f"« Pour mon quotidien » mesure {hauteur:.0f} px"] if hauteur > 2300 else []
@@ -234,7 +236,7 @@ def adresses(page, largeur):
 def fenetres(page, largeur):
     d = []
     boutons = page.locator("[data-projet] .projet-ouvrir")
-    if boutons.count() != len(PROJETS):
+    if boutons.count() != len(PROJETS) + len(DOUBLES):
         d.append(f"{boutons.count()} titres atteignables au clavier")
     for n in range(boutons.count()):
         nom = boutons.nth(n).text_content().strip()
@@ -274,9 +276,10 @@ def clavier(page, largeur):
     dedans = "id => document.getElementById(id).contains(document.activeElement)"
     anneau = "() => getComputedStyle(document.activeElement).outlineStyle"
     departs = [(f'[data-projet="{nom}"] .projet-ouvrir', "project-modal", nom) for nom in sorted(PROJETS)]
+    departs += [(f'[data-projet="{nom}"] .projet-ouvrir >> nth=1', "project-modal", nom + " (seconde halte)") for nom in DOUBLES]
     departs.append((".perso", "profile-card", "fiche de contact"))
     for selecteur, boite, nom in departs:
-        depart = page.locator(selecteur).first
+        depart = page.locator(selecteur if "nth=" in selecteur else selecteur + " >> nth=0")
         for fermeture in ("Échap", "Entrée sur la croix"):
             depart.focus()
             page.keyboard.press("Enter")
@@ -363,10 +366,11 @@ def fichiers_moteurs(page, largeur):
     return d
 
 
-BULLES = [  # docs/PLAN_HISTOIRE.md, section 3 : accueil, neuf haltes, arrivée
+BULLES = [  # docs/PLAN_HISTOIRE.md, section 3 : accueil, dix haltes, arrivée
     "Moi, c'est Valentin. Suivez-moi, je vous raconte.",
     "Une vidéo sur les risques de l'IA : on lui demande de fabriquer des trombones, et elle finit par y sacrifier le monde entier. J'ai voulu en faire un jeu, sans savoir coder : c'est l'IA qui écrivait le code. Elle n'était pas encore dans mon ordinateur, alors je faisais les allers-retours à la main, en cherchant à comprendre.",
     "Je ne suis pas doué de mes mains, ni pour dessiner, ni pour bricoler. Avec l'IA, mes idées prennent forme quand même. Même moi, en 3D.",
+    "Les jeux, j'y reviens toujours. Je les imagine, l'IA les code, et ils tiennent dans la poche.",
     "Alors j'ai imaginé ce qui me manquait, et l'IA l'a codé : suivre mes séries et mes lectures, réviser, tenir mes comptes, partager le ménage.",
     "Puis pour les autres : un club, une buvette.",
     "On m'a aussi confié des boutiques en ligne.",
@@ -421,9 +425,9 @@ def ouverture_bulles(page, largeur):
     p.wait_for_timeout(900)
     ouvertes = lambda: [v["visible"] for v in p.evaluate(LIRE_BULLES)]
     places = "() => [...document.querySelectorAll('h1, h2')].map(h => h.getBoundingClientRect().top + scrollY)"
-    d = [] if ouvertes() == [True] + [False] * 10 else [f"en haut de page : {ouvertes()}"]
+    d = [] if ouvertes() == [True] + [False] * 11 else [f"en haut de page : {ouvertes()}"]
     avant = p.evaluate(places)
-    for i in range(1, 11):
+    for i in range(1, 12):
         p.evaluate(f"""() => document.querySelectorAll('.bulle')[{i}].scrollIntoView({{block: 'center', behavior: 'instant'}})""")
         p.wait_for_timeout(500)
         if not ouvertes()[i]:
@@ -465,11 +469,12 @@ def arrets(page, largeur):
             if (Math.abs(bout(i * pas) - aller[i]) > 1) { d.push('retour différent'); break; }
         if (r.getTotalLength() - (bout(fin), r.getTotalLength() - parseFloat(r.style.strokeDashoffset)) > 1)
             d.push("il n'atteint pas l'arrivée");
-        // à l'arrivée, la bulle est à sa droite, à sa hauteur
+        // à l'arrivée, la bulle est à côté de lui (à sa gauche à l'ordinateur, à sa droite au téléphone), à sa hauteur
         const pied = r.getPointAtLength(r.getTotalLength()), b = document.querySelector('.arrivee .bulle');
         const x = b.offsetLeft, y = b.getBoundingClientRect().top + scrollY;
-        if (x < pied.x + 25 || x > pied.x + 100 || y > pied.y - haut / 2 || y + b.offsetHeight < pied.y - haut)
-            d.push(`arrivée : bulle pas à côté de lui (${Math.round(x - pied.x)}, ${Math.round(y - pied.y)})`);
+        const ecart = innerWidth <= 760 ? x - pied.x : pied.x - (x + b.offsetWidth);
+        if (ecart < 25 || ecart > 100 || y > pied.y - haut / 2 || y + b.offsetHeight < pied.y - haut)
+            d.push(`arrivée : bulle pas à côté de lui (${Math.round(ecart)}, ${Math.round(y - pied.y)})`);
         // elle ne recouvre rien de la dernière halte
         if ([...document.querySelectorAll('.souvenir *:not(.fond, .fond *)')].some(e => {
                 const q = e.getBoundingClientRect(); return q.height && q.bottom + scrollY > y; }))

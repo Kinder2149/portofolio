@@ -24,6 +24,7 @@ h3{font-size:28px;margin-bottom:10px}
 .g{transform:rotate(-1.6deg)}.d{transform:rotate(1.4deg)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .large{grid-template-columns:5fr 7fr}
+.troisd{grid-template-columns:7fr 5fr;align-items:start;margin-top:36px}
 :root{--col:4fr 8fr}
 .etat{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:14px;font-size:16px}
 .point{width:10px;height:10px;border-radius:50%;background:var(--vert);flex:none}
@@ -258,3 +259,14 @@ canvas.compagnon.sort{z-index:2}
   .petit .etat{margin-top:8px;font-size:16px}
   .petit .tampon{font-size:14px;margin:10px 0 0}
 }
+
+/* --- Jeux mobiles : trois téléphones, en plus grand que les petits projets --- */
+.petits.jeux{margin-top:36px}
+@media(min-width:761px){.jeux .tel{width:190px}}
+/* la dernière halte est à droite : à l'arrivée, il s'arrête à droite et la bulle est à sa gauche */
+@media(min-width:761px){
+  .arrivee .bulle{left:auto;right:calc(50% - 496px)}
+  .arrivee .bulle::before{left:auto;right:-29px;transform:scaleX(-1)}
+  .anime .arrivee .bulle{transform-origin:calc(100% + 28px) 48px}
+}
+@media(min-width:761px) and (max-width:1180px){.arrivee .bulle{left:auto;right:114px}}
