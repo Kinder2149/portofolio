@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-30 — Finitions du portfolio mises en ligne (fusion dans master, accord écrit de Kinder), en attente de son test
+
 ## 2026-12-30 — Finitions du portfolio : vérification finale sans échec (session neuve), résumé de la mission
 
 - Pixelium rejoint « Le déclic » ; image du personnage 3D et états « En ligne » ; « Pour mon quotidien » compact sur téléphone et bulle d'accueil vers le personnage ; nouvelle image de partage. Mentions légales sorties de la mission.
