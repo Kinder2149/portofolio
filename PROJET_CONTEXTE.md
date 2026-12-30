@@ -13,13 +13,13 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Finitions du portfolio et mentions légales — En attente de ton test (mise en ligne le 2026-12-30)
+MISSION : Finitions du portfolio et mentions légales — En attente de ton test (finitions et retouche mises en ligne le 2026-12-30)
 ÉTAPE : 6/6 — Clôture — H — Faite
 REPRISE
-  Fait : finitions en ligne (accord écrit de Kinder) ; PageSpeed mobile mesuré par Kinder le 2026-12-30 : 100 en performance, accessibilité, bonnes pratiques et SEO (critère constaté) ; retouche « La 3D » et « Jeux mobiles » (docs/RETOUCHE_JEUX.md) faite sur la branche, banc vert, accueil 1,74 Mo, pas en ligne
-  Reste : montrer à Kinder les captures (docs/captures_retouche/, non versionnées) et les textes ; son accord écrit avant mise en ligne ; puis son test (téléphone, lien en messagerie ou https://keamder.com/?v=2) et sa validation écrite, qui ferme la mission (✅) et supprime la branche finitions-portfolio ; clics docs/CLICS_SECURITE.md § 2 et § 4 cas A, non bloquants ; l'image d'OPPI montre un bandeau de cookies ; légende de l'image de partage petite (réserve)
-  Prochaine action : demander à Kinder son accord écrit pour la mise en ligne de la retouche ; après accord, fusion dans master et contrôle sur keamder.com
-  Branche : finitions-portfolio (dépôt Kinder2149/portofolio), en avance sur master (relais et retouche)
+  Fait : finitions puis retouche « La 3D » et « Jeux mobiles » (docs/RETOUCHE_JEUX.md) en ligne (accords écrits de Kinder), contrôlées sur keamder.com ; PageSpeed mobile mesuré par Kinder le 2026-12-30 avant la retouche : 100 partout (critère constaté, non remesuré depuis)
+  Reste : son test (téléphone, lien en messagerie ou https://keamder.com/?v=2) et sa validation écrite, qui ferme la mission (✅) et supprime la branche finitions-portfolio ; clics docs/CLICS_SECURITE.md § 2 et § 4 cas A, non bloquants ; l'image d'OPPI montre un bandeau de cookies ; légende de l'image de partage petite (réserve)
+  Prochaine action : attendre le test et la validation écrite de Kinder
+  Branche : finitions-portfolio (dépôt Kinder2149/portofolio), alignée avec master
   Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :
