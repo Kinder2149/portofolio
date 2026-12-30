@@ -1,5 +1,11 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-30 — Finitions du portfolio : vérification finale sans échec (session neuve), résumé de la mission
+
+- Pixelium rejoint « Le déclic » ; image du personnage 3D et états « En ligne » ; « Pour mon quotidien » compact sur téléphone et bulle d'accueil vers le personnage ; nouvelle image de partage. Mentions légales sorties de la mission.
+- Non vérifiés avant mise en ligne : sensation sur vrai téléphone, image dans une messagerie, PageSpeed mobile. Réserve : la légende de l'image de partage est petite.
+- Branche finitions-portfolio envoyée, non fusionnée : accord écrit de Kinder attendu.
+
 ## 2026-12-30 — Finitions, étape 6 : clôture préparée (banc N3 vert, code 185bcc2, accueil 1,78 Mo, plan du site daté du 2026-12-30, prompt de vérification réécrit, graphe mis à jour) ; vérification finale à lancer ; branche finitions-portfolio non fusionnée
 
 ## 2026-12-30 — Finitions, étape 5 : mentions légales sorties de la mission (choix 2 du plan, informations de Kinder non données), notées en idée parquée

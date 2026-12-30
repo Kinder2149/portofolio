@@ -5,7 +5,7 @@
 > Si une demande sort de ce cadre : poser UNE question avant d'agir.
 
 **Famille** : Perso
-**Dernière mise à jour** : 2026-12-24
+**Dernière mise à jour** : 2026-12-30
 
 ---
 
@@ -13,12 +13,12 @@
 
 ```
 STATUT DU PROJET : En production
-MISSION : Finitions du portfolio et mentions légales — Plan prêt (validé par écrit par Kinder le 2026-12-30)
-ÉTAPE : 6/6 — Clôture — H — En cours
+MISSION : Finitions du portfolio et mentions légales — vérifiée, fusion à accorder par Kinder
+ÉTAPE : 6/6 — Clôture — H — Faite
 REPRISE
-  Fait : étapes 1 à 4 closes (commits 7ad1f65, b5f483d, a1cf0ba, fe3e003) ; étape 5 sortie de la mission (choix 2 du plan, informations légales non données), notée en idée parquée
-  Reste : étape 6 (banc N3, plan du site, graphify, prompt de vérification), vérification finale par verificateur, envoi ; à noter en clôture : l'image d'OPPI, déjà en ligne, montre un bandeau de cookies ; clics de Kinder docs/CLICS_SECURITE.md § 2 et § 4 cas A, non bloquants ; aucune fusion dans master sans son accord écrit
-  Prochaine action : étape 6 chez executant-haiku, puis verificateur
+  Fait : étapes 1 à 4 et 6 closes (étape 5 sortie, choix 2) ; banc N3 vert, accueil 1,78 Mo ; vérification finale sans échec ; branche envoyée, non fusionnée
+  Reste : accord écrit de Kinder pour la fusion, puis son test (keamder.com, ordinateur et téléphone, lien collé en messagerie, PageSpeed mobile) et sa validation écrite ; clics docs/CLICS_SECURITE.md § 2 et § 4 cas A, non bloquants ; l'image d'OPPI, déjà en ligne, montre un bandeau de cookies
+  Prochaine action : sur accord écrit de Kinder, fusionner finitions-portfolio dans master, envoyer, contrôler la mise en ligne, passer la mission « En attente de ton test »
   Branche : finitions-portfolio (dépôt Kinder2149/portofolio) ; fusion dans master sur accord écrit de Kinder
   Date : 2026-12-30
 SERVICES : section 2
@@ -94,12 +94,13 @@ portofolio/
 - La page suit l'ordre de l'histoire, en 11 zones : accueil · Tout part d'un trombone (ClipFactory Empire) · Le déclic (Escape room, Le personnage 3D) · Pour mon quotidien (Vault Watch, Vault Read, FlashCard Memory, Moneta, Nickel, Vie en jeu) · Pour mon entourage (Ultimate Frisbee Manager, Le Comptoir) · Pour des clients (OPPI, Subteal, Pointe de Rêve, Le Tourbillon de la Vigne) · Trouver ma méthode (six règles) · À la recherche de Jarvis (trois croquis) · Mon équipe (Hermès, Pilotage) · Et avant l'IA ? (La légende du Graoully et les sites des débuts) · arrivée et contact
 - Une bulle de bande dessinée par zone, ouverte à l'arrivée du personnage et restée ouverte ; toutes lisibles sans animations, sans 3D ou sans JavaScript
 - Le personnage s'arrête à chaque halte puis rattrape le sentier, dans les deux sens
+- Finitions du 2026-12-30 (branche finitions-portfolio, pas encore en ligne) : Pixelium dans « Le déclic », « Pour mon quotidien » compact sur téléphone, image de partage avec le personnage 3D
 - Nouvelles fiches : Moneta, Nickel (avec captures), Le personnage 3D, Jarvis
 - Compagnon de route : le personnage 3D salue dans la photo, suit le sentier au défilement, sa tête suit la souris (en ligne et validé le 2026-12-24)
 - Pages Confidentialité et Conditions, pages publiques de TaskNow't
 
 **🚧 En cours**
-- Aucune mission ouverte
+- Finitions du portfolio : vérifiée, fusion à accorder
 
 **❌ Bugs connus**
 - Animations coupées pendant le chargement de la 3D : personnage immobile au lieu de l'image fixe (mineur)
@@ -192,9 +193,9 @@ Le plan, les critères (dont le critère de fin), les textes de Pixelium et les 
 
 ## 8. SESSION EN COURS
 
-**Graphify :** ☑ Présent, mis à jour le 2026-12-24
-**Objectif de la session :** « L'histoire racontée par le compagnon », étapes 1 à 7 et vérification finale (2026-12-24)
-**Résultat fin de session :** vérifiée, en ligne et validée par Kinder ; mission close
+**Graphify :** ☑ Présent, mis à jour le 2026-12-30
+**Objectif de la session :** « Finitions du portfolio », étapes 4 à 6 et vérification finale (2026-12-30)
+**Résultat fin de session :** vérifiée, sans échec ; branche envoyée, fusion à accorder par Kinder
 
 ---
 
