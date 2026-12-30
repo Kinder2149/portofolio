@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-30 — Finitions, étape 3 : sur téléphone, « Pour mon quotidien » passe de 3 436 à 1 868 px (Vault Watch en grand, cinq projets en lignes compactes) et la bulle d'accueil, placée sous la photo, pointe vers le personnage ; 1280 px inchangé (capture identique avant et après) ; banc N2 ; branche finitions-portfolio non fusionnée
+
 ## 2026-12-30 — Finitions, étape 2 : Pixelium rejoint « Le déclic » après Escape room (carte et fiche, capture de son accueil) ; rendu de l'étape 1 contrôlé à l'écran ; banc N2 ; branche finitions-portfolio non fusionnée
 
 ## 2026-12-30 — Finitions, étape 1 : la fiche « Le personnage 3D » montre son image (carte et détail) ; Ultimate Frisbee Manager et OPPI affichent « En ligne » dans leur détail ; contrôle N1 par analyse (syntaxe et recherche), capture non faite ; branche finitions-portfolio non fusionnée

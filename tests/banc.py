@@ -148,6 +148,34 @@ def histoire(page, largeur):
     return d
 
 
+@controle("confort sur téléphone : quotidien court et compact, pointe d'accueil vers le personnage", ["accueil-entier"])
+def confort_telephone(page, largeur):
+    if largeur > 760:
+        return []
+    halte = page.locator(".etape").nth(2)
+    hauteur = halte.bounding_box()["height"]
+    print(f"quotidien {largeur} : {hauteur:.0f} px")
+    d = [f"« Pour mon quotidien » mesure {hauteur:.0f} px"] if hauteur > 2300 else []
+    halte.screenshot(path=CAPTURES / f"quotidien-{largeur}.png", animations="disabled")
+    d += page.evaluate("""() => {
+        const d = [], boite = s => s.getBoundingClientRect();
+        for (const a of document.querySelectorAll('.petit')) {
+            const i = boite(a.querySelector('.tel')), t = boite(a.querySelector('.tel + div'));
+            if (i.width < 60 || i.width > 100 || i.right > t.left || t.width < 180 || t.right > innerWidth)
+                d.push('pas en ligne compacte : ' + a.dataset.projet);
+        }
+        const grand = boite(document.querySelector('.eventail'));
+        if (grand.width < 280 || grand.height < 200) d.push("Vault Watch n'est plus en grand");
+        const b = document.querySelector('.couverture .bulle'), photo = boite(document.querySelector('.couverture .moi'));
+        const nom = boite(document.querySelector('.nom')), r = boite(b);
+        if (r.top < photo.bottom || r.bottom > nom.top || r.top - photo.bottom > 40)
+            d.push("accueil : la pointe de la bulle ne vise pas le personnage");
+        return d;
+    }""")
+    page.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+    return d
+
+
 @controle("Pixelium : textes exacts de la carte et de la fiche", ["accueil-entier"])
 def pixelium(page, largeur):
     etat = "En test fermé sur le Play Store depuis décembre 2026"
