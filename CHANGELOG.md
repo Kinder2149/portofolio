@@ -1,5 +1,7 @@
 # CHANGELOG — Portfolio Keamder
 
+## 2026-12-30 — Finitions, étape 4 : l'image de partage montre le personnage 3D à la place de l'ancien dessin (1200 × 630, textes agrandis, contrôlée aussi à 300 px de large) ; banc N1 ; branche finitions-portfolio non fusionnée
+
 ## 2026-12-30 — Finitions, étape 3 : sur téléphone, « Pour mon quotidien » passe de 3 436 à 1 868 px (Vault Watch en grand, cinq projets en lignes compactes) et la bulle d'accueil, placée sous la photo, pointe vers le personnage ; 1280 px inchangé (capture identique avant et après) ; banc N2 ; branche finitions-portfolio non fusionnée
 
 ## 2026-12-30 — Finitions, étape 2 : Pixelium rejoint « Le déclic » après Escape room (carte et fiche, capture de son accueil) ; rendu de l'étape 1 contrôlé à l'écran ; banc N2 ; branche finitions-portfolio non fusionnée
